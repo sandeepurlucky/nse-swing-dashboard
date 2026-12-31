@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-import yfinance as yf
 
 # ==============================================================================
 # PAGE CONFIG & DEFAULT LIQUIDITY FILTERS
@@ -58,263 +57,7 @@ def _clean_uploaded_csv(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ==============================================================================
-# 2. DAILY & HOURLY VCP (VOLATILITY CONTRACTION PATTERN) SCANNER
-# ==============================================================================
-def _calc_window_depth(h: pd.Series, l: pd.Series) -> float:
-    hi = float(h.max())
-    lo = float(l.min())
-    if hi <= 0 or pd.isna(hi) or pd.isna(lo):
-        return 99.0
-    return (hi - lo) / hi * 100.0
-
-
-def scan_daily_vcp(data: dict, stock_df: pd.DataFrame, target_symbols: list[str]) -> pd.DataFrame:
-    """Scores each target stock for a Daily Volatility Contraction Pattern (0-100)."""
-    close_df = data["close"]
-    high_df = data["high"]
-    low_df = data["low"]
-    vol_df = data["volume"]
-
-    meta = stock_df.set_index("Symbol")
-    rows = []
-
-    for sym in target_symbols:
-        if sym not in close_df.columns or sym not in meta.index:
-            continue
-
-        df = pd.DataFrame({
-            "c": close_df[sym],
-            "h": high_df[sym],
-            "l": low_df[sym],
-            "v": vol_df[sym],
-        }).dropna()
-
-        if len(df) < 55:
-            continue
-
-        c, h, l, v = df["c"], df["h"], df["l"], df["v"]
-
-        last_c = float(c.iloc[-1])
-        ema50 = float(c.ewm(span=50, adjust=False).mean().iloc[-1])
-        sma200 = float(c.rolling(200, min_periods=120).mean().iloc[-1]) if len(c) >= 120 else np.nan
-        above_50 = last_c > ema50
-        above_200 = (last_c > sma200) if pd.notna(sma200) else True
-
-        # 3-Stage Contraction Depths (Left -> Right Base Tightening)
-        d1 = _calc_window_depth(h.iloc[-45:-20], l.iloc[-45:-20])
-        d2 = _calc_window_depth(h.iloc[-20:-7], l.iloc[-20:-7])
-        d3 = _calc_window_depth(h.iloc[-7:], l.iloc[-7:])
-
-        # ATR% Contraction (5D vs 20D)
-        tr = pd.concat([
-            (h - l),
-            (h - c.shift(1)).abs(),
-            (l - c.shift(1)).abs(),
-        ], axis=1).max(axis=1)
-        atr_pct = (tr / c) * 100.0
-        atr5 = float(atr_pct.tail(5).mean())
-        atr20 = float(atr_pct.tail(20).mean())
-        atr_ratio = (atr5 / atr20) if atr20 > 0 else 1.5
-
-        # Volume Dry-Up (Last 5D vs 50D Avg)
-        vol5 = float(v.tail(5).mean())
-        vol50 = float(v.tail(50).mean())
-        vol_ratio = (vol5 / vol50) if vol50 > 0 else 1.5
-
-        # Right-hand Pivot & Tight Stop
-        pivot = float(h.tail(10).max())
-        stop = float(l.tail(7).min())
-        pct_to_pivot = (last_c / pivot - 1.0) * 100.0 if pivot > 0 else -99.0
-        risk_pct = (pivot - stop) / pivot * 100.0 if pivot > 0 else 99.0
-
-        # Scoring (0-100)
-        score = 0.0
-        if above_50:
-            score += 10.0
-        if above_200:
-            score += 8.0
-        pct_26w = float(meta.loc[sym, "% From 26W High"])
-        if pct_26w >= -15.0:
-            score += 7.0
-        elif pct_26w >= -22.0:
-            score += 3.0
-
-        if d3 < d2:
-            score += 10.0
-        if d2 < d1:
-            score += 8.0
-        if d3 <= 6.5:
-            score += 12.0
-        elif d3 <= 9.5:
-            score += 6.0
-        if atr_ratio <= 0.85:
-            score += 5.0
-
-        if vol_ratio <= 0.65:
-            score += 25.0
-        elif vol_ratio <= 0.80:
-            score += 18.0
-        elif vol_ratio <= 0.95:
-            score += 10.0
-
-        if -5.0 <= pct_to_pivot <= 1.5:
-            score += 8.0
-        elif -8.0 <= pct_to_pivot < -5.0:
-            score += 4.0
-        if risk_pct <= 7.0:
-            score += 7.0
-        elif risk_pct <= 9.5:
-            score += 4.0
-
-        score = round(score, 1)
-
-        if above_50 and score >= 74.0 and d3 <= 8.5 and vol_ratio <= 0.85 and (-6.0 <= pct_to_pivot <= 2.0):
-            status = "A+ DAILY VCP"
-        elif above_50 and score >= 58.0 and d3 <= 11.0:
-            status = "BUILDING VCP"
-        else:
-            status = "—"
-
-        rows.append({
-            "Symbol": sym,
-            "Industry": meta.loc[sym, "Industry"],
-            "Daily VCP": status,
-            "Daily Score": score,
-            "Close": last_c,
-            "1D %": float(meta.loc[sym, "1D %"]),
-            "Pivot": pivot,
-            "% To Pivot": pct_to_pivot,
-            "Tight Stop": stop,
-            "Risk %": risk_pct,
-            "Shelf %": d3,
-            "Vol Ratio": vol_ratio,
-            "RS Rating": float(meta.loc[sym, "RS Rating"]),
-        })
-
-    if not rows:
-        return pd.DataFrame()
-    return pd.DataFrame(rows).sort_values(["Daily Score", "RS Rating"], ascending=[False, False]).reset_index(drop=True)
-
-
-@st.cache_data(ttl=1800, show_spinner=False)
-def scan_hourly_vcp(symbols_tuple: tuple[str, ...]) -> pd.DataFrame:
-    """Fetches last 45 trading days of 1H NSE bars and scores Hourly VCP tightness."""
-    symbols = list(symbols_tuple)
-    if not symbols:
-        return pd.DataFrame()
-
-    yf_tickers = [f"{s}.NS" for s in symbols]
-    raw = yf.download(
-        yf_tickers,
-        period="45d",
-        interval="1h",
-        auto_adjust=True,
-        group_by="column",
-        threads=True,
-        progress=False,
-    )
-    if raw is None or raw.empty:
-        return pd.DataFrame()
-
-    is_multi = isinstance(raw.columns, pd.MultiIndex)
-    rows = []
-
-    for sym in symbols:
-        tk = f"{sym}.NS"
-        try:
-            if is_multi:
-                if ("Close", tk) not in raw.columns:
-                    continue
-                df = pd.DataFrame({
-                    "c": raw[("Close", tk)],
-                    "h": raw[("High", tk)],
-                    "l": raw[("Low", tk)],
-                    "v": raw[("Volume", tk)],
-                }).dropna()
-            else:
-                if len(symbols) != 1:
-                    continue
-                df = pd.DataFrame({
-                    "c": raw["Close"],
-                    "h": raw["High"],
-                    "l": raw["Low"],
-                    "v": raw["Volume"],
-                }).dropna()
-        except Exception:
-            continue
-
-        if len(df) < 100:
-            continue
-
-        c, h, l, v = df["c"], df["h"], df["l"], df["v"]
-        last_c = float(c.iloc[-1])
-        ema50 = float(c.ewm(span=50, adjust=False).mean().iloc[-1])
-        ema150 = float(c.ewm(span=150, adjust=False).mean().iloc[-1])
-        above_50 = last_c > ema50
-        above_150 = last_c > ema150
-
-        w1_start = max(0, len(df) - 120)
-        d1 = _calc_window_depth(h.iloc[w1_start:-50], l.iloc[w1_start:-50])
-        d2 = _calc_window_depth(h.iloc[-50:-18], l.iloc[-50:-18])
-        d3 = _calc_window_depth(h.iloc[-18:], l.iloc[-18:])
-
-        vol_recent = float(v.tail(12).mean())
-        vol_base = float(v.tail(80).mean())
-        vol_ratio = (vol_recent / vol_base) if vol_base > 0 else 1.5
-
-        pivot = float(h.tail(18).max())
-        stop = float(l.tail(12).min())
-        pct_to_pivot = (last_c / pivot - 1.0) * 100.0 if pivot > 0 else -99.0
-        risk_pct = (pivot - stop) / pivot * 100.0 if pivot > 0 else 99.0
-
-        score = 0.0
-        if above_50:
-            score += 13.0
-        if above_150:
-            score += 12.0
-        if d3 < d2:
-            score += 10.0
-        if d2 < d1:
-            score += 8.0
-        if d3 <= 4.0:
-            score += 17.0
-        elif d3 <= 6.0:
-            score += 9.0
-        if vol_ratio <= 0.65:
-            score += 25.0
-        elif vol_ratio <= 0.85:
-            score += 16.0
-        elif vol_ratio <= 1.0:
-            score += 8.0
-        if -3.0 <= pct_to_pivot <= 1.0:
-            score += 8.0
-        elif -5.0 <= pct_to_pivot < -3.0:
-            score += 4.0
-        if risk_pct <= 4.5:
-            score += 7.0
-        elif risk_pct <= 6.5:
-            score += 3.0
-
-        score = round(score, 1)
-
-        if above_50 and score >= 74.0 and d3 <= 4.8 and vol_ratio <= 0.88 and (-3.5 <= pct_to_pivot <= 1.5):
-            h_status = "A+ 1H VCP"
-        elif above_50 and score >= 58.0 and d3 <= 6.8:
-            h_status = "BUILDING 1H"
-        else:
-            h_status = "—"
-
-        rows.append({
-            "Symbol": sym,
-            "Hourly VCP": h_status,
-            "1H Score": score,
-        })
-
-    return pd.DataFrame(rows)
-
-
-# ==============================================================================
-# 3. MARKET HEALTH HELPER (REGIME + 60-DAY STRIP HTML)
+# 2. MARKET HEALTH HELPER (REGIME + 60-DAY STRIP HTML)
 # ==============================================================================
 def get_health_regime(score: float) -> tuple[str, str, str]:
     if score >= 70:
@@ -388,7 +131,7 @@ def render_daily_strip_html(label: str, values: pd.Series, dates: pd.DatetimeInd
 
 
 # ==============================================================================
-# 4. CORE ANALYTICS (NIFTY 50, MIDCAP 150, SMALLCAP 250 + 52W HIGH/LOW)
+# 3. CORE ANALYTICS (NIFTY 50, MIDCAP 150, SMALLCAP 250 + 52W HIGH/LOW)
 # ==============================================================================
 def compute_analytics(
     data: dict,
@@ -667,13 +410,13 @@ def compute_analytics(
         "New 52W High": (h_last >= high_52w.iloc[-1][liq_syms_today] * 0.9995).values,
         "New 52W Low": (l_last <= low_52w.iloc[-1][liq_syms_today] * 1.0005).values,
         "RS Rating": rs_rating.iloc[-1][liq_syms_today].values,
-    }).sort_values("RS Rating", ascending=False).reset_index(drop=True)
+    }).sort_values("RS Rating", ascending=False)
 
     return pulse, health_history, hl_table, themes, ind_indices, nifty50, midcap150, smallcap250, stock_df
 
 
 # ==============================================================================
-# 5. EMERGING INDUSTRY SCORING ENGINE (TRIPLE-BENCHMARK RS)
+# 4. EMERGING INDUSTRY SCORING ENGINE (TRIPLE-BENCHMARK RS)
 # ==============================================================================
 def score_emerging_industries(
     themes: pd.DataFrame,
@@ -804,7 +547,7 @@ def score_emerging_industries(
 
 
 # ==============================================================================
-# 6. STREAMLIT DASHBOARD INTERFACE
+# 5. STREAMLIT DASHBOARD INTERFACE
 # ==============================================================================
 st.title("NSE Breadth Ledger & Emerging Themes Dashboard")
 
@@ -875,7 +618,7 @@ st.caption(
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "1. Market Health",
     "2. Strong Themes",
-    "3. Emerging Shortlist & VCP",
+    "3. Emerging Shortlist",
     "4. Industry Index Charts",
     "5. Stock Screener & TV Export",
 ])
@@ -1085,7 +828,7 @@ with tab2:
     )
 
 # ==============================================================================
-# TAB 3: EMERGING SHORTLIST + DAILY & HOURLY VCP SCANNER (CHANGE #2)
+# TAB 3: EMERGING SHORTLIST
 # ==============================================================================
 with tab3:
     st.subheader("Auto-Flagged Emerging Industries (50-DMA Inflection + Rank Jump + RS)")
@@ -1139,94 +882,6 @@ with tab3:
         )
     else:
         st.info("No industries currently trigger PRIME EMERGING or EARLY INFLECTION. Tick 'Show all industries' above to inspect scores.")
-
-    st.divider()
-
-    # --- NEW: DAILY & HOURLY (1H) VCP PATTERN SCANNER ---
-    st.subheader("Daily & Hourly (1H) VCP Pattern Scanner — Tab 3 Stocks")
-
-    vcp_c1, vcp_c2, vcp_c3 = st.columns([1.7, 1.1, 1.2])
-    scope_options = ["Flagged Emerging Themes (Prime + Early)", "Top 5 Emerging Industries (by Score)"]
-    default_scope_idx = 0 if flagged_inds else 1
-    vcp_scope = vcp_c1.radio("Scan Universe:", scope_options, index=default_scope_idx, horizontal=True)
-    only_vcp_hits = vcp_c2.checkbox("Show only VCP matches (A+ / Building)", value=True)
-    run_hourly_btn = vcp_c3.button("Scan Hourly (1H) VCP Now", type="primary", width="stretch")
-
-    scan_inds = flagged_inds if (vcp_scope == scope_options[0] and flagged_inds) else emerging_df.head(5)["Industry"].tolist()
-    vcp_candidate_syms = (
-        stock_df[stock_df["Industry"].isin(scan_inds)]
-        .sort_values("RS Rating", ascending=False)["Symbol"]
-        .tolist()
-    )
-
-    daily_vcp_df = scan_daily_vcp(data, stock_df, vcp_candidate_syms)
-
-    if run_hourly_btn and not daily_vcp_df.empty:
-        top_syms_for_1h = tuple(daily_vcp_df.head(40)["Symbol"].tolist())
-        with st.spinner(f"Scanning 1-Hour (1H) VCP setups across {len(top_syms_for_1h)} Tab 3 stocks..."):
-            st.session_state["hourly_vcp_df"] = scan_hourly_vcp(top_syms_for_1h)
-
-    if not daily_vcp_df.empty:
-        vcp_display = daily_vcp_df.copy()
-        hourly_saved = st.session_state.get("hourly_vcp_df")
-
-        if isinstance(hourly_saved, pd.DataFrame) and not hourly_saved.empty:
-            vcp_display = vcp_display.merge(hourly_saved, on="Symbol", how="left")
-            vcp_display["Hourly VCP"] = vcp_display["Hourly VCP"].fillna("—")
-            vcp_display["1H Score"] = vcp_display["1H Score"].fillna(0.0)
-            vcp_display = vcp_display.sort_values(["Daily Score", "1H Score"], ascending=[False, False])
-            if only_vcp_hits:
-                vcp_display = vcp_display[
-                    (vcp_display["Daily VCP"] != "—") | (vcp_display["Hourly VCP"] != "—")
-                ]
-        else:
-            if only_vcp_hits:
-                vcp_display = vcp_display[vcp_display["Daily VCP"] != "—"]
-
-        st.caption(
-            f"Scanning **{len(vcp_candidate_syms)} liquid stocks** across: {', '.join(scan_inds)}. "
-            "Confirm final pivot and volume dry-up visually on your chart."
-        )
-
-        if not vcp_display.empty:
-            vcp_col_order = ["Symbol", "Industry", "Daily VCP", "Daily Score"]
-            if "Hourly VCP" in vcp_display.columns:
-                vcp_col_order += ["Hourly VCP", "1H Score"]
-            vcp_col_order += [
-                "Close", "1D %", "Pivot", "% To Pivot", "Tight Stop",
-                "Risk %", "Shelf %", "Vol Ratio", "RS Rating",
-            ]
-
-            st.dataframe(
-                vcp_display[vcp_col_order],
-                width="stretch",
-                hide_index=True,
-                column_config={
-                    "Daily Score": st.column_config.ProgressColumn("Daily Score", min_value=0, max_value=100, format="%.0f"),
-                    "1H Score": st.column_config.ProgressColumn("1H Score", min_value=0, max_value=100, format="%.0f"),
-                    "Close": st.column_config.NumberColumn(format="%.2f"),
-                    "1D %": st.column_config.NumberColumn(format="%+.2f%%"),
-                    "Pivot": st.column_config.NumberColumn(format="%.2f"),
-                    "% To Pivot": st.column_config.NumberColumn(format="%+.1f%%"),
-                    "Tight Stop": st.column_config.NumberColumn(format="%.2f"),
-                    "Risk %": st.column_config.NumberColumn(format="%.1f%%"),
-                    "Shelf %": st.column_config.NumberColumn(format="%.1f%%"),
-                    "Vol Ratio": st.column_config.NumberColumn(format="%.2fx"),
-                    "RS Rating": st.column_config.NumberColumn(format="%.0f"),
-                },
-            )
-
-            vcp_txt = ["###TAB_3_VCP_SETUPS"] + [f"NSE:{s}" for s in vcp_display["Symbol"].tolist()]
-            st.download_button(
-                label=f"Download VCP Watchlist (.txt) — {len(vcp_display)} stocks",
-                data="\n".join(vcp_txt),
-                file_name=f"tab3_vcp_setups_{datetime.now().strftime('%Y%m%d')}.txt",
-                mime="text/plain",
-            )
-        else:
-            st.info("No stocks matched A+ or Building VCP today. Untick 'Show only VCP matches' above to inspect all Tab 3 VCP scores.")
-    else:
-        st.info("No liquid stocks found in the selected Tab 3 industries.")
 
 # ==============================================================================
 # TAB 4: EQUAL-WEIGHTED INDUSTRY INDEX CHARTS
