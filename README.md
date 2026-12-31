@@ -1,2 +1,2 @@
 # nse-swing-dashboard
-my Swing Trade dashboard. 
+My Swing Trade dashboard. 
