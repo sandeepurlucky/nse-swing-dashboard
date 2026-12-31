@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+import yfinance as yf
 
 # ==============================================================================
 # PAGE CONFIG & DEFAULT LIQUIDITY FILTERS
@@ -57,85 +58,259 @@ def _clean_uploaded_csv(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ==============================================================================
-# 2. CHART LINK & WATCHLIST HELPERS (TRADINGCHARTS + TRADINGVIEW)
+# 2. DAILY & HOURLY VCP (VOLATILITY CONTRACTION PATTERN) SCANNER
 # ==============================================================================
-def build_chart_urls(symbols: pd.Series, tc_base: str) -> tuple[pd.Series, pd.Series]:
-    """
-    Returns (tradingcharts_urls, tradingview_urls).
-    Uses safe hash fragments for TradingCharts so it opens cleanly without 404s,
-    and direct NSE symbol links for TradingView.
-    """
-    clean_base = tc_base.rstrip("/")
-    tc_urls = symbols.apply(lambda s: f"{clean_base}/#NSE:{s}")
-    tv_urls = symbols.apply(
-        lambda s: f"https://in.tradingview.com/chart/?symbol=NSE:{str(s).replace('&', '_').replace('-', '_')}"
+def _calc_window_depth(h: pd.Series, l: pd.Series) -> float:
+    hi = float(h.max())
+    lo = float(l.min())
+    if hi <= 0 or pd.isna(hi) or pd.isna(lo):
+        return 99.0
+    return (hi - lo) / hi * 100.0
+
+
+def scan_daily_vcp(data: dict, stock_df: pd.DataFrame, target_symbols: list[str]) -> pd.DataFrame:
+    """Scores each target stock for a Daily Volatility Contraction Pattern (0-100)."""
+    close_df = data["close"]
+    high_df = data["high"]
+    low_df = data["low"]
+    vol_df = data["volume"]
+
+    meta = stock_df.set_index("Symbol")
+    rows = []
+
+    for sym in target_symbols:
+        if sym not in close_df.columns or sym not in meta.index:
+            continue
+
+        df = pd.DataFrame({
+            "c": close_df[sym],
+            "h": high_df[sym],
+            "l": low_df[sym],
+            "v": vol_df[sym],
+        }).dropna()
+
+        if len(df) < 55:
+            continue
+
+        c, h, l, v = df["c"], df["h"], df["l"], df["v"]
+
+        last_c = float(c.iloc[-1])
+        ema50 = float(c.ewm(span=50, adjust=False).mean().iloc[-1])
+        sma200 = float(c.rolling(200, min_periods=120).mean().iloc[-1]) if len(c) >= 120 else np.nan
+        above_50 = last_c > ema50
+        above_200 = (last_c > sma200) if pd.notna(sma200) else True
+
+        # 3-Stage Contraction Depths (Left -> Right Base Tightening)
+        d1 = _calc_window_depth(h.iloc[-45:-20], l.iloc[-45:-20])
+        d2 = _calc_window_depth(h.iloc[-20:-7], l.iloc[-20:-7])
+        d3 = _calc_window_depth(h.iloc[-7:], l.iloc[-7:])
+
+        # ATR% Contraction (5D vs 20D)
+        tr = pd.concat([
+            (h - l),
+            (h - c.shift(1)).abs(),
+            (l - c.shift(1)).abs(),
+        ], axis=1).max(axis=1)
+        atr_pct = (tr / c) * 100.0
+        atr5 = float(atr_pct.tail(5).mean())
+        atr20 = float(atr_pct.tail(20).mean())
+        atr_ratio = (atr5 / atr20) if atr20 > 0 else 1.5
+
+        # Volume Dry-Up (Last 5D vs 50D Avg)
+        vol5 = float(v.tail(5).mean())
+        vol50 = float(v.tail(50).mean())
+        vol_ratio = (vol5 / vol50) if vol50 > 0 else 1.5
+
+        # Right-hand Pivot & Tight Stop
+        pivot = float(h.tail(10).max())
+        stop = float(l.tail(7).min())
+        pct_to_pivot = (last_c / pivot - 1.0) * 100.0 if pivot > 0 else -99.0
+        risk_pct = (pivot - stop) / pivot * 100.0 if pivot > 0 else 99.0
+
+        # Scoring (0-100)
+        score = 0.0
+        if above_50:
+            score += 10.0
+        if above_200:
+            score += 8.0
+        pct_26w = float(meta.loc[sym, "% From 26W High"])
+        if pct_26w >= -15.0:
+            score += 7.0
+        elif pct_26w >= -22.0:
+            score += 3.0
+
+        if d3 < d2:
+            score += 10.0
+        if d2 < d1:
+            score += 8.0
+        if d3 <= 6.5:
+            score += 12.0
+        elif d3 <= 9.5:
+            score += 6.0
+        if atr_ratio <= 0.85:
+            score += 5.0
+
+        if vol_ratio <= 0.65:
+            score += 25.0
+        elif vol_ratio <= 0.80:
+            score += 18.0
+        elif vol_ratio <= 0.95:
+            score += 10.0
+
+        if -5.0 <= pct_to_pivot <= 1.5:
+            score += 8.0
+        elif -8.0 <= pct_to_pivot < -5.0:
+            score += 4.0
+        if risk_pct <= 7.0:
+            score += 7.0
+        elif risk_pct <= 9.5:
+            score += 4.0
+
+        score = round(score, 1)
+
+        if above_50 and score >= 74.0 and d3 <= 8.5 and vol_ratio <= 0.85 and (-6.0 <= pct_to_pivot <= 2.0):
+            status = "A+ DAILY VCP"
+        elif above_50 and score >= 58.0 and d3 <= 11.0:
+            status = "BUILDING VCP"
+        else:
+            status = "—"
+
+        rows.append({
+            "Symbol": sym,
+            "Industry": meta.loc[sym, "Industry"],
+            "Daily VCP": status,
+            "Daily Score": score,
+            "Close": last_c,
+            "1D %": float(meta.loc[sym, "1D %"]),
+            "Pivot": pivot,
+            "% To Pivot": pct_to_pivot,
+            "Tight Stop": stop,
+            "Risk %": risk_pct,
+            "Shelf %": d3,
+            "Vol Ratio": vol_ratio,
+            "RS Rating": float(meta.loc[sym, "RS Rating"]),
+        })
+
+    if not rows:
+        return pd.DataFrame()
+    return pd.DataFrame(rows).sort_values(["Daily Score", "RS Rating"], ascending=[False, False]).reset_index(drop=True)
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def scan_hourly_vcp(symbols_tuple: tuple[str, ...]) -> pd.DataFrame:
+    """Fetches last 45 trading days of 1H NSE bars and scores Hourly VCP tightness."""
+    symbols = list(symbols_tuple)
+    if not symbols:
+        return pd.DataFrame()
+
+    yf_tickers = [f"{s}.NS" for s in symbols]
+    raw = yf.download(
+        yf_tickers,
+        period="45d",
+        interval="1h",
+        auto_adjust=True,
+        group_by="column",
+        threads=True,
+        progress=False,
     )
-    return tc_urls, tv_urls
+    if raw is None or raw.empty:
+        return pd.DataFrame()
 
+    is_multi = isinstance(raw.columns, pd.MultiIndex)
+    rows = []
 
-def render_stock_table_with_charts(
-    df: pd.DataFrame,
-    tc_base: str,
-    export_prefix: str,
-    section_title: str | None = None,
-    show_industry: bool = True,
-    max_rows: int | None = None,
-):
-    """Renders a stock table with clickable TradingCharts + TradingView links, copy strip, and .txt export."""
-    if df.empty:
-        st.info("No liquid stocks match this selection today.")
-        return
+    for sym in symbols:
+        tk = f"{sym}.NS"
+        try:
+            if is_multi:
+                if ("Close", tk) not in raw.columns:
+                    continue
+                df = pd.DataFrame({
+                    "c": raw[("Close", tk)],
+                    "h": raw[("High", tk)],
+                    "l": raw[("Low", tk)],
+                    "v": raw[("Volume", tk)],
+                }).dropna()
+            else:
+                if len(symbols) != 1:
+                    continue
+                df = pd.DataFrame({
+                    "c": raw["Close"],
+                    "h": raw["High"],
+                    "l": raw["Low"],
+                    "v": raw["Volume"],
+                }).dropna()
+        except Exception:
+            continue
 
-    view = df.head(max_rows).copy() if max_rows else df.copy()
-    tc_urls, tv_urls = build_chart_urls(view["Symbol"], tc_base)
-    view["TradingCharts"] = tc_urls
-    view["TV Chart"] = tv_urls
+        if len(df) < 100:
+            continue
 
-    cols = ["Symbol", "TradingCharts", "TV Chart"]
-    if show_industry and "Industry" in view.columns:
-        cols.append("Industry")
-    for c in [
-        "Close", "1D %", "20D %", "Turnover (Cr)", "10D Avg Vol",
-        "ADR % (20D)", "Above 50 EMA", "% From 52W High", "% From 26W High", "RS Rating",
-    ]:
-        if c in view.columns:
-            cols.append(c)
+        c, h, l, v = df["c"], df["h"], df["l"], df["v"]
+        last_c = float(c.iloc[-1])
+        ema50 = float(c.ewm(span=50, adjust=False).mean().iloc[-1])
+        ema150 = float(c.ewm(span=150, adjust=False).mean().iloc[-1])
+        above_50 = last_c > ema50
+        above_150 = last_c > ema150
 
-    st.dataframe(
-        view[cols],
-        width="stretch",
-        hide_index=True,
-        column_config={
-            "TradingCharts": st.column_config.LinkColumn("TradingCharts", display_text="Open TC ↗"),
-            "TV Chart": st.column_config.LinkColumn("TV Chart", display_text="Exact Chart ↗"),
-            "Close": st.column_config.NumberColumn(format="%.2f"),
-            "1D %": st.column_config.NumberColumn(format="%+.2f%%"),
-            "20D %": st.column_config.NumberColumn(format="%+.1f%%"),
-            "Turnover (Cr)": st.column_config.NumberColumn(format="%.1f"),
-            "10D Avg Vol": st.column_config.NumberColumn(format="%,.0f"),
-            "ADR % (20D)": st.column_config.NumberColumn(format="%.2f%%"),
-            "% From 52W High": st.column_config.NumberColumn(format="%+.1f%%"),
-            "% From 26W High": st.column_config.NumberColumn(format="%+.1f%%"),
-            "RS Rating": st.column_config.NumberColumn(format="%.0f"),
-        },
-    )
+        w1_start = max(0, len(df) - 120)
+        d1 = _calc_window_depth(h.iloc[w1_start:-50], l.iloc[w1_start:-50])
+        d2 = _calc_window_depth(h.iloc[-50:-18], l.iloc[-50:-18])
+        d3 = _calc_window_depth(h.iloc[-18:], l.iloc[-18:])
 
-    syms = df["Symbol"].tolist()
-    nse_list = [f"NSE:{s}" for s in syms]
-    txt_lines = ([f"###{section_title.upper()}"] if section_title else []) + nse_list
+        vol_recent = float(v.tail(12).mean())
+        vol_base = float(v.tail(80).mean())
+        vol_ratio = (vol_recent / vol_base) if vol_base > 0 else 1.5
 
-    col_dl, col_cp = st.columns([1.2, 2.2])
-    with col_dl:
-        st.download_button(
-            label=f"Import to TradingCharts / TV (.txt) — {len(syms)} stocks",
-            data="\n".join(txt_lines),
-            file_name=f"{export_prefix}_{datetime.now().strftime('%Y%m%d')}.txt",
-            mime="text/plain",
-            key=f"dl_{export_prefix}_{len(syms)}_{hash(section_title)}",
-        )
-    with col_cp:
-        with st.expander(f"Copy symbols list ({len(syms)} stocks)"):
-            st.code(", ".join(nse_list), language="text")
+        pivot = float(h.tail(18).max())
+        stop = float(l.tail(12).min())
+        pct_to_pivot = (last_c / pivot - 1.0) * 100.0 if pivot > 0 else -99.0
+        risk_pct = (pivot - stop) / pivot * 100.0 if pivot > 0 else 99.0
+
+        score = 0.0
+        if above_50:
+            score += 13.0
+        if above_150:
+            score += 12.0
+        if d3 < d2:
+            score += 10.0
+        if d2 < d1:
+            score += 8.0
+        if d3 <= 4.0:
+            score += 17.0
+        elif d3 <= 6.0:
+            score += 9.0
+        if vol_ratio <= 0.65:
+            score += 25.0
+        elif vol_ratio <= 0.85:
+            score += 16.0
+        elif vol_ratio <= 1.0:
+            score += 8.0
+        if -3.0 <= pct_to_pivot <= 1.0:
+            score += 8.0
+        elif -5.0 <= pct_to_pivot < -3.0:
+            score += 4.0
+        if risk_pct <= 4.5:
+            score += 7.0
+        elif risk_pct <= 6.5:
+            score += 3.0
+
+        score = round(score, 1)
+
+        if above_50 and score >= 74.0 and d3 <= 4.8 and vol_ratio <= 0.88 and (-3.5 <= pct_to_pivot <= 1.5):
+            h_status = "A+ 1H VCP"
+        elif above_50 and score >= 58.0 and d3 <= 6.8:
+            h_status = "BUILDING 1H"
+        else:
+            h_status = "—"
+
+        rows.append({
+            "Symbol": sym,
+            "Hourly VCP": h_status,
+            "1H Score": score,
+        })
+
+    return pd.DataFrame(rows)
 
 
 # ==============================================================================
@@ -244,7 +419,6 @@ def compute_analytics(
     midcap150 = _align_bench(data.get("midcap150"), fallback=nifty50)
     smallcap250 = _align_bench(data.get("smallcap250"), fallback=midcap150)
 
-    # Liquidity & Volatility Filters
     avg_vol_10 = vol.rolling(10).mean()
     daily_turnover = close * vol
     turnover_metric = daily_turnover.rolling(10).mean() if use_10d_avg_turnover else daily_turnover
@@ -254,7 +428,6 @@ def compute_analytics(
     if apply_adr_filter:
         liq_mask = liq_mask & (adr_20 > min_adr_pct)
 
-    # Technical Indicators
     daily_ret = close.pct_change(fill_method=None)
     ema_20 = close.ewm(span=20, adjust=False).mean()
     ema_50 = close.ewm(span=50, adjust=False).mean()
@@ -271,7 +444,6 @@ def compute_analytics(
 
     ret_20d = close.pct_change(20, fill_method=None)
 
-    # Weighted Relative Strength Rating (1-99 percentile across liquid NSE stocks)
     rs_raw = (
         0.4 * close.pct_change(63, fill_method=None)
         + 0.2 * close.pct_change(126, fill_method=None)
@@ -280,14 +452,10 @@ def compute_analytics(
     )
     rs_rating = rs_raw.where(liq_mask).rank(axis=1, pct=True) * 99.0
 
-    # Equal-Weighted Industry Indices (Base = 100)
     clean_liq_ret = daily_ret.clip(-0.25, 0.25).where(liq_mask)
     ind_daily_ret = clean_liq_ret.T.groupby(sym_to_ind).mean().T.fillna(0.0)
     ind_indices = (1.0 + ind_daily_ret).cumprod() * 100.0
 
-    # ==========================================================================
-    # HISTORICAL DAILY MARKET HEALTH LEDGER (60-SESSION VIEW + 52W HIGH/LOW)
-    # ==========================================================================
     liq_count_s = liq_mask.sum(axis=1).replace(0, np.nan)
     adv_s = ((daily_ret > 0) & liq_mask).sum(axis=1)
     dec_s = ((daily_ret < 0) & liq_mask).sum(axis=1)
@@ -301,7 +469,6 @@ def compute_analytics(
 
     near_52w_hi_s = ((close >= high_52w * 0.95) & liq_mask).sum(axis=1)
     near_52w_lo_s = ((close <= low_52w * 1.05) & liq_mask).sum(axis=1)
-
     thrust_s = ((ret_20d >= 0.25) & liq_mask).sum(axis=1) - ((ret_20d <= -0.25) & liq_mask).sum(axis=1)
 
     n50_e20, n50_e50 = nifty50.ewm(span=20, adjust=False).mean(), nifty50.ewm(span=50, adjust=False).mean()
@@ -354,45 +521,34 @@ def compute_analytics(
     h_last = high.iloc[-1][liq_syms_today]
     l_last = low.iloc[-1][liq_syms_today]
 
-    new_1m_hi = h_last >= high_1m.iloc[-1][liq_syms_today] * 0.9995
-    new_1m_lo = l_last <= low_1m.iloc[-1][liq_syms_today] * 1.0005
-    new_3m_hi = h_last >= high_3m.iloc[-1][liq_syms_today] * 0.9995
-    new_3m_lo = l_last <= low_3m.iloc[-1][liq_syms_today] * 1.0005
-    new_26w_hi = h_last >= high_26w.iloc[-1][liq_syms_today] * 0.9995
-    new_26w_lo = l_last <= low_26w.iloc[-1][liq_syms_today] * 1.0005
-    new_52w_hi = h_last >= high_52w.iloc[-1][liq_syms_today] * 0.9995
-    new_52w_lo = l_last <= low_52w.iloc[-1][liq_syms_today] * 1.0005
-    near_52w_hi = c_last >= high_52w.iloc[-1][liq_syms_today] * 0.95
-    near_52w_lo = c_last <= low_52w.iloc[-1][liq_syms_today] * 1.05
-
     hl_table = pd.DataFrame([
         {
             "Timeframe": "1-Month (21D)",
-            "New Highs": int(new_1m_hi.sum()),
-            "New Lows": int(new_1m_lo.sum()),
+            "New Highs": int((h_last >= high_1m.iloc[-1][liq_syms_today] * 0.9995).sum()),
+            "New Lows": int((l_last <= low_1m.iloc[-1][liq_syms_today] * 1.0005).sum()),
             "Within 5% Hi": int((c_last >= high_1m.iloc[-1][liq_syms_today] * 0.95).sum()),
             "Within 5% Lo": int((c_last <= low_1m.iloc[-1][liq_syms_today] * 1.05).sum()),
         },
         {
             "Timeframe": "3-Month (63D)",
-            "New Highs": int(new_3m_hi.sum()),
-            "New Lows": int(new_3m_lo.sum()),
+            "New Highs": int((h_last >= high_3m.iloc[-1][liq_syms_today] * 0.9995).sum()),
+            "New Lows": int((l_last <= low_3m.iloc[-1][liq_syms_today] * 1.0005).sum()),
             "Within 5% Hi": int((c_last >= high_3m.iloc[-1][liq_syms_today] * 0.95).sum()),
             "Within 5% Lo": int((c_last <= low_3m.iloc[-1][liq_syms_today] * 1.05).sum()),
         },
         {
             "Timeframe": "6-Month / 26W",
-            "New Highs": int(new_26w_hi.sum()),
-            "New Lows": int(new_26w_lo.sum()),
+            "New Highs": int((h_last >= high_26w.iloc[-1][liq_syms_today] * 0.9995).sum()),
+            "New Lows": int((l_last <= low_26w.iloc[-1][liq_syms_today] * 1.0005).sum()),
             "Within 5% Hi": int((c_last >= high_26w.iloc[-1][liq_syms_today] * 0.95).sum()),
             "Within 5% Lo": int((c_last <= low_26w.iloc[-1][liq_syms_today] * 1.05).sum()),
         },
         {
             "Timeframe": "52-Week (252D)",
-            "New Highs": int(new_52w_hi.sum()),
-            "New Lows": int(new_52w_lo.sum()),
-            "Within 5% Hi": int(near_52w_hi.sum()),
-            "Within 5% Lo": int(near_52w_lo.sum()),
+            "New Highs": int((h_last >= high_52w.iloc[-1][liq_syms_today] * 0.9995).sum()),
+            "New Lows": int((l_last <= low_52w.iloc[-1][liq_syms_today] * 1.0005).sum()),
+            "Within 5% Hi": int((c_last >= high_52w.iloc[-1][liq_syms_today] * 0.95).sum()),
+            "Within 5% Lo": int((c_last <= low_52w.iloc[-1][liq_syms_today] * 1.05).sum()),
         },
     ])
     hl_table["Net New (H−L)"] = hl_table["New Highs"] - hl_table["New Lows"]
@@ -433,35 +589,6 @@ def compute_analytics(
         "s250": s250_st,
     }
 
-    # Stock-level master table (with full drill-down flags)
-    stock_df = pd.DataFrame({
-        "Symbol": liq_syms_today,
-        "Industry": sym_to_ind.loc[liq_syms_today].values,
-        "Close": c_last.values,
-        "1D %": (daily_ret.iloc[-1][liq_syms_today] * 100).values,
-        "20D %": (ret_20d.iloc[-1][liq_syms_today] * 100).values,
-        "Turnover (Cr)": (daily_turnover.iloc[-1][liq_syms_today] / 1e7).values,
-        "10D Avg Vol": avg_vol_10.iloc[-1][liq_syms_today].values,
-        "ADR % (20D)": adr_20.iloc[-1][liq_syms_today].values,
-        "Above 20 EMA": (c_last > ema_20.iloc[-1][liq_syms_today]).values,
-        "Above 50 EMA": (c_last > ema_50.iloc[-1][liq_syms_today]).values,
-        "Above 200 DMA": (c_last > sma_200.iloc[-1][liq_syms_today]).values,
-        "% From 52W High": ((c_last / high_52w.iloc[-1][liq_syms_today] - 1) * 100).values,
-        "% From 26W High": ((c_last / high_26w.iloc[-1][liq_syms_today] - 1) * 100).values,
-        "New 1M High": new_1m_hi.values,
-        "New 1M Low": new_1m_lo.values,
-        "New 3M High": new_3m_hi.values,
-        "New 3M Low": new_3m_lo.values,
-        "New 26W High": new_26w_hi.values,
-        "New 26W Low": new_26w_lo.values,
-        "New 52W High": new_52w_hi.values,
-        "New 52W Low": new_52w_lo.values,
-        "Near 52W High": near_52w_hi.values,
-        "Near 52W Low": near_52w_lo.values,
-        "RS Rating": rs_rating.iloc[-1][liq_syms_today].values,
-    }).sort_values("RS Rating", ascending=False).reset_index(drop=True)
-
-    # Industry Snapshot Helper (Today [-1] and 5 Sessions Ago [-6])
     def score_industries_at(pos: int) -> pd.DataFrame:
         mask_row = liq_mask.iloc[pos]
         active = mask_row[mask_row].index
@@ -505,14 +632,6 @@ def compute_analytics(
     themes["RS vs Mid150 (20D)"] = ind_20d.reindex(themes.index) - m150_st["20d"]
     themes["RS vs Sml250 (20D)"] = ind_20d.reindex(themes.index) - s250_st["20d"]
 
-    # Attach Top RS-ranked Symbols directly to each industry row
-    ind_to_syms = {}
-    for ind_name, grp in stock_df.groupby("Industry"):
-        syms = grp.sort_values("RS Rating", ascending=False)["Symbol"].tolist()
-        preview = ", ".join(syms[:6]) + (f" (+{len(syms) - 6})" if len(syms) > 6 else "")
-        ind_to_syms[ind_name] = preview
-    themes["Top Symbols"] = [ind_to_syms.get(ind, "") for ind in themes.index]
-
     def get_verdict(r):
         beats = int(r["RS vs N50 (20D)"] > 0) + int(r["RS vs Mid150 (20D)"] > 0) + int(r["RS vs Sml250 (20D)"] > 0)
         if r["Pct_Above_50EMA"] >= 60 and r["Median_RS"] >= 65 and beats >= 2:
@@ -533,6 +652,22 @@ def compute_analytics(
     themes["Verdict"] = themes.apply(get_verdict, axis=1)
     themes["Steam Check"] = themes.apply(get_steam, axis=1)
     themes = themes.sort_values("Rank").reset_index()
+
+    stock_df = pd.DataFrame({
+        "Symbol": liq_syms_today,
+        "Industry": sym_to_ind.loc[liq_syms_today].values,
+        "Close": c_last.values,
+        "1D %": (daily_ret.iloc[-1][liq_syms_today] * 100).values,
+        "Turnover (Cr)": (daily_turnover.iloc[-1][liq_syms_today] / 1e7).values,
+        "10D Avg Vol": avg_vol_10.iloc[-1][liq_syms_today].values,
+        "ADR % (20D)": adr_20.iloc[-1][liq_syms_today].values,
+        "Above 50 EMA": (c_last > ema_50.iloc[-1][liq_syms_today]).values,
+        "% From 52W High": ((c_last / high_52w.iloc[-1][liq_syms_today] - 1) * 100).values,
+        "% From 26W High": ((c_last / high_26w.iloc[-1][liq_syms_today] - 1) * 100).values,
+        "New 52W High": (h_last >= high_52w.iloc[-1][liq_syms_today] * 0.9995).values,
+        "New 52W Low": (l_last <= low_52w.iloc[-1][liq_syms_today] * 1.0005).values,
+        "RS Rating": rs_rating.iloc[-1][liq_syms_today].values,
+    }).sort_values("RS Rating", ascending=False).reset_index(drop=True)
 
     return pulse, health_history, hl_table, themes, ind_indices, nifty50, midcap150, smallcap250, stock_df
 
@@ -683,16 +818,6 @@ with st.sidebar:
     min_stocks = st.slider("Min Liquid Stocks per Industry", 2, 10, DEFAULT_MIN_STOCKS_PER_IND)
 
     st.divider()
-    st.header("Chart Launcher")
-    tc_choice = st.radio(
-        "TradingCharts Link Opens:",
-        ["tradingcharts.co (Standalone)", "charts.dhan.co (Dhan Login)"],
-        index=0,
-    )
-    tc_base_url = "https://tradingcharts.co" if "tradingcharts.co" in tc_choice else "https://charts.dhan.co"
-    st.caption("Tip: Click **Exact Chart ↗** for 1-click TradingView chart, or **Import to TradingCharts (.txt)** to bulk-load any list into your TradingCharts watchlist.")
-
-    st.divider()
     st.header("Custom Industry CSV (Optional)")
     uploaded_csv = st.file_uploader(
         "Override industry tags (Symbol,Industry CSV)",
@@ -750,13 +875,13 @@ st.caption(
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "1. Market Health",
     "2. Strong Themes",
-    "3. Emerging Shortlist",
+    "3. Emerging Shortlist & VCP",
     "4. Industry Index Charts",
     "5. Stock Screener & TV Export",
 ])
 
 # ==============================================================================
-# TAB 1: MARKET HEALTH, 3 BENCHMARKS, 52W HIGH/LOW & SYMBOL DRILL-DOWN
+# TAB 1: MARKET HEALTH, 3 BENCHMARKS & 52-WEEK HIGH VS LOW
 # ==============================================================================
 with tab1:
     regime_label, regime_color, swing_stance = get_health_regime(pulse["health_score"])
@@ -838,6 +963,7 @@ with tab1:
     st.divider()
 
     col_bchart, col_hlchart = st.columns(2)
+
     with col_bchart:
         st.subheader("60-Session Breadth Trend")
         fig_b = go.Figure()
@@ -871,42 +997,31 @@ with tab1:
 
     st.divider()
 
-    # NEW: Inspect Exact Symbols Behind Any Market Health Bucket
-    st.subheader("Inspect Stock Symbols Behind Any Market Health Count")
-    buckets = {
-        f"New 52-Week Highs ({int(stock_df['New 52W High'].sum())})": stock_df[stock_df["New 52W High"]],
-        f"New 52-Week Lows ({int(stock_df['New 52W Low'].sum())})": stock_df[stock_df["New 52W Low"]],
-        f"Near 52-Week Highs — Within 5% ({int(stock_df['Near 52W High'].sum())})": stock_df[stock_df["Near 52W High"]],
-        f"Near 52-Week Lows — Within 5% ({int(stock_df['Near 52W Low'].sum())})": stock_df[stock_df["Near 52W Low"]],
-        f"New 26-Week Highs ({int(stock_df['New 26W High'].sum())})": stock_df[stock_df["New 26W High"]],
-        f"New 26-Week Lows ({int(stock_df['New 26W Low'].sum())})": stock_df[stock_df["New 26W Low"]],
-        f"New 3-Month Highs ({int(stock_df['New 3M High'].sum())})": stock_df[stock_df["New 3M High"]],
-        f"New 1-Month Highs ({int(stock_df['New 1M High'].sum())})": stock_df[stock_df["New 1M High"]],
-        f"Monthly Thrust Winners: +25% in 20D ({int((stock_df['20D %'] >= 25.0).sum())})": stock_df[stock_df["20D %"] >= 25.0].sort_values("20D %", ascending=False),
-        f"Monthly Thrust Losers: -25% in 20D ({int((stock_df['20D %'] <= -25.0).sum())})": stock_df[stock_df["20D %"] <= -25.0].sort_values("20D %", ascending=True),
-        f"Today's Advancers ({int((stock_df['1D %'] > 0).sum())})": stock_df[stock_df["1D %"] > 0].sort_values("1D %", ascending=False),
-        f"Today's Decliners ({int((stock_df['1D %'] < 0).sum())})": stock_df[stock_df["1D %"] < 0].sort_values("1D %", ascending=True),
-        f"Above 50 EMA ({int(stock_df['Above 50 EMA'].sum())})": stock_df[stock_df["Above 50 EMA"]],
-        f"Above 200 DMA ({int(stock_df['Above 200 DMA'].sum())})": stock_df[stock_df["Above 200 DMA"]],
-    }
-    selected_bucket = st.selectbox("Select Market Health Bucket to View Symbols:", list(buckets.keys()))
-    clean_slug = selected_bucket.split("(")[0].strip().lower().replace(" ", "_").replace("—", "")
-    render_stock_table_with_charts(
-        buckets[selected_bucket],
-        tc_base=tc_base_url,
-        export_prefix=f"nse_{clean_slug}",
-        section_title=selected_bucket.split("(")[0].strip(),
-    )
-
-    st.divider()
-
-    st.subheader("Highs vs. Lows Across Timeframes")
-    st.dataframe(
-        hl_table,
-        width="stretch",
-        hide_index=True,
-        column_config={"Net New (H−L)": st.column_config.NumberColumn(format="%+d")},
-    )
+    col_tbl, col_52list = st.columns([1.15, 1.0])
+    with col_tbl:
+        st.subheader("Highs vs. Lows Across Timeframes")
+        st.dataframe(
+            hl_table,
+            width="stretch",
+            hide_index=True,
+            column_config={"Net New (H−L)": st.column_config.NumberColumn(format="%+d")},
+        )
+    with col_52list:
+        st.subheader("Today's Liquid 52-Week Highs")
+        new_hi_stocks = stock_df[stock_df["New 52W High"]][["Symbol", "Industry", "Close", "1D %", "RS Rating"]].head(15)
+        if not new_hi_stocks.empty:
+            st.dataframe(
+                new_hi_stocks,
+                width="stretch",
+                hide_index=True,
+                column_config={
+                    "Close": st.column_config.NumberColumn(format="%.2f"),
+                    "1D %": st.column_config.NumberColumn(format="%+.2f%%"),
+                    "RS Rating": st.column_config.NumberColumn(format="%.0f"),
+                },
+            )
+        else:
+            st.info("No liquid stocks hit a fresh 52-week high today.")
 
     st.divider()
 
@@ -938,29 +1053,30 @@ with tab1:
     )
 
 # ==============================================================================
-# TAB 2: STRONG THEMES (WITH SYMBOLS COLUMN + CLICKABLE THEME DRILL-DOWN)
+# TAB 2: STRONG THEMES
 # ==============================================================================
 with tab2:
     st.subheader("Strong Themes Ranked by Liquid Strength & Triple-Benchmark RS")
     display_cols = [
         "Rank", "5D Rank Shift", "Industry", "Verdict", "Steam Check",
-        "Stocks", "Top Symbols", "1D %", "5D %", "Pct_Above_50EMA", "Pct_Within_15_52W",
+        "Stocks", "1D %", "5D %", "Pct_Above_50EMA", "Pct_Within_15_52W", "Pct_Within_20_26W",
         "Median_RS", "RS vs N50 (20D)", "RS vs Mid150 (20D)", "RS vs Sml250 (20D)",
     ]
     st.dataframe(
         themes[display_cols].rename(columns={
             "Pct_Above_50EMA": "% Above 50 EMA",
             "Pct_Within_15_52W": "% Near 52W High",
+            "Pct_Within_20_26W": "% Near 26W High",
             "Median_RS": "Median RS",
         }),
         width="stretch",
         hide_index=True,
         column_config={
-            "Top Symbols": st.column_config.TextColumn("Top Liquid Symbols", width="large"),
             "1D %": st.column_config.NumberColumn(format="%+.2f%%"),
             "5D %": st.column_config.NumberColumn(format="%+.2f%%"),
             "% Above 50 EMA": st.column_config.NumberColumn(format="%.1f%%"),
             "% Near 52W High": st.column_config.NumberColumn(format="%.1f%%"),
+            "% Near 26W High": st.column_config.NumberColumn(format="%.1f%%"),
             "Median RS": st.column_config.NumberColumn(format="%.1f"),
             "RS vs N50 (20D)": st.column_config.NumberColumn(format="%+.2f%%"),
             "RS vs Mid150 (20D)": st.column_config.NumberColumn(format="%+.2f%%"),
@@ -968,25 +1084,8 @@ with tab2:
         },
     )
 
-    st.divider()
-    st.subheader("Open Any Strong Theme's Stocks in TradingCharts / TradingView")
-    theme_options = [
-        f"#{r['Rank']} {r['Industry']} ({int(r['Stocks'])} stocks — {r['Verdict']})"
-        for _, r in themes.iterrows()
-    ]
-    chosen_theme_label = st.selectbox("Select Strong Theme to Inspect All Symbols:", theme_options)
-    chosen_theme_ind = themes.iloc[theme_options.index(chosen_theme_label)]["Industry"]
-    theme_stocks = stock_df[stock_df["Industry"] == chosen_theme_ind]
-    render_stock_table_with_charts(
-        theme_stocks,
-        tc_base=tc_base_url,
-        export_prefix=f"theme_{chosen_theme_ind.lower().replace(' ', '_')}",
-        section_title=chosen_theme_ind,
-        show_industry=False,
-    )
-
 # ==============================================================================
-# TAB 3: EMERGING SHORTLIST (WITH SYMBOLS COLUMN + CLICKABLE DRILL-DOWN)
+# TAB 3: EMERGING SHORTLIST + DAILY & HOURLY VCP SCANNER (CHANGE #2)
 # ==============================================================================
 with tab3:
     st.subheader("Auto-Flagged Emerging Industries (50-DMA Inflection + Rank Jump + RS)")
@@ -996,7 +1095,7 @@ with tab3:
     ]
 
     em_cols = [
-        "Emerging Flag", "Emerging Score", "Industry", "Stocks", "Top Symbols", "Rank",
+        "Emerging Flag", "Emerging Score", "Industry", "Stocks", "Rank",
         "5D Rank Shift", "Pct_Above_50EMA", "5D Breadth Delta",
         "RS vs N50 (20D)", "RS vs Mid150 (20D)", "RS vs Sml250 (20D)",
         "EW % From 20EMA", "Active Signals",
@@ -1007,7 +1106,6 @@ with tab3:
         hide_index=True,
         column_config={
             "Emerging Score": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f"),
-            "Top Symbols": st.column_config.TextColumn("Top Liquid Symbols", width="large"),
             "% Above 50 EMA": st.column_config.NumberColumn(format="%.1f%%"),
             "5D Breadth Delta": st.column_config.NumberColumn(format="%+.1f pp"),
             "RS vs N50 (20D)": st.column_config.NumberColumn(format="%+.2f%%"),
@@ -1017,24 +1115,6 @@ with tab3:
         },
     )
 
-    st.divider()
-    st.subheader("Inspect Stocks Inside Emerging Industries")
-    em_source_df = view_em if not view_em.empty else emerging_df.head(10)
-    em_choice_labels = [
-        f"{r['Industry']} — Score {r['Emerging Score']:.0f} ({int(r['Stocks'])} stocks)"
-        for _, r in em_source_df.iterrows()
-    ]
-    chosen_em_label = st.selectbox("Select Industry to Open Symbols:", em_choice_labels)
-    chosen_em_ind = em_source_df.iloc[em_choice_labels.index(chosen_em_label)]["Industry"]
-    render_stock_table_with_charts(
-        stock_df[stock_df["Industry"] == chosen_em_ind],
-        tc_base=tc_base_url,
-        export_prefix=f"emerging_{chosen_em_ind.lower().replace(' ', '_')}",
-        section_title=chosen_em_ind,
-        show_industry=False,
-    )
-
-    st.divider()
     flagged_inds = emerging_df[
         emerging_df["Emerging Flag"].isin(["PRIME EMERGING", "EARLY INFLECTION"])
     ]["Industry"].tolist()
@@ -1052,13 +1132,101 @@ with tab3:
             tv_lines.append(f"###{ind_name.upper()}")
             tv_lines.extend([f"NSE:{sym}" for sym in grp["Symbol"].tolist()])
         st.download_button(
-            label=f"Download Combined Emerging Watchlist (.txt) — {len(em_stocks)} setups across {len(flagged_inds)} themes",
+            label=f"Download Emerging Watchlist (.txt) — {len(em_stocks)} liquid setups",
             data="\n".join(tv_lines),
             file_name=f"nse_emerging_shortlist_{datetime.now().strftime('%Y%m%d')}.txt",
             mime="text/plain",
         )
     else:
-        st.info("No industries currently trigger PRIME EMERGING or EARLY INFLECTION. Tick 'Show all industries' above to inspect top-scoring candidates.")
+        st.info("No industries currently trigger PRIME EMERGING or EARLY INFLECTION. Tick 'Show all industries' above to inspect scores.")
+
+    st.divider()
+
+    # --- NEW: DAILY & HOURLY (1H) VCP PATTERN SCANNER ---
+    st.subheader("Daily & Hourly (1H) VCP Pattern Scanner — Tab 3 Stocks")
+
+    vcp_c1, vcp_c2, vcp_c3 = st.columns([1.7, 1.1, 1.2])
+    scope_options = ["Flagged Emerging Themes (Prime + Early)", "Top 5 Emerging Industries (by Score)"]
+    default_scope_idx = 0 if flagged_inds else 1
+    vcp_scope = vcp_c1.radio("Scan Universe:", scope_options, index=default_scope_idx, horizontal=True)
+    only_vcp_hits = vcp_c2.checkbox("Show only VCP matches (A+ / Building)", value=True)
+    run_hourly_btn = vcp_c3.button("Scan Hourly (1H) VCP Now", type="primary", width="stretch")
+
+    scan_inds = flagged_inds if (vcp_scope == scope_options[0] and flagged_inds) else emerging_df.head(5)["Industry"].tolist()
+    vcp_candidate_syms = (
+        stock_df[stock_df["Industry"].isin(scan_inds)]
+        .sort_values("RS Rating", ascending=False)["Symbol"]
+        .tolist()
+    )
+
+    daily_vcp_df = scan_daily_vcp(data, stock_df, vcp_candidate_syms)
+
+    if run_hourly_btn and not daily_vcp_df.empty:
+        top_syms_for_1h = tuple(daily_vcp_df.head(40)["Symbol"].tolist())
+        with st.spinner(f"Scanning 1-Hour (1H) VCP setups across {len(top_syms_for_1h)} Tab 3 stocks..."):
+            st.session_state["hourly_vcp_df"] = scan_hourly_vcp(top_syms_for_1h)
+
+    if not daily_vcp_df.empty:
+        vcp_display = daily_vcp_df.copy()
+        hourly_saved = st.session_state.get("hourly_vcp_df")
+
+        if isinstance(hourly_saved, pd.DataFrame) and not hourly_saved.empty:
+            vcp_display = vcp_display.merge(hourly_saved, on="Symbol", how="left")
+            vcp_display["Hourly VCP"] = vcp_display["Hourly VCP"].fillna("—")
+            vcp_display["1H Score"] = vcp_display["1H Score"].fillna(0.0)
+            vcp_display = vcp_display.sort_values(["Daily Score", "1H Score"], ascending=[False, False])
+            if only_vcp_hits:
+                vcp_display = vcp_display[
+                    (vcp_display["Daily VCP"] != "—") | (vcp_display["Hourly VCP"] != "—")
+                ]
+        else:
+            if only_vcp_hits:
+                vcp_display = vcp_display[vcp_display["Daily VCP"] != "—"]
+
+        st.caption(
+            f"Scanning **{len(vcp_candidate_syms)} liquid stocks** across: {', '.join(scan_inds)}. "
+            "Confirm final pivot and volume dry-up visually on your chart."
+        )
+
+        if not vcp_display.empty:
+            vcp_col_order = ["Symbol", "Industry", "Daily VCP", "Daily Score"]
+            if "Hourly VCP" in vcp_display.columns:
+                vcp_col_order += ["Hourly VCP", "1H Score"]
+            vcp_col_order += [
+                "Close", "1D %", "Pivot", "% To Pivot", "Tight Stop",
+                "Risk %", "Shelf %", "Vol Ratio", "RS Rating",
+            ]
+
+            st.dataframe(
+                vcp_display[vcp_col_order],
+                width="stretch",
+                hide_index=True,
+                column_config={
+                    "Daily Score": st.column_config.ProgressColumn("Daily Score", min_value=0, max_value=100, format="%.0f"),
+                    "1H Score": st.column_config.ProgressColumn("1H Score", min_value=0, max_value=100, format="%.0f"),
+                    "Close": st.column_config.NumberColumn(format="%.2f"),
+                    "1D %": st.column_config.NumberColumn(format="%+.2f%%"),
+                    "Pivot": st.column_config.NumberColumn(format="%.2f"),
+                    "% To Pivot": st.column_config.NumberColumn(format="%+.1f%%"),
+                    "Tight Stop": st.column_config.NumberColumn(format="%.2f"),
+                    "Risk %": st.column_config.NumberColumn(format="%.1f%%"),
+                    "Shelf %": st.column_config.NumberColumn(format="%.1f%%"),
+                    "Vol Ratio": st.column_config.NumberColumn(format="%.2fx"),
+                    "RS Rating": st.column_config.NumberColumn(format="%.0f"),
+                },
+            )
+
+            vcp_txt = ["###TAB_3_VCP_SETUPS"] + [f"NSE:{s}" for s in vcp_display["Symbol"].tolist()]
+            st.download_button(
+                label=f"Download VCP Watchlist (.txt) — {len(vcp_display)} stocks",
+                data="\n".join(vcp_txt),
+                file_name=f"tab3_vcp_setups_{datetime.now().strftime('%Y%m%d')}.txt",
+                mime="text/plain",
+            )
+        else:
+            st.info("No stocks matched A+ or Building VCP today. Untick 'Show only VCP matches' above to inspect all Tab 3 VCP scores.")
+    else:
+        st.info("No liquid stocks found in the selected Tab 3 industries.")
 
 # ==============================================================================
 # TAB 4: EQUAL-WEIGHTED INDUSTRY INDEX CHARTS
@@ -1095,13 +1263,7 @@ with tab4:
     st.plotly_chart(fig, width="stretch")
 
     st.markdown(f"**Liquid Constituents in {selected_ind}:**")
-    render_stock_table_with_charts(
-        stock_df[stock_df["Industry"] == selected_ind],
-        tc_base=tc_base_url,
-        export_prefix=f"ind_{selected_ind.lower().replace(' ', '_')}",
-        section_title=selected_ind,
-        show_industry=False,
-    )
+    st.dataframe(stock_df[stock_df["Industry"] == selected_ind], width="stretch", hide_index=True)
 
 # ==============================================================================
 # TAB 5: STOCK SCREENER & WATCHLIST EXPORT
@@ -1122,26 +1284,31 @@ with tab5:
         filtered = filtered[filtered["New 52W High"]]
     filtered = filtered[filtered["RS Rating"] >= min_rs_filter]
 
-    render_stock_table_with_charts(
-        filtered,
-        tc_base=tc_base_url,
-        export_prefix="nse_screener_filtered",
-        section_title="FILTERED SCREENER",
-        show_industry=True,
+    st.dataframe(
+        filtered.drop(columns=["New 52W High", "New 52W Low"]),
+        width="stretch",
+        hide_index=True,
+        column_config={
+            "Close": st.column_config.NumberColumn(format="%.2f"),
+            "1D %": st.column_config.NumberColumn(format="%+.2f%%"),
+            "Turnover (Cr)": st.column_config.NumberColumn(format="%.1f"),
+            "ADR % (20D)": st.column_config.NumberColumn(format="%.2f%%"),
+            "% From 52W High": st.column_config.NumberColumn(format="%+.1f%%"),
+            "% From 26W High": st.column_config.NumberColumn(format="%+.1f%%"),
+            "RS Rating": st.column_config.NumberColumn(format="%.0f"),
+        },
     )
 
-    if not filtered.empty:
-        rank_order = dict(zip(themes["Industry"], themes["Rank"]))
-        grouped_df = filtered.copy()
-        grouped_df["ThemeRank"] = grouped_df["Industry"].map(rank_order).fillna(999)
-        tv_lines = []
-        for ind_name, grp in grouped_df.sort_values(["ThemeRank", "RS Rating"], ascending=[True, False]).groupby("Industry", sort=False):
-            tv_lines.append(f"###{ind_name.upper()}")
-            tv_lines.extend([f"NSE:{sym}" for sym in grp["Symbol"].tolist()])
+    rank_order = dict(zip(themes["Industry"], themes["Rank"]))
+    filtered["ThemeRank"] = filtered["Industry"].map(rank_order).fillna(999)
+    tv_lines = []
+    for ind_name, grp in filtered.sort_values(["ThemeRank", "RS Rating"], ascending=[True, False]).groupby("Industry", sort=False):
+        tv_lines.append(f"###{ind_name.upper()}")
+        tv_lines.extend([f"NSE:{sym}" for sym in grp["Symbol"].tolist()])
 
-        st.download_button(
-            label=f"Download Grouped Watchlist (.txt) — {len(filtered)} stocks sorted by Strong Theme",
-            data="\n".join(tv_lines),
-            file_name=f"nse_strong_themes_grouped_{datetime.now().strftime('%Y%m%d')}.txt",
-            mime="text/plain",
-        )
+    st.download_button(
+        label=f"Download Full Watchlist (.txt) — {len(filtered)} stocks grouped by Strong Theme",
+        data="\n".join(tv_lines),
+        file_name=f"nse_strong_themes_{datetime.now().strftime('%Y%m%d')}.txt",
+        mime="text/plain",
+    )
