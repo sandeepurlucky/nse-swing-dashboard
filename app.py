@@ -16,8 +16,9 @@ st.set_page_config(page_title="NSE Breadth & Strong Themes Ledger", layout="wide
 DATA_FILE = os.path.join("data", "nse_market_data.pkl.gz")
 INDUSTRY_FILE = os.path.join("data", "industry_master.csv")
 
-DEFAULT_MIN_AVG_VOL_10D = 100_000   # 10D average volume threshold
-DEFAULT_MIN_TURNOVER_CR = 18.0      # Daily turnover threshold (₹ Crore)
+DEFAULT_MIN_AVG_VOL_10D = 100_000   # 10D average volume threshold (unchanged)
+DEFAULT_MIN_TURNOVER_CR = 18.0      # Turnover threshold (₹ Crore)
+DEFAULT_MIN_PRICE = 30.0            # Minimum stock close price (₹)
 DEFAULT_MIN_ADR_PCT = 2.5           # Optional 20D ADR% threshold
 DEFAULT_MIN_STOCKS_PER_IND = 3      # Min liquid stocks per industry
 
@@ -60,11 +61,6 @@ def _clean_uploaded_csv(df: pd.DataFrame) -> pd.DataFrame:
 # 2. CHART LINK & WATCHLIST HELPERS (TRADINGCHARTS + TRADINGVIEW)
 # ==============================================================================
 def build_chart_urls(symbols: pd.Series, tc_base: str) -> tuple[pd.Series, pd.Series]:
-    """
-    Returns (tradingcharts_urls, tradingview_urls).
-    Uses safe hash fragments for TradingCharts so it opens cleanly without 404s,
-    and direct NSE symbol links for TradingView.
-    """
     clean_base = tc_base.rstrip("/")
     tc_urls = symbols.apply(lambda s: f"{clean_base}/#NSE:{s}")
     tv_urls = symbols.apply(
@@ -81,7 +77,6 @@ def render_stock_table_with_charts(
     show_industry: bool = True,
     max_rows: int | None = None,
 ):
-    """Renders a stock table with clickable TradingCharts + TradingView links, copy strip, and .txt export."""
     if df.empty:
         st.info("No liquid stocks match this selection today.")
         return
@@ -95,7 +90,7 @@ def render_stock_table_with_charts(
     if show_industry and "Industry" in view.columns:
         cols.append("Industry")
     for c in [
-        "Close", "1D %", "20D %", "Turnover (Cr)", "10D Avg Vol",
+        "Close", "1D %", "20D %", "20D Med TO (Cr)", "Turnover (Cr)", "10D Avg Vol",
         "ADR % (20D)", "Above 50 EMA", "% From 52W High", "% From 26W High", "RS Rating",
     ]:
         if c in view.columns:
@@ -111,6 +106,7 @@ def render_stock_table_with_charts(
             "Close": st.column_config.NumberColumn(format="%.2f"),
             "1D %": st.column_config.NumberColumn(format="%+.2f%%"),
             "20D %": st.column_config.NumberColumn(format="%+.1f%%"),
+            "20D Med TO (Cr)": st.column_config.NumberColumn(format="%.1f"),
             "Turnover (Cr)": st.column_config.NumberColumn(format="%.1f"),
             "10D Avg Vol": st.column_config.NumberColumn(format="%,.0f"),
             "ADR % (20D)": st.column_config.NumberColumn(format="%.2f%%"),
@@ -131,7 +127,7 @@ def render_stock_table_with_charts(
             data="\n".join(txt_lines),
             file_name=f"{export_prefix}_{datetime.now().strftime('%Y%m%d')}.txt",
             mime="text/plain",
-            key=f"dl_{export_prefix}_{len(syms)}_{hash(section_title)}",
+            key=f"dl_{export_prefix}_{len(syms)}_{abs(hash(str(section_title)))}",
         )
     with col_cp:
         with st.expander(f"Copy symbols list ({len(syms)} stocks)"):
@@ -220,9 +216,10 @@ def compute_analytics(
     ind_map: pd.DataFrame,
     min_avg_vol_10d: int,
     min_turnover_cr: float,
+    min_price: float,
     apply_adr_filter: bool,
     min_adr_pct: float,
-    use_10d_avg_turnover: bool,
+    use_20d_median_turnover: bool,
     min_stocks_per_ind: int,
 ):
     close = data["close"]
@@ -244,13 +241,18 @@ def compute_analytics(
     midcap150 = _align_bench(data.get("midcap150"), fallback=nifty50)
     smallcap250 = _align_bench(data.get("smallcap250"), fallback=midcap150)
 
-    # Liquidity & Volatility Filters
+    # Liquidity, Price & Volatility Filters
     avg_vol_10 = vol.rolling(10).mean()
     daily_turnover = close * vol
-    turnover_metric = daily_turnover.rolling(10).mean() if use_10d_avg_turnover else daily_turnover
+    med_turnover_20 = daily_turnover.rolling(20, min_periods=10).median()
+    turnover_metric = med_turnover_20 if use_20d_median_turnover else daily_turnover
     adr_20 = ((high / low).rolling(20).mean() - 1.0) * 100.0
 
-    liq_mask = (avg_vol_10 > min_avg_vol_10d) & (turnover_metric > min_turnover_cr * 1e7)
+    liq_mask = (
+        (avg_vol_10 > min_avg_vol_10d)
+        & (turnover_metric > min_turnover_cr * 1e7)
+        & (close > min_price)
+    )
     if apply_adr_filter:
         liq_mask = liq_mask & (adr_20 > min_adr_pct)
 
@@ -440,6 +442,7 @@ def compute_analytics(
         "Close": c_last.values,
         "1D %": (daily_ret.iloc[-1][liq_syms_today] * 100).values,
         "20D %": (ret_20d.iloc[-1][liq_syms_today] * 100).values,
+        "20D Med TO (Cr)": (med_turnover_20.iloc[-1][liq_syms_today] / 1e7).values,
         "Turnover (Cr)": (daily_turnover.iloc[-1][liq_syms_today] / 1e7).values,
         "10D Avg Vol": avg_vol_10.iloc[-1][liq_syms_today].values,
         "ADR % (20D)": adr_20.iloc[-1][liq_syms_today].values,
@@ -505,7 +508,6 @@ def compute_analytics(
     themes["RS vs Mid150 (20D)"] = ind_20d.reindex(themes.index) - m150_st["20d"]
     themes["RS vs Sml250 (20D)"] = ind_20d.reindex(themes.index) - s250_st["20d"]
 
-    # Attach Top RS-ranked Symbols directly to each industry row
     ind_to_syms = {}
     for ind_name, grp in stock_df.groupby("Industry"):
         syms = grp.sort_values("RS Rating", ascending=False)["Symbol"].tolist()
@@ -677,7 +679,8 @@ with st.sidebar:
     st.header("Liquidity Filters")
     min_avg_vol = st.number_input("10D Avg Volume Above", value=DEFAULT_MIN_AVG_VOL_10D, step=25_000)
     min_turnover = st.number_input("Turnover Above (₹ Crore)", value=DEFAULT_MIN_TURNOVER_CR, step=2.0)
-    use_avg_to = st.checkbox("Use 10D Avg Turnover (smoother indices)", value=False)
+    use_med_to = st.checkbox("Use 20D Median Turnover (filters 1-day spikes)", value=True)
+    min_price = st.number_input("Stock Price Above (₹)", value=DEFAULT_MIN_PRICE, step=10.0)
     apply_adr = st.checkbox("Filter by 20D ADR%", value=False)
     min_adr = st.number_input("Min 20D ADR%", value=DEFAULT_MIN_ADR_PCT, step=0.5, disabled=not apply_adr)
     min_stocks = st.slider("Min Liquid Stocks per Industry", 2, 10, DEFAULT_MIN_STOCKS_PER_IND)
@@ -722,14 +725,15 @@ pulse, health_history, hl_table, themes, ind_indices, nifty50, midcap150, smallc
     ind_map=ind_map,
     min_avg_vol_10d=min_avg_vol,
     min_turnover_cr=min_turnover,
+    min_price=min_price,
     apply_adr_filter=apply_adr,
     min_adr_pct=min_adr,
-    use_10d_avg_turnover=use_avg_to,
+    use_20d_median_turnover=use_med_to,
     min_stocks_per_ind=min_stocks,
 )
 
 if pulse is None:
-    st.warning("No stocks passed your current liquidity filters. Try lowering volume or turnover in the sidebar.")
+    st.warning("No stocks passed your current liquidity filters. Try lowering volume, turnover, or price in the sidebar.")
     st.stop()
 
 emerging_df = score_emerging_industries(
@@ -871,7 +875,6 @@ with tab1:
 
     st.divider()
 
-    # NEW: Inspect Exact Symbols Behind Any Market Health Bucket
     st.subheader("Inspect Stock Symbols Behind Any Market Health Count")
     buckets = {
         f"New 52-Week Highs ({int(stock_df['New 52W High'].sum())})": stock_df[stock_df["New 52W High"]],
