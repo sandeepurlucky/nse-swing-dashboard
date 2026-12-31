@@ -1,0 +1,40 @@
+name: Daily NSE Data Update
+
+on:
+  schedule:
+    # Runs Monday to Friday at 10:45 UTC = 4:15 PM IST
+    - cron: "45 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-nse-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install required packages
+        run: pip install --upgrade yfinance pandas numpy requests
+
+      - name: Build full-NSE liquid dataset
+        run: python build_data.py
+
+      - name: Commit updated data to repository
+        run: |
+          git config user.name "NSE Breadth Bot"
+          git config user.email "actions@github.com"
+          git add data/nse_market_data.pkl.gz data/industry_master.csv
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "Auto-update NSE EOD breadth data"
+            git push
+          fi
