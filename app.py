@@ -16,7 +16,7 @@ import yfinance as yf
 # ==============================================================================
 st.set_page_config(page_title="NSE Breadth & Strong Themes Ledger", layout="wide")
 
-CACHE_FILE = "nse_price_cache.pkl"
+CACHE_FILE = "nse_price_cache_v2.pkl"
 CUSTOM_INDUSTRY_CSV = "nse_industries.csv"
 
 NIFTY_TOTAL_MKT_URL = "https://www.niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv"
@@ -47,10 +47,6 @@ def _clean_ind_df(df: pd.DataFrame) -> pd.DataFrame:
 
 @st.cache_data(ttl=86400)
 def fetch_default_industry_map() -> tuple[pd.DataFrame | None, str]:
-    """
-    Tries custom repo CSV first, then NSE Nifty Total Market (~750 stocks),
-    then Nifty 500. Returns (df, source_label).
-    """
     if os.path.exists(CUSTOM_INDUSTRY_CSV):
         return _clean_ind_df(pd.read_csv(CUSTOM_INDUSTRY_CSV)), "Custom Repo CSV (nse_industries.csv)"
 
@@ -139,9 +135,9 @@ def fetch_ohlcv_data(symbols: list[str], force_refresh: bool = False) -> dict:
         progress.progress((idx + 1) / total_chunks, text=f"Downloaded batch {idx + 1}/{total_chunks}...")
         time.sleep(0.25)
 
-    # Fetch Dual Benchmarks: Nifty 500 (^CRSLDX) & MidSmall 400 proxy (^CNXMID + ^CNXSC)
+    bench_tickers = ["^CRSLDX", "^NSEI", "MID150BEES.NS", "HDFCSML250.NS", "SMALLCAP.NS"]
     bench_raw = yf.download(
-        ["^CRSLDX", "^CNXMID", "^CNXSC", "^NSEI"],
+        bench_tickers,
         period="15mo",
         interval="1d",
         auto_adjust=True,
@@ -152,8 +148,10 @@ def fetch_ohlcv_data(symbols: list[str], force_refresh: bool = False) -> dict:
     bench_close = _strip_tz(bench_close)
 
     def _get_col(name):
-        if name in bench_close.columns and bench_close[name].dropna().shape[0] > 20:
-            return bench_close[name].dropna()
+        if name in bench_close.columns:
+            s = bench_close[name].dropna()
+            if len(s) > 20:
+                return s
         return None
 
     n500 = _get_col("^CRSLDX")
@@ -161,17 +159,25 @@ def fetch_ohlcv_data(symbols: list[str], force_refresh: bool = False) -> dict:
         n500 = _get_col("^NSEI")
     n500 = n500.rename("NIFTY500") if n500 is not None else pd.Series(dtype=float, name="NIFTY500")
 
-    mid = _get_col("^CNXMID")
-    sml = _get_col("^CNXSC")
-    if mid is not None and sml is not None:
-        ms_ret = 0.5 * mid.pct_change(fill_method=None) + 0.5 * sml.pct_change(fill_method=None)
+    mid150 = _get_col("MID150BEES.NS")
+    sml250 = _get_col("HDFCSML250.NS")
+    if sml250 is None:
+        sml250 = _get_col("SMALLCAP.NS")
+
+    if mid150 is not None and sml250 is not None:
+        aligned = pd.concat([mid150.rename("mid"), sml250.rename("sml")], axis=1).ffill().dropna()
+        ms_ret = 0.65 * aligned["mid"].pct_change(fill_method=None) + 0.35 * aligned["sml"].pct_change(fill_method=None)
         ms400 = ((1.0 + ms_ret.fillna(0.0)).cumprod() * 100.0).rename("MIDSMALL400")
-    elif mid is not None:
-        ms400 = mid.rename("MIDSMALL400")
-    elif sml is not None:
-        ms400 = sml.rename("MIDSMALL400")
+        ms400_source = "Midcap 150 + Smallcap 250 ETF Blend"
+    elif mid150 is not None:
+        ms400 = mid150.rename("MIDSMALL400")
+        ms400_source = "Midcap 150 ETF (MID150BEES)"
+    elif sml250 is not None:
+        ms400 = sml250.rename("MIDSMALL400")
+        ms400_source = "Smallcap 250 ETF"
     else:
         ms400 = n500.rename("MIDSMALL400")
+        ms400_source = "Fallback (Nifty 500)"
 
     progress.empty()
 
@@ -191,6 +197,7 @@ def fetch_ohlcv_data(symbols: list[str], force_refresh: bool = False) -> dict:
         "volume": _merge(vol_parts),
         "nifty500": n500,
         "midsmall400": ms400,
+        "ms400_source": ms400_source,
     }
 
     with open(CACHE_FILE, "wb") as f:
@@ -200,7 +207,79 @@ def fetch_ohlcv_data(symbols: list[str], force_refresh: bool = False) -> dict:
 
 
 # ==============================================================================
-# 3. CORE ANALYTICS (BREADTH PULSE, EQUAL-WEIGHTED INDICES & STRONG THEMES)
+# 3. MARKET HEALTH HELPER (REGIME + 60-DAY STRIP HTML)
+# ==============================================================================
+def get_health_regime(score: float) -> tuple[str, str, str]:
+    """Returns (label, hex_color, actionable_swing_stance)."""
+    if score >= 70:
+        return (
+            "GREEN — Risk-On (Healthy Uptrend)",
+            "#16a34a",
+            "Full swing sizing allowed. Focus on clean base breakouts in Leading & Prime Emerging themes.",
+        )
+    if score >= 52:
+        return (
+            "YELLOW — Selective / Transitional",
+            "#eab308",
+            "Half-to-normal sizing. Be picky—stick strictly to industries outperforming both Nifty 500 & MidSmall 400.",
+        )
+    if score >= 35:
+        return (
+            "ORANGE — Defensive / Cautious",
+            "#f97316",
+            "Small pilot positions only (25%–50% size). Keep stops tight and protect cash until 50-EMA breadth clears 50%.",
+        )
+    return (
+        "RED — Risk-Off (Capital Preservation)",
+        "#dc2626",
+        "Stay mostly in cash. Avoid chasing breakouts; build your watchlist of stocks holding up best on red days.",
+    )
+
+
+def render_daily_strip_html(label: str, values: pd.Series, dates: pd.DatetimeIndex, kind: str = "breadth") -> str:
+    squares = []
+    for dt, val in zip(dates, values):
+        dt_str = dt.strftime("%d %b %Y")
+        if pd.isna(val):
+            color = "#475569"
+            val_str = "N/A"
+        else:
+            if kind == "health":
+                val_str = f"{val:.1f} / 100"
+                color = "#16a34a" if val >= 70 else ("#eab308" if val >= 52 else ("#f97316" if val >= 35 else "#dc2626"))
+            elif kind == "thrust":
+                val_str = f"{int(round(val)):+d}"
+                color = "#16a34a" if val >= 15 else ("#4ade80" if val > 0 else ("#f59e0b" if val >= -15 else "#dc2626"))
+            else:
+                val_str = f"{val:.1f}%"
+                color = "#16a34a" if val >= 60 else ("#4ade80" if val >= 50 else ("#f59e0b" if val >= 35 else "#dc2626"))
+
+        squares.append(
+            f'<div title="{dt_str}: {val_str}" '
+            f'style="flex:1; min-width:5px; height:18px; background:{color}; border-radius:3px;"></div>'
+        )
+
+    latest_val = values.iloc[-1]
+    if pd.isna(latest_val):
+        latest_txt = "—"
+    elif kind == "health":
+        latest_txt = f"{latest_val:.0f}/100"
+    elif kind == "thrust":
+        latest_txt = f"{int(round(latest_val)):+d}"
+    else:
+        latest_txt = f"{latest_val:.1f}%"
+
+    return (
+        f'<div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">'
+        f'  <div style="width:150px; font-size:13px; font-weight:600; flex-shrink:0;">{label}</div>'
+        f'  <div style="display:flex; flex:1; gap:2px;">{"".join(squares)}</div>'
+        f'  <div style="width:65px; text-align:right; font-size:13px; font-weight:700; flex-shrink:0;">{latest_txt}</div>'
+        f'</div>'
+    )
+
+
+# ==============================================================================
+# 4. CORE ANALYTICS (MARKET HEALTH HISTORY, BREADTH, EQUAL-WEIGHTED INDICES)
 # ==============================================================================
 def compute_analytics(
     data: dict,
@@ -222,8 +301,8 @@ def compute_analytics(
     close, high, low, vol = close[valid_syms], high[valid_syms], low[valid_syms], vol[valid_syms]
     sym_to_ind = sym_to_ind.loc[valid_syms]
 
-    nifty500 = data["nifty500"].reindex(close.index).ffill()
-    midsmall400 = data["midsmall400"].reindex(close.index).ffill()
+    nifty500 = data["nifty500"].reindex(close.index).ffill().bfill()
+    midsmall400 = data["midsmall400"].reindex(close.index).ffill().bfill()
 
     # Liquidity & Volatility Filters
     avg_vol_10 = vol.rolling(10).mean()
@@ -235,12 +314,21 @@ def compute_analytics(
     if apply_adr_filter:
         liq_mask = liq_mask & (adr_20 > min_adr_pct)
 
-    # Technical Indicators
+    # Technical Indicators (Stock Level)
     daily_ret = close.pct_change(fill_method=None)
+    ema_20 = close.ewm(span=20, adjust=False).mean()
     ema_50 = close.ewm(span=50, adjust=False).mean()
-    sma_200 = close.rolling(200).mean()
-    high_26w = high.rolling(126).max()
-    low_26w = low.rolling(126).min()
+    sma_200 = close.rolling(200, min_periods=150).mean()
+
+    high_1m = high.rolling(21, min_periods=15).max()
+    low_1m = low.rolling(21, min_periods=15).min()
+    high_3m = high.rolling(63, min_periods=45).max()
+    low_3m = low.rolling(63, min_periods=45).min()
+    high_26w = high.rolling(126, min_periods=90).max()
+    low_26w = low.rolling(126, min_periods=90).min()
+    high_52w = high.rolling(252, min_periods=180).max()
+    low_52w = low.rolling(252, min_periods=180).min()
+
     ret_20d = close.pct_change(20, fill_method=None)
 
     # Weighted Relative Strength Rating (1-99 percentile across liquid stocks)
@@ -257,38 +345,112 @@ def compute_analytics(
     ind_daily_ret = clean_liq_ret.T.groupby(sym_to_ind).mean().T.fillna(0.0)
     ind_indices = (1.0 + ind_daily_ret).cumprod() * 100.0
 
+    # ==========================================================================
+    # HISTORICAL DAILY MARKET HEALTH LEDGER (VECTORIZED FOR 60-SESSION VIEW)
+    # ==========================================================================
+    liq_count_s = liq_mask.sum(axis=1).replace(0, np.nan)
+    adv_s = ((daily_ret > 0) & liq_mask).sum(axis=1)
+    dec_s = ((daily_ret < 0) & liq_mask).sum(axis=1)
+    pct_20_s = ((close > ema_20) & liq_mask).sum(axis=1) / liq_count_s * 100.0
+    pct_50_s = ((close > ema_50) & liq_mask).sum(axis=1) / liq_count_s * 100.0
+    pct_200_s = ((close > sma_200) & liq_mask).sum(axis=1) / liq_count_s * 100.0
+    hi_26w_s = ((close >= high_26w * 0.95) & liq_mask).sum(axis=1)
+    lo_26w_s = ((close <= low_26w * 1.05) & liq_mask).sum(axis=1)
+    thrust_s = ((ret_20d >= 0.25) & liq_mask).sum(axis=1) - ((ret_20d <= -0.25) & liq_mask).sum(axis=1)
+
+    n500_ema20 = nifty500.ewm(span=20, adjust=False).mean()
+    n500_ema50 = nifty500.ewm(span=50, adjust=False).mean()
+    ms400_ema20 = midsmall400.ewm(span=20, adjust=False).mean()
+    ms400_ema50 = midsmall400.ewm(span=50, adjust=False).mean()
+
+    bench_pts = (
+        (nifty500 > n500_ema20).astype(float) * 6.25
+        + (nifty500 > n500_ema50).astype(float) * 6.25
+        + (midsmall400 > ms400_ema20).astype(float) * 6.25
+        + (midsmall400 > ms400_ema50).astype(float) * 6.25
+    )
+    b50_pts = np.clip((pct_50_s - 20.0) / 55.0, 0.0, 1.0) * 25.0
+    b20_pts = np.clip((pct_20_s - 20.0) / 55.0, 0.0, 1.0) * 15.0
+    b200_pts = np.clip((pct_200_s - 25.0) / 50.0, 0.0, 1.0) * 15.0
+    hl_pts = (hi_26w_s / (hi_26w_s + lo_26w_s).replace(0, np.nan)).fillna(0.5) * 10.0
+    thrust_pts = np.clip((thrust_s + 20.0) / 40.0, 0.0, 1.0) * 10.0
+
+    health_score_s = (bench_pts + b50_pts + b20_pts + b200_pts + hl_pts + thrust_pts).round(1)
+
+    health_history = pd.DataFrame({
+        "N500 1D %": nifty500.pct_change(1, fill_method=None) * 100.0,
+        "MS400 1D %": midsmall400.pct_change(1, fill_method=None) * 100.0,
+        "Liquid": liq_count_s.fillna(0).astype(int),
+        "Adv": adv_s.astype(int),
+        "Dec": dec_s.astype(int),
+        "A/D": (adv_s / dec_s.replace(0, 1)).round(2),
+        "% > 20 EMA": pct_20_s.round(1),
+        "% > 50 EMA": pct_50_s.round(1),
+        "% > 200 DMA": pct_200_s.round(1),
+        "26W Highs": hi_26w_s.astype(int),
+        "26W Lows": lo_26w_s.astype(int),
+        "Thrust (±25%)": thrust_s.astype(int),
+        "Health Score": health_score_s,
+    }, index=close.index)
+
     # Market Breadth Pulse (Latest Session)
     today_liq = liq_mask.iloc[-1]
     liq_syms_today = today_liq[today_liq].index
 
     if len(liq_syms_today) == 0:
-        return None, pd.DataFrame(), ind_indices, nifty500, midsmall400, pd.DataFrame()
+        return None, health_history, pd.DataFrame(), pd.DataFrame(), ind_indices, nifty500, midsmall400, pd.DataFrame()
 
-    adv = int((daily_ret.iloc[-1][liq_syms_today] > 0).sum())
-    dec = int((daily_ret.iloc[-1][liq_syms_today] < 0).sum())
-    pct_above_50 = float((close.iloc[-1][liq_syms_today] > ema_50.iloc[-1][liq_syms_today]).mean() * 100)
-    pct_above_200 = float((close.iloc[-1][liq_syms_today] > sma_200.iloc[-1][liq_syms_today]).mean() * 100)
-    near_26w_hi = int((close.iloc[-1][liq_syms_today] >= high_26w.iloc[-1][liq_syms_today] * 0.95).sum())
-    near_26w_lo = int((close.iloc[-1][liq_syms_today] <= low_26w.iloc[-1][liq_syms_today] * 1.05).sum())
-    monthly_thrust = int(
-        (ret_20d.iloc[-1][liq_syms_today] >= 0.25).sum()
-        - (ret_20d.iloc[-1][liq_syms_today] <= -0.25).sum()
-    )
+    # Multi-Timeframe Highs vs. Lows Snapshot (Latest Session)
+    c_last = close.iloc[-1][liq_syms_today]
+    hl_table = pd.DataFrame([
+        {
+            "Timeframe": "1-Month (21D)",
+            "Near Highs": int((c_last >= high_1m.iloc[-1][liq_syms_today] * 0.98).sum()),
+            "Near Lows": int((c_last <= low_1m.iloc[-1][liq_syms_today] * 1.02).sum()),
+        },
+        {
+            "Timeframe": "3-Month (63D)",
+            "Near Highs": int((c_last >= high_3m.iloc[-1][liq_syms_today] * 0.97).sum()),
+            "Near Lows": int((c_last <= low_3m.iloc[-1][liq_syms_today] * 1.03).sum()),
+        },
+        {
+            "Timeframe": "6-Month / 26W (126D)",
+            "Near Highs": int((c_last >= high_26w.iloc[-1][liq_syms_today] * 0.95).sum()),
+            "Near Lows": int((c_last <= low_26w.iloc[-1][liq_syms_today] * 1.05).sum()),
+        },
+        {
+            "Timeframe": "52-Week (252D)",
+            "Near Highs": int((c_last >= high_52w.iloc[-1][liq_syms_today] * 0.95).sum()),
+            "Near Lows": int((c_last <= low_52w.iloc[-1][liq_syms_today] * 1.05).sum()),
+        },
+    ])
+    hl_table["Net (H − L)"] = hl_table["Near Highs"] - hl_table["Near Lows"]
+
+    n500_valid = nifty500.dropna()
+    ms400_valid = midsmall400.dropna()
+    latest_h = health_history.iloc[-1]
 
     pulse = {
         "as_of": close.index[-1].strftime("%d %b %Y"),
-        "liquid_count": len(liq_syms_today),
-        "adv": adv,
-        "dec": dec,
-        "pct_above_50": pct_above_50,
-        "pct_above_200": pct_above_200,
-        "near_26w_hi": near_26w_hi,
-        "near_26w_lo": near_26w_lo,
-        "monthly_thrust": monthly_thrust,
-        "n500_1d": float(nifty500.pct_change(1, fill_method=None).iloc[-1] * 100) if len(nifty500) > 1 else 0.0,
-        "n500_5d": float(nifty500.pct_change(5, fill_method=None).iloc[-1] * 100) if len(nifty500) > 5 else 0.0,
-        "ms400_1d": float(midsmall400.pct_change(1, fill_method=None).iloc[-1] * 100) if len(midsmall400) > 1 else 0.0,
-        "ms400_5d": float(midsmall400.pct_change(5, fill_method=None).iloc[-1] * 100) if len(midsmall400) > 5 else 0.0,
+        "liquid_count": int(latest_h["Liquid"]),
+        "adv": int(latest_h["Adv"]),
+        "dec": int(latest_h["Dec"]),
+        "pct_above_20": float(latest_h["% > 20 EMA"]),
+        "pct_above_50": float(latest_h["% > 50 EMA"]),
+        "pct_above_200": float(latest_h["% > 200 DMA"]),
+        "near_26w_hi": int(latest_h["26W Highs"]),
+        "near_26w_lo": int(latest_h["26W Lows"]),
+        "monthly_thrust": int(latest_h["Thrust (±25%)"]),
+        "health_score": float(latest_h["Health Score"]),
+        "health_delta_5d": float(latest_h["Health Score"] - health_history["Health Score"].iloc[-6]) if len(health_history) > 5 else 0.0,
+        "n500_1d": float(n500_valid.pct_change(1, fill_method=None).iloc[-1] * 100) if len(n500_valid) > 1 else 0.0,
+        "n500_5d": float(n500_valid.pct_change(5, fill_method=None).iloc[-1] * 100) if len(n500_valid) > 5 else 0.0,
+        "n500_above_20": bool(nifty500.iloc[-1] > n500_ema20.iloc[-1]),
+        "n500_above_50": bool(nifty500.iloc[-1] > n500_ema50.iloc[-1]),
+        "ms400_1d": float(ms400_valid.pct_change(1, fill_method=None).iloc[-1] * 100) if len(ms400_valid) > 1 else 0.0,
+        "ms400_5d": float(ms400_valid.pct_change(5, fill_method=None).iloc[-1] * 100) if len(ms400_valid) > 5 else 0.0,
+        "ms400_above_20": bool(midsmall400.iloc[-1] > ms400_ema20.iloc[-1]),
+        "ms400_above_50": bool(midsmall400.iloc[-1] > ms400_ema50.iloc[-1]),
     }
 
     # Industry Snapshot Helper (Today [-1] and 5 Sessions Ago [-6])
@@ -326,8 +488,8 @@ def compute_analytics(
     ind_5d = ind_indices.pct_change(5, fill_method=None).iloc[-1] * 100
     ind_20d = ind_indices.pct_change(20, fill_method=None).iloc[-1] * 100
 
-    n500_20d = float(nifty500.pct_change(20, fill_method=None).iloc[-1] * 100) if len(nifty500) > 20 else 0.0
-    ms400_20d = float(midsmall400.pct_change(20, fill_method=None).iloc[-1] * 100) if len(midsmall400) > 20 else 0.0
+    n500_20d = float(n500_valid.pct_change(20, fill_method=None).iloc[-1] * 100) if len(n500_valid) > 20 else 0.0
+    ms400_20d = float(ms400_valid.pct_change(20, fill_method=None).iloc[-1] * 100) if len(ms400_valid) > 20 else 0.0
 
     themes["1D %"] = ind_1d.reindex(themes.index)
     themes["5D %"] = ind_5d.reindex(themes.index)
@@ -367,11 +529,11 @@ def compute_analytics(
         "RS Rating": rs_rating.iloc[-1][liq_syms_today].values,
     }).sort_values("RS Rating", ascending=False)
 
-    return pulse, themes, ind_indices, nifty500, midsmall400, stock_df
+    return pulse, health_history, hl_table, themes, ind_indices, nifty500, midsmall400, stock_df
 
 
 # ==============================================================================
-# 4. EMERGING INDUSTRY SCORING & AUTO-FLAGGING ENGINE
+# 5. EMERGING INDUSTRY SCORING & AUTO-FLAGGING ENGINE
 # ==============================================================================
 def score_emerging_industries(
     themes: pd.DataFrame,
@@ -417,7 +579,6 @@ def score_emerging_industries(
         dual_rs = (rs_n500 > 0) and (rs_ms400 > 0)
         stocks_cnt = int(row["Stocks"])
 
-        # 1. 50-DMA Breadth Inflection (35 pts)
         if min_breadth_sweet <= b_now <= 72.0:
             zone_pts = 15.0
         elif (35.0 <= b_now < min_breadth_sweet) or (72.0 < b_now <= 82.0):
@@ -428,12 +589,10 @@ def score_emerging_industries(
         cross_pts = 8.0 if crossed_50 else 0.0
         breadth_score = zone_pts + delta_pts + cross_pts
 
-        # 2. 5D Rank Jump (25 pts)
         rank_score = float(np.clip(rank_shift / 10.0, 0.0, 1.0) * 20.0)
         if rank_shift >= min_rank_jump:
             rank_score += 5.0
 
-        # 3. Dual-Benchmark RS (25 pts)
         if dual_rs:
             weakest_rs = min(rs_n500, rs_ms400)
             rs_score = 15.0 + float(np.clip(weakest_rs / 5.0, 0.0, 1.0) * 10.0)
@@ -442,7 +601,6 @@ def score_emerging_industries(
         else:
             rs_score = 0.0
 
-        # 4. Equal-Weighted Index Structure & Steam Check (15 pts)
         ew_score = 0.0
         if row["EW Above 50EMA"]:
             ew_score += 5.0
@@ -500,7 +658,7 @@ def score_emerging_industries(
 
 
 # ==============================================================================
-# 5. STREAMLIT DASHBOARD INTERFACE
+# 6. STREAMLIT DASHBOARD INTERFACE
 # ==============================================================================
 st.title("NSE Breadth Ledger & Emerging Themes Dashboard")
 
@@ -542,7 +700,7 @@ if data["close"].empty:
     st.error("Price download returned empty data. Click 'Refresh EOD Data Now' in the sidebar to retry.")
     st.stop()
 
-pulse, themes, ind_indices, nifty500, midsmall400, stock_df = compute_analytics(
+pulse, health_history, hl_table, themes, ind_indices, nifty500, midsmall400, stock_df = compute_analytics(
     data=data,
     ind_map=ind_map,
     min_avg_vol_10d=min_avg_vol,
@@ -567,33 +725,146 @@ emerging_df = score_emerging_industries(
 )
 
 st.caption(
-    f"Market Data as of **{pulse['as_of']}** | Refreshed: {data['updated_at']} | Universe: **{source_label}**"
+    f"Market Data as of **{pulse['as_of']}** | Refreshed: {data['updated_at']} | "
+    f"Universe: **{source_label}** | MidSmall 400: **{data.get('ms400_source', 'Proxy')}**"
 )
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "1. Market Pulse",
+    "1. Market Health",
     "2. Strong Themes",
     "3. Emerging Shortlist",
     "4. Industry Index Charts",
     "5. Stock Screener & TV Export",
 ])
 
-# --- TAB 1: MARKET PULSE ---
+# ==============================================================================
+# TAB 1: MARKET HEALTH & BREADTH LEDGER
+# ==============================================================================
 with tab1:
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Liquid Universe", f"{pulse['liquid_count']} stocks")
-    c2.metric("Advances / Declines", f"{pulse['adv']} / {pulse['dec']}", f"A/D {pulse['adv']/max(1, pulse['dec']):.2f}")
-    c3.metric("% Above 50 EMA", f"{pulse['pct_above_50']:.1f}%")
-    c4.metric("% Above 200 DMA", f"{pulse['pct_above_200']:.1f}%")
-    c5.metric("Monthly Thrust (±25%)", f"{pulse['monthly_thrust']:+d}")
+    regime_label, regime_color, swing_stance = get_health_regime(pulse["health_score"])
+
+    # Traffic-Light Market Health Banner
+    st.markdown(
+        f"""
+        <div style="padding:16px 20px; border-radius:10px; border-left:6px solid {regime_color};
+                    background-color:rgba(128,128,128,0.12); margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                    <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.8px; opacity:0.75;">
+                        Market Health Verdict
+                    </div>
+                    <div style="font-size:22px; font-weight:700; color:{regime_color};">
+                        {regime_label}
+                    </div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:12px; opacity:0.75;">Composite Health Score</div>
+                    <div style="font-size:26px; font-weight:800;">
+                        {pulse['health_score']:.0f} <span style="font-size:14px; font-weight:500; opacity:0.7;">/ 100 ({pulse['health_delta_5d']:+.1f} vs 5D)</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:8px; font-size:14px; opacity:0.92;">
+                <strong>Swing Stance:</strong> {swing_stance}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # Row 1: Core Breadth Gauges
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
+    c1.metric("Liquid Stocks", f"{pulse['liquid_count']}")
+    c2.metric("Adv / Dec", f"{pulse['adv']} / {pulse['dec']}", f"A/D {pulse['adv']/max(1, pulse['dec']):.2f}")
+    c3.metric("% > 20 EMA", f"{pulse['pct_above_20']:.1f}%")
+    c4.metric("% > 50 EMA", f"{pulse['pct_above_50']:.1f}%")
+    c5.metric("% > 200 DMA", f"{pulse['pct_above_200']:.1f}%")
+    c6.metric("Thrust (±25%)", f"{pulse['monthly_thrust']:+d}")
+
+    # Row 2: Dual Benchmark Trend Checklist
+    b1, b2, b3 = st.columns(3)
+    n500_tag = f"{'✓' if pulse['n500_above_20'] else '✗'} 20EMA  |  {'✓' if pulse['n500_above_50'] else '✗'} 50EMA"
+    ms400_tag = f"{'✓' if pulse['ms400_above_20'] else '✗'} 20EMA  |  {'✓' if pulse['ms400_above_50'] else '✗'} 50EMA"
+    b1.metric("Nifty 500 (1D)", f"{pulse['n500_1d']:+.2f}%", f"5D: {pulse['n500_5d']:+.2f}%  ({n500_tag})")
+    b2.metric("MidSmall 400 (1D)", f"{pulse['ms400_1d']:+.2f}%", f"5D: {pulse['ms400_5d']:+.2f}%  ({ms400_tag})")
+    b3.metric("26W Highs vs Lows", f"{pulse['near_26w_hi']} Highs", f"vs {pulse['near_26w_lo']} Lows (Net {pulse['near_26w_hi'] - pulse['near_26w_lo']:+d})")
 
     st.divider()
-    b1, b2, b3 = st.columns(3)
-    b1.metric("Nifty 500 (1D / 5D)", f"{pulse['n500_1d']:+.2f}%", f"5D: {pulse['n500_5d']:+.2f}%")
-    b2.metric("MidSmall 400 Proxy (1D / 5D)", f"{pulse['ms400_1d']:+.2f}%", f"5D: {pulse['ms400_5d']:+.2f}%")
-    b3.metric("26W Extremes (within 5%)", f"{pulse['near_26w_hi']} Highs", f"vs {pulse['near_26w_lo']} Lows")
 
-# --- TAB 2: STRONG THEMES ---
+    # 60-Session Daily Health Strips (Hover any square for exact date & reading)
+    st.subheader("60-Session Daily Health Strips")
+    st.caption("Each square = 1 NSE trading day (left = 60 sessions ago, right = latest close). Hover over any square for the exact date and value.")
+
+    hist_60 = health_history.tail(60)
+    strips_html = (
+        render_daily_strip_html("Overall Health", hist_60["Health Score"], hist_60.index, kind="health")
+        + render_daily_strip_html("% Above 20 EMA", hist_60["% > 20 EMA"], hist_60.index, kind="breadth")
+        + render_daily_strip_html("% Above 50 EMA", hist_60["% > 50 EMA"], hist_60.index, kind="breadth")
+        + render_daily_strip_html("% Above 200 DMA", hist_60["% > 200 DMA"], hist_60.index, kind="breadth")
+        + render_daily_strip_html("Monthly Thrust", hist_60["Thrust (±25%)"], hist_60.index, kind="thrust")
+    )
+    st.markdown(strips_html, unsafe_allow_html=True)
+
+    st.divider()
+
+    # Left: 60-Session Breadth Curve | Right: Multi-Timeframe Highs vs. Lows
+    col_chart, col_hl = st.columns([1.8, 1.0])
+
+    with col_chart:
+        st.subheader("60-Session Breadth Trend")
+        fig_b = go.Figure()
+        fig_b.add_trace(go.Scatter(x=hist_60.index, y=hist_60["% > 20 EMA"], name="% > 20 EMA", line=dict(width=1.6, dash="dot")))
+        fig_b.add_trace(go.Scatter(x=hist_60.index, y=hist_60["% > 50 EMA"], name="% > 50 EMA", line=dict(width=2.5)))
+        fig_b.add_trace(go.Scatter(x=hist_60.index, y=hist_60["% > 200 DMA"], name="% > 200 DMA", line=dict(width=1.8, dash="dash")))
+        fig_b.add_hline(y=50, line_dash="dash", line_color="gray", annotation_text="50% Healthy Line")
+        fig_b.add_hline(y=75, line_dash="dot", line_color="#16a34a", opacity=0.5)
+        fig_b.add_hline(y=25, line_dash="dot", line_color="#dc2626", opacity=0.5)
+        fig_b.update_layout(
+            height=340,
+            margin=dict(l=10, r=10, t=20, b=10),
+            yaxis=dict(title="% of Liquid Stocks", range=[0, 100]),
+            legend=dict(orientation="h", y=1.12),
+        )
+        st.plotly_chart(fig_b, width="stretch")
+
+    with col_hl:
+        st.subheader("Fresh Highs vs. Lows")
+        st.dataframe(
+            hl_table,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "Net (H − L)": st.column_config.NumberColumn(format="%+d"),
+            },
+        )
+        st.caption("Counts liquid stocks closing within 2% (1M), 3% (3M), or 5% (26W/52W) of their timeframe highs or lows.")
+
+    st.divider()
+
+    # 10-Session Historical Breadth Ledger Log
+    st.subheader("10-Session Breadth Ledger Log")
+    log_10 = health_history.tail(10).iloc[::-1].copy()
+    log_10.insert(0, "Date", log_10.index.strftime("%d %b %Y"))
+    log_10["Regime"] = log_10["Health Score"].apply(lambda s: get_health_regime(s)[0].split(" — ")[0])
+    st.dataframe(
+        log_10,
+        width="stretch",
+        hide_index=True,
+        column_config={
+            "N500 1D %": st.column_config.NumberColumn(format="%+.2f%%"),
+            "MS400 1D %": st.column_config.NumberColumn(format="%+.2f%%"),
+            "A/D": st.column_config.NumberColumn(format="%.2f"),
+            "% > 20 EMA": st.column_config.NumberColumn(format="%.1f%%"),
+            "% > 50 EMA": st.column_config.NumberColumn(format="%.1f%%"),
+            "% > 200 DMA": st.column_config.NumberColumn(format="%.1f%%"),
+            "Thrust (±25%)": st.column_config.NumberColumn(format="%+d"),
+            "Health Score": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.0f"),
+        },
+    )
+
+# ==============================================================================
+# TAB 2: STRONG THEMES
+# ==============================================================================
 with tab2:
     st.subheader("Strong Themes Ranked by Liquid Strength & Dual-Benchmark RS")
     display_cols = [
@@ -620,7 +891,9 @@ with tab2:
         },
     )
 
-# --- TAB 3: EMERGING SHORTLIST ---
+# ==============================================================================
+# TAB 3: EMERGING SHORTLIST
+# ==============================================================================
 with tab3:
     st.subheader("Auto-Flagged Emerging Industries (50-DMA Inflection + Rank Jump + Dual RS)")
     show_all = st.checkbox("Show all industries (including unflagged)", value=False)
@@ -672,15 +945,17 @@ with tab3:
     else:
         st.info("No industries currently trigger PRIME EMERGING or EARLY INFLECTION. Tick 'Show all industries' above to inspect scores.")
 
-# --- TAB 4: EQUAL-WEIGHTED INDUSTRY INDEX CHARTS ---
+# ==============================================================================
+# TAB 4: EQUAL-WEIGHTED INDUSTRY INDEX CHARTS
+# ==============================================================================
 with tab4:
     selected_ind = st.selectbox("Select Industry Index", themes["Industry"].tolist())
     series = ind_indices[selected_ind].dropna()
     ema20 = series.ewm(span=20, adjust=False).mean()
     ema50 = series.ewm(span=50, adjust=False).mean()
 
-    n500_al = nifty500.reindex(series.index).ffill()
-    ms400_al = midsmall400.reindex(series.index).ffill()
+    n500_al = nifty500.reindex(series.index).ffill().bfill()
+    ms400_al = midsmall400.reindex(series.index).ffill().bfill()
     rs_n500 = (series / n500_al) / (series.iloc[0] / n500_al.iloc[0]) * 100
     rs_ms400 = (series / ms400_al) / (series.iloc[0] / ms400_al.iloc[0]) * 100
 
@@ -703,7 +978,9 @@ with tab4:
     st.markdown(f"**Liquid Constituents in {selected_ind}:**")
     st.dataframe(stock_df[stock_df["Industry"] == selected_ind], width="stretch", hide_index=True)
 
-# --- TAB 5: STOCK SCREENER & WATCHLIST EXPORT ---
+# ==============================================================================
+# TAB 5: STOCK SCREENER & WATCHLIST EXPORT
+# ==============================================================================
 with tab5:
     f1, f2, f3 = st.columns(3)
     only_above_50 = f1.checkbox("Close Above 50 EMA", value=True)
