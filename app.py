@@ -1169,10 +1169,10 @@ with tab5:
         st.caption(f"20D ADR% > **{min_adr:.1f}%** is automatically ON here (**{pulse['swing_liquid_count']}** swing-ready liquid stocks).")
 
     f1, f2, f3, f4 = st.columns(4)
-    only_above_50 = f1.checkbox("Close Above 50 EMA", value=True)
+    only_above_50 = f1.checkbox("Close Above 50 EMA", value=False)
     within_20_26w = f2.checkbox("Within 20% of 26W High", value=True)
     only_new_52w = f3.checkbox("Only New 52W Highs", value=False)
-    min_rs_filter = f4.slider("Minimum RS Rating", 0, 95, 70)
+    min_rs_filter = f4.slider("Minimum RS Rating", 0, 95, 40)
 
     filtered = stock_df.copy()
     if only_above_50:
