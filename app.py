@@ -17,7 +17,7 @@ DATA_FILE = os.path.join("data", "nse_market_data.pkl.gz")
 INDUSTRY_FILE = os.path.join("data", "industry_master.csv")
 
 DEFAULT_MIN_AVG_VOL_10D = 100_000   # 10D average volume threshold
-DEFAULT_MIN_TURNOVER_CR = 16.0      # 20D median turnover threshold (₹ Crore)
+DEFAULT_MIN_TURNOVER_CR = 18.0      # 20D median turnover threshold (₹ Crore)
 DEFAULT_MIN_PRICE = 30.0            # Minimum stock close price (₹)
 DEFAULT_MIN_ADR_PCT = 2.5           # 20D ADR% threshold (auto-applied to Tabs 2–5)
 DEFAULT_MIN_STOCKS_PER_IND = 3      # Min liquid stocks per industry
@@ -91,7 +91,7 @@ def render_stock_table_with_charts(
         cols.append("Industry")
     for c in [
         "Close", "1D %", "20D %", "20D Med TO (Cr)", "Turnover (Cr)", "10D Avg Vol",
-        "ADR % (20D)", "Above 50 EMA", "% From 52W High", "% From 26W High", "RS Rating",
+        "ADR % (20D)", "Above 50 EMA", "% From 52W High", "% From 52W Low", "% From 26W High", "RS Rating",
     ]:
         if c in view.columns:
             cols.append(c)
@@ -111,6 +111,7 @@ def render_stock_table_with_charts(
             "10D Avg Vol": st.column_config.NumberColumn(format="%,.0f"),
             "ADR % (20D)": st.column_config.NumberColumn(format="%.2f%%"),
             "% From 52W High": st.column_config.NumberColumn(format="%+.1f%%"),
+            "% From 52W Low": st.column_config.NumberColumn(format="%+.1f%%"),
             "% From 26W High": st.column_config.NumberColumn(format="%+.1f%%"),
             "RS Rating": st.column_config.NumberColumn(format="%.0f"),
         },
@@ -364,14 +365,15 @@ def compute_analytics(
             return pd.DataFrame(columns=[
                 "Symbol", "Industry", "Close", "1D %", "20D %", "20D Med TO (Cr)",
                 "Turnover (Cr)", "10D Avg Vol", "ADR % (20D)", "Above 20 EMA",
-                "Above 50 EMA", "Above 200 DMA", "% From 52W High", "% From 26W High",
-                "New 1M High", "New 1M Low", "New 3M High", "New 3M Low",
+                "Above 50 EMA", "Above 200 DMA", "% From 52W High", "% From 52W Low",
+                "% From 26W High", "New 1M High", "New 1M Low", "New 3M High", "New 3M Low",
                 "New 26W High", "New 26W Low", "New 52W High", "New 52W Low",
                 "Near 52W High", "Near 52W Low", "RS Rating",
             ])
         c_s = close.iloc[-1][syms]
         h_s = high.iloc[-1][syms]
         l_s = low.iloc[-1][syms]
+        l52_s = low_52w.iloc[-1][syms].replace(0, np.nan)
         return pd.DataFrame({
             "Symbol": syms,
             "Industry": sym_to_ind.loc[syms].values,
@@ -386,6 +388,7 @@ def compute_analytics(
             "Above 50 EMA": (c_s > ema_50.iloc[-1][syms]).values,
             "Above 200 DMA": (c_s > sma_200.iloc[-1][syms]).values,
             "% From 52W High": ((c_s / high_52w.iloc[-1][syms] - 1) * 100).values,
+            "% From 52W Low": ((c_s / l52_s - 1) * 100).values,
             "% From 26W High": ((c_s / high_26w.iloc[-1][syms] - 1) * 100).values,
             "New 1M High": (h_s >= high_1m.iloc[-1][syms] * 0.9995).values,
             "New 1M Low": (l_s <= low_1m.iloc[-1][syms] * 1.0005).values,
@@ -1168,11 +1171,14 @@ with tab5:
     if apply_adr_tabs2_5:
         st.caption(f"20D ADR% > **{min_adr:.1f}%** is automatically ON here (**{pulse['swing_liquid_count']}** swing-ready liquid stocks).")
 
-    f1, f2, f3, f4 = st.columns(4)
+    f1, f2, f3 = st.columns(3)
     only_above_50 = f1.checkbox("Close Above 50 EMA", value=False)
     within_20_26w = f2.checkbox("Within 20% of 26W High", value=True)
     only_new_52w = f3.checkbox("Only New 52W Highs", value=False)
-    min_rs_filter = f4.slider("Minimum RS Rating", 0, 95, 40)
+
+    s1, s2 = st.columns(2)
+    min_rs_filter = s1.slider("Minimum RS Rating", 0, 95, 40)
+    min_up_52w_low = s2.slider("Min % Up From 52W Low", 0, 150, 20, step=5, format="%d%%")
 
     filtered = stock_df.copy()
     if only_above_50:
@@ -1182,6 +1188,8 @@ with tab5:
     if only_new_52w:
         filtered = filtered[filtered["New 52W High"]]
     filtered = filtered[filtered["RS Rating"] >= min_rs_filter]
+    if min_up_52w_low > 0:
+        filtered = filtered[filtered["% From 52W Low"] >= min_up_52w_low]
 
     render_stock_table_with_charts(
         filtered,
