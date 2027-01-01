@@ -1,21 +1,21 @@
 Symbol,Industry,Source
-20MICRONS,Other / Unclassified,Fallback
+20MICRONS,Other Industrial Metals & Mining,Yahoo
 360ONE,Asset Management,Yahoo
-5PAISA,Other / Unclassified,Fallback
+5PAISA,Capital Markets,Yahoo
 63MOONS,Software - Application,Yahoo
-AADHARHFC,Financial Services,NSE
-AARTIDRUGS,Other / Unclassified,Fallback
+AADHARHFC,Mortgage Finance,Yahoo
+AARTIDRUGS,Drug Manufacturers - Specialty & Generic,Yahoo
 AARTIIND,Specialty Chemicals,Yahoo
 AARTIPHARM,Drug Manufacturers - Specialty & Generic,Yahoo
-AASTHA,Other / Unclassified,Fallback
-AAVAS,Financial Services,NSE
+AASTHA,Textile Manufacturing,Yahoo
+AAVAS,Mortgage Finance,Yahoo
 ABB,Electrical Equipment & Parts,Yahoo
 ABBOTINDIA,Drug Manufacturers - Specialty & Generic,Yahoo
 ABCAPITAL,Financial Conglomerates,Yahoo
 ABDL,Beverages - Wineries & Distilleries,Yahoo
-ABFRL,Consumer Services,NSE
-ABINFRA,Other / Unclassified,Fallback
-ABLBL,Consumer Services,NSE
+ABFRL,Apparel Manufacturing,Yahoo
+ABINFRA,Engineering & Construction,Yahoo
+ABLBL,Apparel Retail,Yahoo
 ABREL,Real Estate Services,Yahoo
 ABSLAMC,Asset Management,Yahoo
 ACC,Building Materials,Yahoo
@@ -28,59 +28,59 @@ ADANIENT,Thermal Coal,Yahoo
 ADANIGREEN,Utilities - Renewable,Yahoo
 ADANIPORTS,Marine Shipping,Yahoo
 ADANIPOWER,Utilities - Independent Power Producers,Yahoo
-ADFFOODS,Other / Unclassified,Fallback
-ADOR,Other / Unclassified,Fallback
-ADROITIND,Other / Unclassified,Fallback
-ADSL,Other / Unclassified,Fallback
-ADVAIT,Other / Unclassified,Fallback
-ADVANCE,Other / Unclassified,Fallback
-ADVENZYMES,Healthcare,NSE
+ADFFOODS,Packaged Foods,Yahoo
+ADOR,Specialty Industrial Machinery,Yahoo
+ADROITIND,Auto Parts,Yahoo
+ADSL,Information Technology Services,Yahoo
+ADVAIT,Specialty Industrial Machinery,Yahoo
+ADVANCE,Agricultural Inputs,Yahoo
+ADVENZYMES,Specialty Chemicals,Yahoo
 AEGISLOG,Oil & Gas Refining & Marketing,Yahoo
 AEGISVOPAK,Oil & Gas Equipment & Services,Yahoo
 AEQUS,Aerospace & Defense,Yahoo
-AEROENTER,Other / Unclassified,Fallback
+AEROENTER,Specialty Industrial Machinery,Yahoo
 AEROFLEX,Metal Fabrication,Yahoo
 AEROPLANE,Farm Products,Yahoo
 AETHER,Specialty Chemicals,Yahoo
 AFCONS,Engineering & Construction,Yahoo
 AFFLE,Advertising Agencies,Yahoo
 AGARWALEYE,Medical Instruments & Supplies,Yahoo
-AGI,Other / Unclassified,Fallback
+AGI,Packaging & Containers,Yahoo
 AGIIL,Real Estate - Development,Yahoo
-AGL,Other / Unclassified,Fallback
-AHCL,Other / Unclassified,Fallback
-AHLUCONT,Other / Unclassified,Fallback
+AGL,Integrated Freight & Logistics,Yahoo
+AHCL,Drug Manufacturers - Specialty & Generic,Yahoo
+AHLUCONT,Engineering & Construction,Yahoo
 AIAENG,Specialty Industrial Machinery,Yahoo
-AIIL,Financial Services,NSE
+AIIL,Capital Markets,Yahoo
 AJANTPHARM,Drug Manufacturers - Specialty & Generic,Yahoo
 AJAXENGG,Farm & Heavy Construction Machinery,Yahoo
-AJMERA,Other / Unclassified,Fallback
+AJMERA,Real Estate - Development,Yahoo
 AKUMS,Drug Manufacturers - Specialty & Generic,Yahoo
-ALEMBICLTD,Other / Unclassified,Fallback
-ALGOQUANT,Other / Unclassified,Fallback
-ALICON,Other / Unclassified,Fallback
+ALEMBICLTD,Real Estate - Development,Yahoo
+ALGOQUANT,Capital Markets,Yahoo
+ALICON,Metal Fabrication,Yahoo
 ALIVUS,Drug Manufacturers - Specialty & Generic,Yahoo
 ALKEM,Drug Manufacturers - Specialty & Generic,Yahoo
-ALKYLAMINE,Chemicals,NSE
-ALLCARGO,Other / Unclassified,Fallback
-ALOKINDS,Other / Unclassified,Fallback
+ALKYLAMINE,Specialty Chemicals,Yahoo
+ALLCARGO,Integrated Freight & Logistics,Yahoo
+ALOKINDS,Textile Manufacturing,Yahoo
 AMAGI,Software - Application,Yahoo
-AMAL,Other / Unclassified,Fallback
-AMANTA,Other / Unclassified,Fallback
+AMAL,Chemicals,Yahoo
+AMANTA,Drug Manufacturers - Specialty & Generic,Yahoo
 AMBER,"Furnishings, Fixtures & Appliances",Yahoo
 AMBUJACEM,Building Materials,Yahoo
-AMRUTANJAN,Other / Unclassified,Fallback
+AMRUTANJAN,Drug Manufacturers - Specialty & Generic,Yahoo
 ANANDRATHI,Asset Management,Yahoo
 ANANTRAJ,Real Estate - Development,Yahoo
-ANDHRAPAP,Other / Unclassified,Fallback
-ANDHRSUGAR,Other / Unclassified,Fallback
+ANDHRAPAP,Paper & Paper Products,Yahoo
+ANDHRSUGAR,Chemicals,Yahoo
 ANGELONE,Capital Markets,Yahoo
-ANTELOPUS,Other / Unclassified,Fallback
+ANTELOPUS,Oil & Gas E&P,Yahoo
 ANTHEM,Biotechnology,Yahoo
-ANUP,Other / Unclassified,Fallback
+ANUP,Specialty Industrial Machinery,Yahoo
 ANURAS,Specialty Chemicals,Yahoo
 APARINDS,Electrical Equipment & Parts,Yahoo
-APCOTEXIND,Other / Unclassified,Fallback
+APCOTEXIND,Specialty Chemicals,Yahoo
 APEX,Farm Products,Yahoo
 APLAPOLLO,Steel,Yahoo
 APLLTD,Drug Manufacturers - Specialty & Generic,Yahoo
@@ -89,167 +89,167 @@ APOLLOHOSP,Medical Care Facilities,Yahoo
 APOLLOPIPE,Building Products & Equipment,Yahoo
 APOLLOTYRE,Auto Parts,Yahoo
 APTUS,Mortgage Finance,Yahoo
-ARCIL,Other / Unclassified,Fallback
-ARDEE,Other / Unclassified,Fallback
+ARCIL,Asset Management,Yahoo
+ARDEE,Metal Fabrication,Yahoo
 ARE&M,Electrical Equipment & Parts,Yahoo
 ARFIN,Aluminum,Yahoo
-ARIHANTCAP,Other / Unclassified,Fallback
+ARIHANTCAP,Capital Markets,Yahoo
 ARIS,Engineering & Construction,Yahoo
-ARKADE,Other / Unclassified,Fallback
-ARMANFIN,Other / Unclassified,Fallback
+ARKADE,Real Estate - Development,Yahoo
+ARMANFIN,Credit Services,Yahoo
 ARMEE,Information Technology Services,Yahoo
 ARROWGREEN,Packaging & Containers,Yahoo
-ARSSBL,Other / Unclassified,Fallback
+ARSSBL,Financial Conglomerates,Yahoo
 ARTEMISMED,Other / Unclassified,Fallback
 ARVIND,Textile Manufacturing,Yahoo
-ARVINDFASN,Consumer Services,NSE
-ARVSMART,Other / Unclassified,Fallback
-ASAHIINDIA,Automobile and Auto Components,NSE
+ARVINDFASN,Apparel Retail,Yahoo
+ARVSMART,Real Estate - Development,Yahoo
+ASAHIINDIA,Auto Parts,Yahoo
 ASALCBR,Beverages - Wineries & Distilleries,Yahoo
 ASHAPURMIN,Other Industrial Metals & Mining,Yahoo
-ASHIANA,Other / Unclassified,Fallback
 ASHOKA,Engineering & Construction,Yahoo
 ASHOKLEY,Farm & Heavy Construction Machinery,Yahoo
-ASIANENE,Other / Unclassified,Fallback
+ASIANENE,Oil & Gas Equipment & Services,Yahoo
 ASIANPAINT,Specialty Chemicals,Yahoo
-ASIANTILES,Other / Unclassified,Fallback
-ASKAUTOLTD,Other / Unclassified,Fallback
-ASTEC,Other / Unclassified,Fallback
+ASIANTILES,Building Products & Equipment,Yahoo
+ASKAUTOLTD,Auto Parts,Yahoo
+ASTEC,Agricultural Inputs,Yahoo
 ASTERDM,Medical Care Facilities,Yahoo
 ASTRAL,Building Products & Equipment,Yahoo
 ASTRAMICRO,Communication Equipment,Yahoo
 ATGL,Utilities - Regulated Gas,Yahoo
 ATHERENERG,Auto Manufacturers,Yahoo
-ATLANTAELE,Capital Goods,NSE
-ATUL,Chemicals,NSE
+ATLANTAELE,Electrical Equipment & Parts,Yahoo
+ATUL,Specialty Chemicals,Yahoo
 ATULAUTO,Auto Manufacturers,Yahoo
 AUBANK,Banks - Regional,Yahoo
 AUGMONT,Luxury Goods,Yahoo
-AURIONPRO,Information Technology,NSE
+AURIONPRO,Software - Application,Yahoo
 AUROPHARMA,Drug Manufacturers - Specialty & Generic,Yahoo
-AURUM,Other / Unclassified,Fallback
-AUTOAXLES,Other / Unclassified,Fallback
-AVADHSUGAR,Other / Unclassified,Fallback
+AURUM,Real Estate Services,Yahoo
+AUTOAXLES,Auto Parts,Yahoo
+AVADHSUGAR,Confectioners,Yahoo
 AVALON,Electronic Components,Yahoo
-AVANTEL,Other / Unclassified,Fallback
+AVANTEL,Communication Equipment,Yahoo
 AVANTIFEED,Packaged Foods,Yahoo
-AVL,Consumer Services,NSE
-AVTNPL,Other / Unclassified,Fallback
-AWFIS,Other / Unclassified,Fallback
+AVL,Specialty Retail,Yahoo
+AVTNPL,Specialty Chemicals,Yahoo
+AWFIS,Rental & Leasing Services,Yahoo
 AWHCL,Waste Management,Yahoo
 AWL,Packaged Foods,Yahoo
 AXISBANK,Banks - Regional,Yahoo
 AXISCADES,Engineering & Construction,Yahoo
-AYE,Other / Unclassified,Fallback
-AYMSYNTEX,Other / Unclassified,Fallback
+AYE,Credit Services,Yahoo
+AYMSYNTEX,Textile Manufacturing,Yahoo
 AZAD,Specialty Industrial Machinery,Yahoo
 BAJAJ-AUTO,Auto Manufacturers,Yahoo
-BAJAJCON,Fast Moving Consumer Goods,NSE
-BAJAJELEC,Other / Unclassified,Fallback
+BAJAJCON,Household & Personal Products,Yahoo
+BAJAJELEC,"Furnishings, Fixtures & Appliances",Yahoo
 BAJAJFINSV,Financial Conglomerates,Yahoo
 BAJAJHCARE,Drug Manufacturers - Specialty & Generic,Yahoo
 BAJAJHFL,Mortgage Finance,Yahoo
-BAJAJHIND,Other / Unclassified,Fallback
+BAJAJHIND,Confectioners,Yahoo
 BAJAJHLDNG,Asset Management,Yahoo
-BAJEL,Other / Unclassified,Fallback
+BAJEL,Utilities - Regulated Electric,Yahoo
 BAJFINANCE,Credit Services,Yahoo
+BALAJITELE,Entertainment,Yahoo
 BALAMINES,Specialty Chemicals,Yahoo
 BALKRISIND,Auto Parts,Yahoo
-BALMLAWRIE,Other / Unclassified,Fallback
+BALMLAWRIE,Conglomerates,Yahoo
 BALRAMCHIN,Confectioners,Yahoo
 BALUFORGE,Metal Fabrication,Yahoo
-BANCOINDIA,Automobile and Auto Components,NSE
+BANCOINDIA,Auto Parts,Yahoo
 BANDHANBNK,Banks - Regional,Yahoo
 BANKBARODA,Banks - Regional,Yahoo
 BANKINDIA,Banks - Regional,Yahoo
-BANSALWIRE,Other / Unclassified,Fallback
+BANSALWIRE,Steel,Yahoo
 BASF,Specialty Chemicals,Yahoo
-BATAINDIA,Consumer Durables,NSE
-BAYERCROP,Other / Unclassified,Fallback
+BATAINDIA,Footwear & Accessories,Yahoo
+BAYERCROP,Agricultural Inputs,Yahoo
 BBL,Electrical Equipment & Parts,Yahoo
 BBOX,Information Technology Services,Yahoo
-BBTC,Other / Unclassified,Fallback
-BCG,Other / Unclassified,Fallback
+BBTC,Packaged Foods,Yahoo
+BCG,Advertising Agencies,Yahoo
 BDL,Aerospace & Defense,Yahoo
 BECTORFOOD,Packaged Foods,Yahoo
 BEL,Aerospace & Defense,Yahoo
-BELDING,Other / Unclassified,Fallback
+BELDING,Aluminum,Yahoo
 BELRISE,Auto Parts,Yahoo
 BEML,Conglomerates,Yahoo
-BEPL,Other / Unclassified,Fallback
-BERGEPAINT,Consumer Durables,NSE
-BETA,Other / Unclassified,Fallback
-BFINVEST,Other / Unclassified,Fallback
-BFUTILITIE,Other / Unclassified,Fallback
-BHAGERIA,Other / Unclassified,Fallback
+BEPL,Chemicals,Yahoo
+BERGEPAINT,Specialty Chemicals,Yahoo
+BETA,Drug Manufacturers - Specialty & Generic,Yahoo
+BFINVEST,Asset Management,Yahoo
+BFUTILITIE,Infrastructure Operations,Yahoo
+BHAGERIA,Specialty Chemicals,Yahoo
 BHARATCOAL,Coking Coal,Yahoo
 BHARATFORG,Metal Fabrication,Yahoo
-BHARATRAS,Other / Unclassified,Fallback
-BHARATSE,Other / Unclassified,Fallback
+BHARATRAS,Agricultural Inputs,Yahoo
+BHARATSE,Auto Parts,Yahoo
 BHARATWIRE,Steel,Yahoo
 BHARTIARTL,Telecom Services,Yahoo
 BHARTIHEXA,Telecom Services,Yahoo
 BHEL,Specialty Industrial Machinery,Yahoo
-BIKAJI,Other / Unclassified,Fallback
+BIKAJI,Packaged Foods,Yahoo
 BIOCON,Biotechnology,Yahoo
 BIRET,Realty,NSE
-BIRLACABLE,Other / Unclassified,Fallback
-BIRLACORPN,Construction Materials,NSE
+BIRLACABLE,Communication Equipment,Yahoo
+BIRLACORPN,Building Materials,Yahoo
 BLACKBUCK,Software - Application,Yahoo
-BLEL,Other / Unclassified,Fallback
-BLKASHYAP,Other / Unclassified,Fallback
+BLEL,Steel,Yahoo
+BLKASHYAP,Engineering & Construction,Yahoo
 BLS,Specialty Business Services,Yahoo
 BLSE,Specialty Business Services,Yahoo
 BLSPOLY,Electrical Equipment & Parts,Yahoo
-BLUECLOUDS,Other / Unclassified,Fallback
+BLUECLOUDS,Information Technology Services,Yahoo
 BLUEJET,Biotechnology,Yahoo
 BLUESTARCO,Building Products & Equipment,Yahoo
 BLUESTONE,Luxury Goods,Yahoo
-BLUSPRING,Other / Unclassified,Fallback
-BMWVENTLTD,Other / Unclassified,Fallback
-BODALCHEM,Other / Unclassified,Fallback
-BOMDYEING,Other / Unclassified,Fallback
+BLUSPRING,Specialty Business Services,Yahoo
+BMWVENTLTD,Steel,Yahoo
+BODALCHEM,Specialty Chemicals,Yahoo
+BOMDYEING,Textile Manufacturing,Yahoo
 BONDADA,Engineering & Construction,Yahoo
-BOROLTD,Other / Unclassified,Fallback
+BOROLTD,"Furnishings, Fixtures & Appliances",Yahoo
 BORORENEW,Solar,Yahoo
-BOSCH-HCIL,Other / Unclassified,Fallback
+BOSCH-HCIL,"Furnishings, Fixtures & Appliances",Yahoo
 BOSCHLTD,Auto Parts,Yahoo
 BPCL,Oil & Gas Refining & Marketing,Yahoo
-BRIGADE,Realty,NSE
-BRIGHOTEL,Other / Unclassified,Fallback
+BRIGADE,Real Estate - Development,Yahoo
+BRIGHOTEL,Lodging,Yahoo
 BRITANNIA,Packaged Foods,Yahoo
 BSE,Financial Data & Stock Exchanges,Yahoo
 BSOFT,Information Technology Services,Yahoo
-BUILDPRO,Other / Unclassified,Fallback
-CAMLINFINE,Other / Unclassified,Fallback
-CAMPUS,Consumer Durables,NSE
+BUILDPRO,Home Improvement Retail,Yahoo
+CAMLINFINE,Specialty Chemicals,Yahoo
+CAMPUS,Footwear & Accessories,Yahoo
 CAMS,Information Technology Services,Yahoo
 CANBK,Banks - Regional,Yahoo
 CANFINHOME,Mortgage Finance,Yahoo
-CANHLIFE,Financial Services,NSE
-CANTABIL,Other / Unclassified,Fallback
-CAPACITE,Other / Unclassified,Fallback
-CAPILLARY,Information Technology,NSE
+CANHLIFE,Insurance - Life,Yahoo
+CANTABIL,Apparel Manufacturing,Yahoo
+CAPACITE,Engineering & Construction,Yahoo
+CAPILLARY,Software - Application,Yahoo
 CAPLIPOINT,Drug Manufacturers - Specialty & Generic,Yahoo
 CARBORUNIV,Tools & Accessories,Yahoo
-CARERATING,Other / Unclassified,Fallback
-CARRARO,Other / Unclassified,Fallback
+CARERATING,Financial Data & Stock Exchanges,Yahoo
+CARRARO,Auto Parts,Yahoo
 CARTRADE,Auto & Truck Dealerships,Yahoo
-CARYSIL,Other / Unclassified,Fallback
+CARYSIL,"Furnishings, Fixtures & Appliances",Yahoo
 CASTROLIND,Oil & Gas Refining & Marketing,Yahoo
 CCAVENUE,Software - Infrastructure,Yahoo
 CCL,Packaged Foods,Yahoo
 CDSL,Capital Markets,Yahoo
 CEATLTD,Auto Parts,Yahoo
-CEIGALL,Construction,NSE
-CEINSYS,Other / Unclassified,Fallback
-CELLO,Consumer Durables,NSE
+CEIGALL,Engineering & Construction,Yahoo
+CEINSYS,Engineering & Construction,Yahoo
+CELLO,"Furnishings, Fixtures & Appliances",Yahoo
 CEMPRO,Engineering & Construction,Yahoo
-CENTENKA,Other / Unclassified,Fallback
+CENTENKA,Textile Manufacturing,Yahoo
 CENTRALBK,Banks - Regional,Yahoo
 CENTUM,Electronic Components,Yahoo
-CENTURYPLY,Other / Unclassified,Fallback
-CERA,Consumer Durables,NSE
+CENTURYPLY,Lumber & Wood Production,Yahoo
+CERA,Building Products & Equipment,Yahoo
 CESC,Utilities - Regulated Electric,Yahoo
 CGCL,Credit Services,Yahoo
 CGPOWER,Electrical Equipment & Parts,Yahoo
@@ -259,40 +259,39 @@ CHEMPLASTS,Chemicals,Yahoo
 CHENNPETRO,Oil & Gas Refining & Marketing,Yahoo
 CHOICEIN,Capital Markets,Yahoo
 CHOLAFIN,Credit Services,Yahoo
-CHOLAHLDNG,Financial Services,NSE
-CIEINDIA,Automobile and Auto Components,NSE
+CHOLAHLDNG,Credit Services,Yahoo
+CIEINDIA,Auto Parts,Yahoo
 CIPLA,Drug Manufacturers - Specialty & Generic,Yahoo
 CLEAN,Specialty Chemicals,Yahoo
 CLEANMAX,Utilities - Renewable,Yahoo
-CLSEL,Other / Unclassified,Fallback
-CMLL,Other / Unclassified,Fallback
+CLSEL,Packaged Foods,Yahoo
+CMLL,Thermal Coal,Yahoo
 CMPDI,Other Industrial Metals & Mining,Yahoo
-CMRGREEN,Capital Goods,NSE
+CMRGREEN,Aluminum,Yahoo
 CMSINFO,Specialty Business Services,Yahoo
-CNL,Other / Unclassified,Fallback
+CNL,Electronics & Computer Distribution,Yahoo
 COALINDIA,Thermal Coal,Yahoo
 COCHINSHIP,Aerospace & Defense,Yahoo
-COFFEEDAY,Other / Unclassified,Fallback
+COFFEEDAY,Restaurants,Yahoo
 COFORGE,Information Technology Services,Yahoo
 COHANCE,Drug Manufacturers - Specialty & Generic,Yahoo
 COLPAL,Household & Personal Products,Yahoo
-COMSYN,Other / Unclassified,Fallback
+COMSYN,Packaging & Containers,Yahoo
 CONCOR,Railroads,Yahoo
 CONCORDBIO,Biotechnology,Yahoo
-CONFIPET,Other / Unclassified,Fallback
-CORDELIA,Other / Unclassified,Fallback
-CORDSCABLE,Other / Unclassified,Fallback
+CONFIPET,Oil & Gas Refining & Marketing,Yahoo
+CORDELIA,Marine Shipping,Yahoo
 COROMANDEL,Agricultural Inputs,Yahoo
-CORONA,Other / Unclassified,Fallback
-COSMOFIRST,Other / Unclassified,Fallback
+CORONA,Drug Manufacturers - General,Yahoo
+COSMOFIRST,Packaging & Containers,Yahoo
 CPPLUS,Building Products & Equipment,Yahoo
 CRAFTSMAN,Auto Parts,Yahoo
-CRAMC,Financial Services,NSE
+CRAMC,Asset Management,Yahoo
 CREDITACC,Credit Services,Yahoo
 CRISIL,Financial Data & Stock Exchanges,Yahoo
-CRIZAC,Other / Unclassified,Fallback
+CRIZAC,Education & Training Services,Yahoo
 CROMPTON,"Furnishings, Fixtures & Appliances",Yahoo
-CSBBANK,Financial Services,NSE
+CSBBANK,Banks - Regional,Yahoo
 CUB,Banks - Regional,Yahoo
 CUMMINSIND,Specialty Industrial Machinery,Yahoo
 CUPID,Household & Personal Products,Yahoo
@@ -300,266 +299,267 @@ CYIENT,Conglomerates,Yahoo
 CYIENTDLM,Aerospace & Defense,Yahoo
 DABUR,Household & Personal Products,Yahoo
 DALBHARAT,Building Materials,Yahoo
-DALMIASUG,Other / Unclassified,Fallback
-DAMCAPITAL,Other / Unclassified,Fallback
-DATAMATICS,Information Technology,NSE
+DALMIASUG,Confectioners,Yahoo
+DAMCAPITAL,Capital Markets,Yahoo
+DATAMATICS,Information Technology Services,Yahoo
 DATAPATTNS,Aerospace & Defense,Yahoo
 DBL,Engineering & Construction,Yahoo
-DBOL,Other / Unclassified,Fallback
-DBREALTY,Realty,NSE
-DCAL,Other / Unclassified,Fallback
+DBOL,Farm Products,Yahoo
+DBREALTY,Real Estate - Development,Yahoo
+DCAL,Biotechnology,Yahoo
 DCBBANK,Banks - Regional,Yahoo
-DCMSHRIRAM,Other / Unclassified,Fallback
-DCW,Other / Unclassified,Fallback
-DCXINDIA,Other / Unclassified,Fallback
-DECNGOLD,Other / Unclassified,Fallback
-DEEDEV,Other / Unclassified,Fallback
-DEEPA,Other / Unclassified,Fallback
+DCMSHRIRAM,Conglomerates,Yahoo
+DCW,Chemicals,Yahoo
+DCXINDIA,Aerospace & Defense,Yahoo
+DECNGOLD,Gold,Yahoo
+DEEDEV,Metal Fabrication,Yahoo
+DEEPA,Luxury Goods,Yahoo
 DEEPAKFERT,Chemicals,Yahoo
 DEEPAKNTR,Chemicals,Yahoo
 DEEPINDS,Oil & Gas E&P,Yahoo
 DELHIVERY,Integrated Freight & Logistics,Yahoo
 DELTACORP,Resorts & Casinos,Yahoo
-DENTA,Other / Unclassified,Fallback
+DENTA,Engineering & Construction,Yahoo
 DEVYANI,Restaurants,Yahoo
-DHAMPURSUG,Other / Unclassified,Fallback
-DHANBANK,Other / Unclassified,Fallback
-DHANUKA,Other / Unclassified,Fallback
+DHAMPURSUG,Confectioners,Yahoo
+DHANBANK,Banks - Regional,Yahoo
+DHANUKA,Agricultural Inputs,Yahoo
 DHOOTTRANS,Auto Parts,Yahoo
 DIACABS,Specialty Industrial Machinery,Yahoo
-DIAMONDYD,Other / Unclassified,Fallback
-DIFFNKG,Other / Unclassified,Fallback
-DIGITIDE,Other / Unclassified,Fallback
-DIVGIITTS,Other / Unclassified,Fallback
+DIAMONDYD,Packaged Foods,Yahoo
+DIFFNKG,Specialty Industrial Machinery,Yahoo
+DIGITIDE,Specialty Business Services,Yahoo
+DIVGIITTS,Auto Parts,Yahoo
 DIVISLAB,Drug Manufacturers - Specialty & Generic,Yahoo
 DIXON,Consumer Electronics,Yahoo
 DLF,Real Estate - Development,Yahoo
+DLINKINDIA,Communication Equipment,Yahoo
 DMART,Discount Stores,Yahoo
-DMCC,Other / Unclassified,Fallback
-DODLA,Other / Unclassified,Fallback
+DMCC,Chemicals,Yahoo
+DODLA,Food Distribution,Yahoo
 DOLPHIN,Oil & Gas Equipment & Services,Yahoo
 DOMS,Business Equipment & Supplies,Yahoo
-DPWIRES,Other / Unclassified,Fallback
-DREDGECORP,Other / Unclassified,Fallback
+DPWIRES,Metal Fabrication,Yahoo
+DREDGECORP,Engineering & Construction,Yahoo
 DRREDDY,Drug Manufacturers - Specialty & Generic,Yahoo
-DSSL,Other / Unclassified,Fallback
-DWARKESH,Other / Unclassified,Fallback
-DYCL,Other / Unclassified,Fallback
+DSSL,Information Technology Services,Yahoo
+DWARKESH,Confectioners,Yahoo
+DYCL,Electrical Equipment & Parts,Yahoo
 DYNAMATECH,Auto Parts,Yahoo
 E2E,Software - Infrastructure,Yahoo
-EASEMYTRIP,Other / Unclassified,Fallback
+EASEMYTRIP,Travel Services,Yahoo
 EBGNG,Computer Hardware,Yahoo
 ECLERX,Information Technology Services,Yahoo
-EDELALTS,Other / Unclassified,Fallback
+EDELALTS,Asset Management,Yahoo
 EDELWEISS,Financial Conglomerates,Yahoo
-EFCIL,Other / Unclassified,Fallback
+EFCIL,Real Estate Services,Yahoo
 EICHERMOT,Auto Manufacturers,Yahoo
-EIDPARRY,Fast Moving Consumer Goods,NSE
-EIEL,Utilities,NSE
-EIHOTEL,Consumer Services,NSE
-EIMCOELECO,Other / Unclassified,Fallback
-EKC,Other / Unclassified,Fallback
+EIDPARRY,Agricultural Inputs,Yahoo
+EIEL,Engineering & Construction,Yahoo
+EIHOTEL,Lodging,Yahoo
+EIMCOELECO,Farm & Heavy Construction Machinery,Yahoo
+EKC,Specialty Industrial Machinery,Yahoo
 ELECON,Specialty Industrial Machinery,Yahoo
-ELECTCAST,Capital Goods,NSE
+ELECTCAST,Building Products & Equipment,Yahoo
 ELGIEQUIP,Specialty Industrial Machinery,Yahoo
-ELITECON,Other / Unclassified,Fallback
-ELLEN,Chemicals,NSE
+ELITECON,Tobacco,Yahoo
+ELLEN,Chemicals,Yahoo
 EMAMILTD,Household & Personal Products,Yahoo
 EMBASSY,Realty,NSE
-EMBDL,Realty,NSE
+EMBDL,Real Estate - Diversified,Yahoo
 EMCURE,Drug Manufacturers - Specialty & Generic,Yahoo
 EMIL,Specialty Retail,Yahoo
 EMMVEE,Solar,Yahoo
-EMPOWER,Other / Unclassified,Fallback
-EMSLIMITED,Other / Unclassified,Fallback
+EMPOWER,Electronics & Computer Distribution,Yahoo
+EMSLIMITED,Engineering & Construction,Yahoo
 EMUDHRA,Software - Application,Yahoo
 ENDURANCE,Auto Parts,Yahoo
 ENGINERSIN,Engineering & Construction,Yahoo
 ENRIN,Electrical Equipment & Parts,Yahoo
-ENTERO,Consumer Services,NSE
-EPACK,Other / Unclassified,Fallback
-EPACKPEB,Other / Unclassified,Fallback
-EPIGRAL,Other / Unclassified,Fallback
+ENTERO,Medical Distribution,Yahoo
+EPACK,"Furnishings, Fixtures & Appliances",Yahoo
+EPACKPEB,Engineering & Construction,Yahoo
+EPIGRAL,Chemicals,Yahoo
 EPL,Packaging & Containers,Yahoo
 EQUITASBNK,Banks - Regional,Yahoo
-ERIS,Healthcare,NSE
-ESAFSFB,Other / Unclassified,Fallback
+ERIS,Drug Manufacturers - Specialty & Generic,Yahoo
+ESAFSFB,Banks - Regional,Yahoo
 ESCORTS,Farm & Heavy Construction Machinery,Yahoo
 ESDS,Information Technology Services,Yahoo
-ESTER,Other / Unclassified,Fallback
+ESTER,Specialty Chemicals,Yahoo
 ETERNAL,Internet Retail,Yahoo
-ETHOSLTD,Other / Unclassified,Fallback
-EUREKAFORB,Other / Unclassified,Fallback
-EUROPRATIK,Other / Unclassified,Fallback
-EVONILE,Other / Unclassified,Fallback
-EXCELSOFT,Other / Unclassified,Fallback
-EXICOM,Other / Unclassified,Fallback
+ETHOSLTD,Luxury Goods,Yahoo
+EUREKAFORB,"Furnishings, Fixtures & Appliances",Yahoo
+EUROPRATIK,Building Materials,Yahoo
+EVONILE,Drug Manufacturers - Specialty & Generic,Yahoo
+EXCELSOFT,Software - Application,Yahoo
+EXICOM,Electrical Equipment & Parts,Yahoo
 EXIDEIND,Auto Parts,Yahoo
 FACT,Agricultural Inputs,Yahoo
-FAIRCHEMOR,Other / Unclassified,Fallback
+FAIRCHEMOR,Specialty Chemicals,Yahoo
 FAZE3Q,Textile Manufacturing,Yahoo
 FCL,Specialty Chemicals,Yahoo
-FDC,Other / Unclassified,Fallback
-FEDDERSHOL,Other / Unclassified,Fallback
+FDC,Drug Manufacturers - Specialty & Generic,Yahoo
+FEDDERSHOL,Credit Services,Yahoo
 FEDERALBNK,Banks - Regional,Yahoo
-FEDFINA,Financial Services,NSE
-FERMENTA,Other / Unclassified,Fallback
+FEDFINA,Credit Services,Yahoo
+FERMENTA,Drug Manufacturers - Specialty & Generic,Yahoo
 FIEMIND,Auto Parts,Yahoo
 FILATEX,Textile Manufacturing,Yahoo
 FINCABLES,Electrical Equipment & Parts,Yahoo
 FINEORG,Specialty Chemicals,Yahoo
-FINOPB,Other / Unclassified,Fallback
-FINPIPE,Capital Goods,NSE
+FINOPB,Banks - Regional,Yahoo
+FINPIPE,Building Products & Equipment,Yahoo
 FIRSTCRY,Internet Retail,Yahoo
 FISCHER,Medical Devices,Yahoo
 FIVESTAR,Credit Services,Yahoo
-FLAIR,Other / Unclassified,Fallback
+FLAIR,Business Equipment & Supplies,Yahoo
 FLUOROCHEM,Specialty Chemicals,Yahoo
-FMGOETZE,Other / Unclassified,Fallback
-FOODLINK,Other / Unclassified,Fallback
+FMGOETZE,Auto Parts,Yahoo
+FOODLINK,Specialty Business Services,Yahoo
 FORCEMOT,Auto Manufacturers,Yahoo
 FORTIS,Medical Care Facilities,Yahoo
 FRACTAL,Software - Infrastructure,Yahoo
-FREDUN,Other / Unclassified,Fallback
-FRONTSP,Other / Unclassified,Fallback
+FREDUN,Drug Manufacturers - Specialty & Generic,Yahoo
+FRONTSP,Metal Fabrication,Yahoo
 FSL,Information Technology Services,Yahoo
-FUSION,Other / Unclassified,Fallback
+FUSION,Credit Services,Yahoo
 GABRIEL,Auto Parts,Yahoo
-GAEL,Fast Moving Consumer Goods,NSE
+GAEL,Packaged Foods,Yahoo
 GAIL,Utilities - Regulated Gas,Yahoo
-GAJA,Other / Unclassified,Fallback
+GAJA,Asset Management,Yahoo
 GALAPREC,Specialty Industrial Machinery,Yahoo
-GALAXYSURF,Other / Unclassified,Fallback
-GALLANTT,Capital Goods,NSE
-GANDHAR,Other / Unclassified,Fallback
-GANECOS,Other / Unclassified,Fallback
-GANESHBE,Other / Unclassified,Fallback
-GANESHCP,Other / Unclassified,Fallback
-GARFIBRES,Other / Unclassified,Fallback
-GARUDA,Other / Unclassified,Fallback
-GATEWAY,Other / Unclassified,Fallback
-GAUDIUMIVF,Other / Unclassified,Fallback
+GALAXYSURF,Specialty Chemicals,Yahoo
+GALLANTT,Steel,Yahoo
+GANDHAR,Oil & Gas Refining & Marketing,Yahoo
+GANECOS,Textile Manufacturing,Yahoo
+GANESHBE,Specialty Chemicals,Yahoo
+GANESHCP,Packaged Foods,Yahoo
+GARFIBRES,Textile Manufacturing,Yahoo
+GARUDA,Engineering & Construction,Yahoo
+GATEWAY,Integrated Freight & Logistics,Yahoo
+GAUDIUMIVF,Medical Care Facilities,Yahoo
 GCSL,Capital Markets,Yahoo
 GENESYS,Software - Application,Yahoo
 GENUSPOWER,Electrical Equipment & Parts,Yahoo
-GEOJITFSL,Other / Unclassified,Fallback
+GEOJITFSL,Capital Markets,Yahoo
 GESHIP,Marine Shipping,Yahoo
-GHCL,Other / Unclassified,Fallback
-GHCLTEXTIL,Other / Unclassified,Fallback
-GICRE,Financial Services,NSE
+GHCL,Chemicals,Yahoo
+GHCLTEXTIL,Textile Manufacturing,Yahoo
+GICRE,Insurance - Reinsurance,Yahoo
 GILLETTE,Household & Personal Products,Yahoo
-GIPCL,Other / Unclassified,Fallback
-GKENERGY,Other / Unclassified,Fallback
-GKSL,Other / Unclassified,Fallback
+GIPCL,Utilities - Regulated Electric,Yahoo
+GKENERGY,Utilities - Renewable,Yahoo
+GKSL,Medical Care Facilities,Yahoo
 GLAND,Drug Manufacturers - Specialty & Generic,Yahoo
-GLASSWALL,Other / Unclassified,Fallback
+GLASSWALL,Engineering & Construction,Yahoo
 GLAXO,Drug Manufacturers - General,Yahoo
 GLENMARK,Drug Manufacturers - Specialty & Generic,Yahoo
-GLOBUSSPR,Other / Unclassified,Fallback
-GMBREW,Other / Unclassified,Fallback
+GLOBUSSPR,Beverages - Wineries & Distilleries,Yahoo
+GMBREW,Beverages - Wineries & Distilleries,Yahoo
 GMDCLTD,Thermal Coal,Yahoo
 GMMPFAUDLR,Specialty Industrial Machinery,Yahoo
 GMRAIRPORT,Airports & Air Services,Yahoo
 GMRP&UI,Thermal Coal,Yahoo
-GNA,Other / Unclassified,Fallback
-GNFC,Chemicals,NSE
-GNRL,Other / Unclassified,Fallback
-GOCLCORP,Other / Unclassified,Fallback
-GOCOLORS,Other / Unclassified,Fallback
-GODAVARIB,Other / Unclassified,Fallback
+GNA,Auto Parts,Yahoo
+GNFC,Chemicals,Yahoo
+GNRL,Oil & Gas E&P,Yahoo
+GOCLCORP,Specialty Chemicals,Yahoo
+GOCOLORS,Apparel Retail,Yahoo
+GODAVARIB,Chemicals,Yahoo
 GODFRYPHLP,Tobacco,Yahoo
 GODIGIT,Insurance - Property & Casualty,Yahoo
 GODREJAGRO,Packaged Foods,Yahoo
 GODREJCP,Household & Personal Products,Yahoo
-GODREJIND,Diversified,NSE
+GODREJIND,Conglomerates,Yahoo
 GODREJPROP,Real Estate - Development,Yahoo
 GOKEX,Apparel Manufacturing,Yahoo
-GOKULAGRO,Fast Moving Consumer Goods,NSE
-GOLDIAM,Consumer Durables,NSE
+GOKULAGRO,Packaged Foods,Yahoo
+GOLDIAM,Luxury Goods,Yahoo
 GOODLUCK,Steel,Yahoo
-GOPAL,Other / Unclassified,Fallback
+GOPAL,Packaged Foods,Yahoo
 GPIL,Steel,Yahoo
-GPPL,Services,NSE
-GPTINFRA,Other / Unclassified,Fallback
+GPPL,Marine Shipping,Yahoo
+GPTINFRA,Engineering & Construction,Yahoo
 GRANULES,Drug Manufacturers - Specialty & Generic,Yahoo
 GRAPHITE,Electrical Equipment & Parts,Yahoo
 GRASIM,Building Materials,Yahoo
-GRAUWEIL,Other / Unclassified,Fallback
+GRAUWEIL,Specialty Chemicals,Yahoo
 GRAVITA,Metal Fabrication,Yahoo
 GREAVESCOT,Specialty Industrial Machinery,Yahoo
-GREENLAM,Other / Unclassified,Fallback
-GREENPANEL,Other / Unclassified,Fallback
+GREENLAM,Lumber & Wood Production,Yahoo
+GREENPANEL,Lumber & Wood Production,Yahoo
 GREENPLY,Lumber & Wood Production,Yahoo
-GREENPOWER,Other / Unclassified,Fallback
-GRINDWELL,Capital Goods,NSE
-GRINFRA,Other / Unclassified,Fallback
+GREENPOWER,Utilities - Independent Power Producers,Yahoo
+GRINDWELL,Building Products & Equipment,Yahoo
+GRINFRA,Engineering & Construction,Yahoo
 GRMOVER,Packaged Foods,Yahoo
 GROWW,Capital Markets,Yahoo
 GRSE,Aerospace & Defense,Yahoo
 GRWRHITECH,Specialty Chemicals,Yahoo
-GSFC,Chemicals,NSE
-GSPCROP,Other / Unclassified,Fallback
-GSPLTRANS,Other / Unclassified,Fallback
-GTLINFRA,Other / Unclassified,Fallback
-GUFICBIO,Other / Unclassified,Fallback
-GUJALKALI,Chemicals,NSE
+GSFC,Agricultural Inputs,Yahoo
+GSPCROP,Agricultural Inputs,Yahoo
+GSPLTRANS,Oil & Gas Midstream,Yahoo
+GTLINFRA,Communication Equipment,Yahoo
+GUFICBIO,Drug Manufacturers - Specialty & Generic,Yahoo
+GUJALKALI,Chemicals,Yahoo
 GUJENERGY,Utilities - Regulated Gas,Yahoo
-GUJTHEM,Other / Unclassified,Fallback
-GULFOILLUB,Other / Unclassified,Fallback
-GVPIL,Other / Unclassified,Fallback
+GUJTHEM,Drug Manufacturers - Specialty & Generic,Yahoo
+GULFOILLUB,Specialty Chemicals,Yahoo
+GVPIL,Engineering & Construction,Yahoo
 GVT&D,Specialty Industrial Machinery,Yahoo
-GYFTR,Other / Unclassified,Fallback
+GYFTR,Specialty Business Services,Yahoo
 HAL,Aerospace & Defense,Yahoo
-HALDYNGL,Other / Unclassified,Fallback
-HAPPSTMNDS,Information Technology,NSE
+HALDYNGL,Packaging & Containers,Yahoo
+HAPPSTMNDS,Information Technology Services,Yahoo
 HAPPYFORGE,Metal Fabrication,Yahoo
-HARIOMPIPE,Other / Unclassified,Fallback
+HARIOMPIPE,Steel,Yahoo
 HARSHA,Tools & Accessories,Yahoo
-HATHWAY,Other / Unclassified,Fallback
-HATSUN,Other / Unclassified,Fallback
+HATHWAY,Entertainment,Yahoo
+HATSUN,Packaged Foods,Yahoo
 HAVELLS,Electrical Equipment & Parts,Yahoo
 HBLENGINE,Electrical Equipment & Parts,Yahoo
 HCC,Engineering & Construction,Yahoo
-HCG,Healthcare,NSE
+HCG,Medical Care Facilities,Yahoo
 HCLTECH,Information Technology Services,Yahoo
 HDBFS,Credit Services,Yahoo
 HDFCAMC,Asset Management,Yahoo
 HDFCBANK,Banks - Regional,Yahoo
 HDFCLIFE,Insurance - Life,Yahoo
-HDFIRE,Other / Unclassified,Fallback
+HDFIRE,Specialty Industrial Machinery,Yahoo
 HEGAM,Electrical Equipment & Parts,Yahoo
 HEGRAPHITE,Electrical Equipment & Parts,Yahoo
-HERANBA,Other / Unclassified,Fallback
-HERITGFOOD,Fast Moving Consumer Goods,NSE
+HERANBA,Agricultural Inputs,Yahoo
+HERITGFOOD,Packaged Foods,Yahoo
 HEROMOTOCO,Auto Manufacturers,Yahoo
 HEROMOTORS,Auto Parts,Yahoo
-HEXAGON,Other / Unclassified,Fallback
-HEXT,Information Technology,NSE
+HEXAGON,Packaged Foods,Yahoo
+HEXT,Information Technology Services,Yahoo
 HFCL,Communication Equipment,Yahoo
-HGINFRA,Construction,NSE
-HIKAL,Other / Unclassified,Fallback
+HGINFRA,Engineering & Construction,Yahoo
+HIKAL,Drug Manufacturers - Specialty & Generic,Yahoo
 HIMATSEIDE,Textile Manufacturing,Yahoo
 HINDALCO,Aluminum,Yahoo
 HINDCOPPER,Copper,Yahoo
-HINDOILEXP,Other / Unclassified,Fallback
+HINDOILEXP,Oil & Gas E&P,Yahoo
 HINDPETRO,Oil & Gas Refining & Marketing,Yahoo
 HINDUNILVR,Household & Personal Products,Yahoo
 HINDZINC,Other Industrial Metals & Mining,Yahoo
-HIRECT,Other / Unclassified,Fallback
-HITECH,Other / Unclassified,Fallback
+HIRECT,Electrical Equipment & Parts,Yahoo
+HITECH,Steel,Yahoo
 HLEGLAS,Specialty Industrial Machinery,Yahoo
-HMAAGRO,Other / Unclassified,Fallback
-HNDFDS,Other / Unclassified,Fallback
+HMAAGRO,Packaged Foods,Yahoo
+HNDFDS,Conglomerates,Yahoo
 HOMEFIRST,Mortgage Finance,Yahoo
 HONASA,Household & Personal Products,Yahoo
-HONAUT,Capital Goods,NSE
-HORIZONIND,Other / Unclassified,Fallback
+HONAUT,Electrical Equipment & Parts,Yahoo
+HORIZONIND,Real Estate - Development,Yahoo
 HPL,Electrical Equipment & Parts,Yahoo
 HSCL,Specialty Chemicals,Yahoo
 HTEL,Specialty Industrial Machinery,Yahoo
 HUBTOWN,Real Estate - Development,Yahoo
 HUDCO,Credit Services,Yahoo
-HUHTAMAKI,Other / Unclassified,Fallback
+HUHTAMAKI,Packaging & Containers,Yahoo
 HYUNDAI,Auto Manufacturers,Yahoo
 IBULLSLTD,Real Estate - Development,Yahoo
 ICICIAMC,Asset Management,Yahoo
@@ -572,186 +572,185 @@ IDEA,Telecom Services,Yahoo
 IDEAFORGE,Aerospace & Defense,Yahoo
 IDFCFIRSTB,Banks - Regional,Yahoo
 IEX,Capital Markets,Yahoo
-IFBIND,Consumer Durables,NSE
+IFBIND,"Furnishings, Fixtures & Appliances",Yahoo
 IFCI,Credit Services,Yahoo
 IGARASHI,Auto Parts,Yahoo
 IGIL,Other Precious Metals & Mining,Yahoo
-IGL,Oil Gas & Consumable Fuels,NSE
-IGLSPIRITS,Other / Unclassified,Fallback
-IGPL,Other / Unclassified,Fallback
+IGL,Utilities - Regulated Gas,Yahoo
+IGLSPIRITS,Beverages - Wineries & Distilleries,Yahoo
+IGPL,Chemicals,Yahoo
 IIFL,Credit Services,Yahoo
 IIFLCAPS,Capital Markets,Yahoo
 IKIO,Electronic Components,Yahoo
 IKS,Health Information Services,Yahoo
 IMAGICAA,Entertainment,Yahoo
-IMFA,Metals & Mining,NSE
+IMFA,Other Industrial Metals & Mining,Yahoo
 INA,Solar,Yahoo
 INDGN,Health Information Services,Yahoo
 INDHOTEL,Lodging,Yahoo
-INDIACEM,Construction Materials,NSE
-INDIAGLYCO,Other / Unclassified,Fallback
+INDIACEM,Building Materials,Yahoo
+INDIAGLYCO,Chemicals,Yahoo
 INDIAMART,Internet Retail,Yahoo
 INDIANB,Banks - Regional,Yahoo
-INDIASHLTR,Other / Unclassified,Fallback
+INDIASHLTR,Mortgage Finance,Yahoo
 INDIGO,Airlines,Yahoo
-INDIGOPNTS,Consumer Durables,NSE
-INDNIPPON,Other / Unclassified,Fallback
-INDOAMIN,Other / Unclassified,Fallback
+INDIGOPNTS,Specialty Chemicals,Yahoo
+INDNIPPON,Auto Parts,Yahoo
+INDOAMIN,Chemicals,Yahoo
 INDOBORAX,Chemicals,Yahoo
 INDOCO,Drug Manufacturers - Specialty & Generic,Yahoo
-INDOKEM,Other / Unclassified,Fallback
+INDOKEM,Specialty Chemicals,Yahoo
 INDOMIM,Metal Fabrication,Yahoo
-INDORAMA,Other / Unclassified,Fallback
-INDOSTAR,Other / Unclassified,Fallback
-INDOTECH,Other / Unclassified,Fallback
-INDOTHAI,Other / Unclassified,Fallback
-INDRAMEDCO,Other / Unclassified,Fallback
+INDORAMA,Textile Manufacturing,Yahoo
+INDOSTAR,Credit Services,Yahoo
+INDOTECH,Electrical Equipment & Parts,Yahoo
+INDRAMEDCO,Medical Care Facilities,Yahoo
 INDSWFTLAB,Drug Manufacturers - Specialty & Generic,Yahoo
 INDUSINDBK,Banks - Regional,Yahoo
 INDUSTOWER,Telecom Services,Yahoo
-INFOBEAN,Other / Unclassified,Fallback
+INFOBEAN,Software - Application,Yahoo
 INFY,Information Technology Services,Yahoo
-INNOVACAP,Other / Unclassified,Fallback
+INNOVACAP,Drug Manufacturers - Specialty & Generic,Yahoo
 INOXGREEN,Utilities - Renewable,Yahoo
 INOXINDIA,Specialty Industrial Machinery,Yahoo
 INOXWIND,Specialty Industrial Machinery,Yahoo
 INTELLECT,Software - Application,Yahoo
-INTERARCH,Other / Unclassified,Fallback
+INTERARCH,Engineering & Construction,Yahoo
 IOB,Banks - Regional,Yahoo
 IOC,Oil & Gas Refining & Marketing,Yahoo
 IOLCP,Drug Manufacturers - Specialty & Generic,Yahoo
-IONEXCHANG,Utilities,NSE
+IONEXCHANG,Pollution & Treatment Controls,Yahoo
 IPCALAB,Drug Manufacturers - Specialty & Generic,Yahoo
-IPL,Other / Unclassified,Fallback
+IPL,Agricultural Inputs,Yahoo
 IRB,Infrastructure Operations,Yahoo
 IRCON,Engineering & Construction,Yahoo
 IRCTC,Travel Services,Yahoo
 IREDA,Credit Services,Yahoo
 IRFC,Credit Services,Yahoo
-IRMENERGY,Other / Unclassified,Fallback
-ISGEC,Other / Unclassified,Fallback
+IRMENERGY,Utilities - Regulated Gas,Yahoo
+ISGEC,Specialty Industrial Machinery,Yahoo
 ITC,Tobacco,Yahoo
 ITCHOTELS,Resorts & Casinos,Yahoo
 ITDC,Lodging,Yahoo
-ITI,Telecommunication,NSE
+ITI,Communication Equipment,Yahoo
 IVALUE,Information Technology Services,Yahoo
 IXIGO,Travel Services,Yahoo
 IZMO,Software - Application,Yahoo
 J&KBANK,Banks - Regional,Yahoo
-JAGRAN,Other / Unclassified,Fallback
-JAGSNPHARM,Other / Unclassified,Fallback
+JAGRAN,Publishing,Yahoo
+JAGSNPHARM,Drug Manufacturers - Specialty & Generic,Yahoo
 JAIBALAJI,Steel,Yahoo
-JAICORPLTD,Other / Unclassified,Fallback
+JAICORPLTD,Specialty Chemicals,Yahoo
 JAINREC,Other Industrial Metals & Mining,Yahoo
 JAMNAAUTO,Auto Parts,Yahoo
 JARO,Education & Training Services,Yahoo
-JASH,Other / Unclassified,Fallback
-JAYBARMARU,Other / Unclassified,Fallback
-JAYKAY,Other / Unclassified,Fallback
+JASH,Specialty Industrial Machinery,Yahoo
+JAYBARMARU,Auto Parts,Yahoo
+JAYKAY,Specialty Business Services,Yahoo
 JAYNECOIND,Steel,Yahoo
 JBMA,Auto Parts,Yahoo
-JGCHEM,Other / Unclassified,Fallback
-JINDALPOLY,Other / Unclassified,Fallback
-JINDALSAW,Capital Goods,NSE
+JGCHEM,Other Industrial Metals & Mining,Yahoo
+JINDALPOLY,Packaging & Containers,Yahoo
+JINDALSAW,Steel,Yahoo
 JINDALSTEL,Steel,Yahoo
 JINDRILL,Oil & Gas Equipment & Services,Yahoo
-JINDWORLD,Other / Unclassified,Fallback
+JINDWORLD,Textile Manufacturing,Yahoo
 JIOFIN,Asset Management,Yahoo
-JISLJALEQS,Other / Unclassified,Fallback
+JISLJALEQS,Conglomerates,Yahoo
 JKCEMENT,Building Materials,Yahoo
-JKIL,Other / Unclassified,Fallback
-JKLAKSHMI,Other / Unclassified,Fallback
+JKIL,Engineering & Construction,Yahoo
+JKLAKSHMI,Building Materials,Yahoo
 JKPAPER,Paper & Paper Products,Yahoo
-JKTYRE,Automobile and Auto Components,NSE
-JLHL,Other / Unclassified,Fallback
+JKTYRE,Auto Parts,Yahoo
+JLHL,Medical Care Facilities,Yahoo
 JMFINANCIL,Capital Markets,Yahoo
-JNKINDIA,Other / Unclassified,Fallback
-JNPR,Other / Unclassified,Fallback
+JNKINDIA,Specialty Industrial Machinery,Yahoo
+JNPR,Utilities - Renewable,Yahoo
 JPL,Software - Infrastructure,Yahoo
 JPPOWER,Utilities - Independent Power Producers,Yahoo
-JSFB,Financial Services,NSE
+JSFB,Banks - Regional,Yahoo
 JSL,Steel,Yahoo
 JSLL,Medical Care Facilities,Yahoo
-JSWCEMENT,Construction Materials,NSE
-JSWDULUX,Other / Unclassified,Fallback
+JSWCEMENT,Building Materials,Yahoo
+JSWDULUX,Specialty Chemicals,Yahoo
 JSWENERGY,Utilities - Independent Power Producers,Yahoo
 JSWHL,Asset Management,Yahoo
 JSWINFRA,Marine Shipping,Yahoo
 JSWSTEEL,Steel,Yahoo
-JTLIND,Other / Unclassified,Fallback
+JTLIND,Steel,Yahoo
 JUBLFOOD,Restaurants,Yahoo
 JUBLINGREA,Specialty Chemicals,Yahoo
 JUBLPHARMA,Drug Manufacturers - Specialty & Generic,Yahoo
-JUNIPER,Other / Unclassified,Fallback
-JUSTDIAL,Consumer Services,NSE
+JUNIPER,Lodging,Yahoo
+JUSTDIAL,Internet Content & Information,Yahoo
 JWL,Railroads,Yahoo
-JYOTHYLAB,Fast Moving Consumer Goods,NSE
+JYOTHYLAB,Household & Personal Products,Yahoo
 JYOTICNC,Specialty Industrial Machinery,Yahoo
-JYOTISTRUC,Other / Unclassified,Fallback
+JYOTISTRUC,Specialty Industrial Machinery,Yahoo
 KAJARIACER,Building Products & Equipment,Yahoo
 KALAMANDIR,Apparel Retail,Yahoo
 KALYANKJIL,Luxury Goods,Yahoo
-KAMDHENU,Other / Unclassified,Fallback
+KAMDHENU,Steel,Yahoo
 KANOHAR,Electrical Equipment & Parts,Yahoo
-KANSAINER,Consumer Durables,NSE
-KARAMTARA,Other / Unclassified,Fallback
+KANSAINER,Specialty Chemicals,Yahoo
+KARAMTARA,Solar,Yahoo
 KARURVYSYA,Banks - Regional,Yahoo
 KAYNES,Electronic Components,Yahoo
-KDDL,Other / Unclassified,Fallback
+KDDL,Luxury Goods,Yahoo
 KEC,Engineering & Construction,Yahoo
-KECL,Other / Unclassified,Fallback
+KECL,Specialty Industrial Machinery,Yahoo
 KEI,Electrical Equipment & Parts,Yahoo
-KELLTONTEC,Other / Unclassified,Fallback
-KENNAMET,Other / Unclassified,Fallback
-KERNEX,Other / Unclassified,Fallback
+KELLTONTEC,Software - Application,Yahoo
+KENNAMET,Tools & Accessories,Yahoo
+KERNEX,Software - Application,Yahoo
 KFINTECH,Software - Application,Yahoo
 KIMS,Medical Care Facilities,Yahoo
 KIOCL,Steel,Yahoo
-KIRIINDUS,Other / Unclassified,Fallback
+KIRIINDUS,Specialty Chemicals,Yahoo
 KIRLFER,Metal Fabrication,Yahoo
 KIRLOSBROS,Specialty Industrial Machinery,Yahoo
 KIRLOSENG,Specialty Industrial Machinery,Yahoo
 KIRLPNU,Specialty Industrial Machinery,Yahoo
-KISSHT,Financial Services,NSE
+KISSHT,Credit Services,Yahoo
 KITEX,Apparel Manufacturing,Yahoo
 KLBRENG-B,Specialty Industrial Machinery,Yahoo
-KMCSHIL,Other / Unclassified,Fallback
+KMCSHIL,Medical Care Facilities,Yahoo
 KMEW,Marine Shipping,Yahoo
-KNACK,Other / Unclassified,Fallback
-KNRCON,Construction,NSE
-KOLTEPATIL,Other / Unclassified,Fallback
-KOPRAN,Other / Unclassified,Fallback
+KNACK,Packaging & Containers,Yahoo
+KNRCON,Engineering & Construction,Yahoo
+KOLTEPATIL,Real Estate - Development,Yahoo
+KOPRAN,Drug Manufacturers - General,Yahoo
 KOTAKBANK,Banks - Regional,Yahoo
-KPEL,Other / Unclassified,Fallback
+KPEL,Engineering & Construction,Yahoo
 KPIGREEN,Utilities - Renewable,Yahoo
-KPIL,Construction,NSE
+KPIL,Engineering & Construction,Yahoo
 KPITTECH,Software - Application,Yahoo
 KPL,Drug Manufacturers - Specialty & Generic,Yahoo
 KPRMILL,Textile Manufacturing,Yahoo
 KRBL,Packaged Foods,Yahoo
 KRISHANA,Agricultural Inputs,Yahoo
 KRISHNADEF,Specialty Industrial Machinery,Yahoo
-KRISHNAGVK,Other / Unclassified,Fallback
+KRISHNAGVK,Lodging,Yahoo
 KRN,Electronic Components,Yahoo
 KROSS,Auto Parts,Yahoo
 KRSNAA,Diagnostics & Research,Yahoo
-KSB,Capital Goods,NSE
-KSCL,Fast Moving Consumer Goods,NSE
+KSB,Specialty Industrial Machinery,Yahoo
+KSCL,Agricultural Inputs,Yahoo
 KSHINTL,Electrical Equipment & Parts,Yahoo
-KSL,Other / Unclassified,Fallback
+KSL,Steel,Yahoo
 KTKBANK,Banks - Regional,Yahoo
-KUSUMGAR,Other / Unclassified,Fallback
+KUSUMGAR,Textile Manufacturing,Yahoo
 KWIL,Packaged Foods,Yahoo
 LALITHAA,Luxury Goods,Yahoo
 LALPATHLAB,Diagnostics & Research,Yahoo
-LANDMARK,Other / Unclassified,Fallback
-LASERPOWER,Other / Unclassified,Fallback
-LATENTVIEW,Information Technology,NSE
+LANDMARK,Auto & Truck Dealerships,Yahoo
+LASERPOWER,Electrical Equipment & Parts,Yahoo
+LATENTVIEW,Consulting Services,Yahoo
 LAURUSLABS,Drug Manufacturers - Specialty & Generic,Yahoo
-LAXMIDENTL,Other / Unclassified,Fallback
-LAXMIINDIA,Other / Unclassified,Fallback
-LCCPROJECT,Other / Unclassified,Fallback
-LCL,Other / Unclassified,Fallback
+LAXMIDENTL,Medical Instruments & Supplies,Yahoo
+LAXMIINDIA,Credit Services,Yahoo
+LCCPROJECT,Infrastructure Operations,Yahoo
+LCL,Specialty Industrial Machinery,Yahoo
 LEAPIND,Integrated Freight & Logistics,Yahoo
 LEMONTREE,Lodging,Yahoo
 LENSKART,Medical Instruments & Supplies,Yahoo
@@ -759,12 +758,12 @@ LGEINDIA,Consumer Electronics,Yahoo
 LICHSGFIN,Mortgage Finance,Yahoo
 LICI,Insurance - Life,Yahoo
 LINCOLN,Drug Manufacturers - Specialty & Generic,Yahoo
-LINDEINDIA,Chemicals,NSE
+LINDEINDIA,Specialty Chemicals,Yahoo
 LLOYDSENGG,Specialty Industrial Machinery,Yahoo
-LLOYDSENT,Metals & Mining,NSE
+LLOYDSENT,Steel,Yahoo
 LLOYDSME,Steel,Yahoo
 LODHA,Real Estate - Development,Yahoo
-LOKESHMACH,Other / Unclassified,Fallback
+LOKESHMACH,Specialty Industrial Machinery,Yahoo
 LOTUSDEV,Engineering & Construction,Yahoo
 LT,Engineering & Construction,Yahoo
 LTF,Credit Services,Yahoo
@@ -773,85 +772,84 @@ LTM,Information Technology Services,Yahoo
 LTTS,Information Technology Services,Yahoo
 LUMAXIND,Auto Parts,Yahoo
 LUMAXTECH,Auto Parts,Yahoo
-LUMINO,Other / Unclassified,Fallback
+LUMINO,Electrical Equipment & Parts,Yahoo
 LUPIN,Drug Manufacturers - Specialty & Generic,Yahoo
-LUXIND,Other / Unclassified,Fallback
-LXCHEM,Chemicals,NSE
+LXCHEM,Specialty Chemicals,Yahoo
 M&M,Auto Manufacturers,Yahoo
 M&MFIN,Credit Services,Yahoo
-MACPOWER,Other / Unclassified,Fallback
-MAGADSUGAR,Other / Unclassified,Fallback
+MACPOWER,Specialty Industrial Machinery,Yahoo
+MAGADSUGAR,Confectioners,Yahoo
 MAHABANK,Banks - Regional,Yahoo
-MAHLIFE,Other / Unclassified,Fallback
-MAHLOG,Other / Unclassified,Fallback
-MAHSEAMLES,Other / Unclassified,Fallback
-MAITHANALL,Other / Unclassified,Fallback
-MAMATA,Other / Unclassified,Fallback
+MAHLIFE,Real Estate - Development,Yahoo
+MAHLOG,Integrated Freight & Logistics,Yahoo
+MAHSEAMLES,Steel,Yahoo
+MAITHANALL,Steel,Yahoo
+MAMATA,Specialty Industrial Machinery,Yahoo
 MANAKCOAT,Metal Fabrication,Yahoo
-MANAKSTEEL,Other / Unclassified,Fallback
-MANALIPETC,Other / Unclassified,Fallback
+MANAKSTEEL,Steel,Yahoo
+MANALIPETC,Specialty Chemicals,Yahoo
 MANAPPURAM,Credit Services,Yahoo
-MANCREDIT,Other / Unclassified,Fallback
+MANCREDIT,Credit Services,Yahoo
 MANGLMCEM,Building Materials,Yahoo
-MANIKA,Other / Unclassified,Fallback
-MANINDS,Other / Unclassified,Fallback
-MANINFRA,Other / Unclassified,Fallback
+MANIKA,Packaging & Containers,Yahoo
+MANINDS,Steel,Yahoo
+MANINFRA,Engineering & Construction,Yahoo
 MANIPALHOS,Medical Care Facilities,Yahoo
 MANKIND,Drug Manufacturers - Specialty & Generic,Yahoo
-MANOMAY,Other / Unclassified,Fallback
+MANOMAY,Textile Manufacturing,Yahoo
 MANORAMA,Packaged Foods,Yahoo
-MANYAVAR,Consumer Services,NSE
+MANYAVAR,Apparel Manufacturing,Yahoo
 MAPMYINDIA,Software - Infrastructure,Yahoo
-MARATHON,Other / Unclassified,Fallback
+MARATHON,Real Estate - Development,Yahoo
 MARICO,Household & Personal Products,Yahoo
 MARINE,Electrical Equipment & Parts,Yahoo
-MARKOLINES,Other / Unclassified,Fallback
+MARKOLINES,Infrastructure Operations,Yahoo
 MARKSANS,Drug Manufacturers - General,Yahoo
 MARSONS,Electrical Equipment & Parts,Yahoo
 MARUTI,Auto Manufacturers,Yahoo
-MASFIN,Other / Unclassified,Fallback
-MASTEK,Information Technology,NSE
-MASTERTR,Other / Unclassified,Fallback
-MATRIMONY,Other / Unclassified,Fallback
-MAXESTATES,Other / Unclassified,Fallback
+MASFIN,Credit Services,Yahoo
+MASTEK,Information Technology Services,Yahoo
+MASTERTR,Capital Markets,Yahoo
+MATRIMONY,Internet Content & Information,Yahoo
+MAXESTATES,Real Estate - Development,Yahoo
 MAXHEALTH,Medical Care Facilities,Yahoo
-MAYURUNIQ,Other / Unclassified,Fallback
+MAYURUNIQ,Textile Manufacturing,Yahoo
 MAZDOCK,Aerospace & Defense,Yahoo
 MBAPL,Agricultural Inputs,Yahoo
-MBEL,Other / Unclassified,Fallback
+MBEL,Engineering & Construction,Yahoo
 MCLOUD,Information Technology Services,Yahoo
 MCX,Financial Data & Stock Exchanges,Yahoo
 MEDANTA,Medical Care Facilities,Yahoo
-MEDIASSIST,Other / Unclassified,Fallback
-MEDPLUS,Consumer Services,NSE
+MEDIASSIST,Healthcare Plans,Yahoo
+MEDPLUS,Pharmaceutical Retailers,Yahoo
 MEESHO,Internet Retail,Yahoo
-MEIL,Other / Unclassified,Fallback
-MENONBE,Other / Unclassified,Fallback
-MERCURYEV,Other / Unclassified,Fallback
-METROBRAND,Other / Unclassified,Fallback
+MEIL,Electrical Equipment & Parts,Yahoo
+MENONBE,Auto Parts,Yahoo
+MERCURYEV,Auto Manufacturers,Yahoo
+METROBRAND,Apparel Retail,Yahoo
 METROPOLIS,Diagnostics & Research,Yahoo
 MFSL,Insurance - Life,Yahoo
-MGL,Oil Gas & Consumable Fuels,NSE
-MHRIL,Other / Unclassified,Fallback
+MGL,Utilities - Regulated Gas,Yahoo
+MHRIL,Resorts & Casinos,Yahoo
 MICEL,Electronic Components,Yahoo
 MIDHANI,Steel,Yahoo
 MIIL,Real Estate - Development,Yahoo
 MILKYMIST,Packaged Foods,Yahoo
 MINDACORP,Auto Parts,Yahoo
 MKJEWELS,Luxury Goods,Yahoo
-MMFL,Other / Unclassified,Fallback
-MMP,Other / Unclassified,Fallback
+MMFL,Metal Fabrication,Yahoo
+MMP,Aluminum,Yahoo
 MMTC,Conglomerates,Yahoo
 MOBIKWIK,Software - Infrastructure,Yahoo
-MODIS,Other / Unclassified,Fallback
-MODISONLTD,Other / Unclassified,Fallback
-MOIL,Metals & Mining,NSE
-MOL,Other / Unclassified,Fallback
+MODIS,Real Estate - Development,Yahoo
+MODISONLTD,Electrical Equipment & Parts,Yahoo
+MOIL,Other Industrial Metals & Mining,Yahoo
+MOL,Agricultural Inputs,Yahoo
 MOLBIO,Medical Devices,Yahoo
-MOLDTKPAC,Other / Unclassified,Fallback
+MOLDTKPAC,Packaging & Containers,Yahoo
 MOMSBELIEF,Medical Care Facilities,Yahoo
 MONEYVIEW,Software - Application,Yahoo
-MOSCHIP,Other / Unclassified,Fallback
+MOSCHIP,Semiconductor Equipment & Materials,Yahoo
 MOTHERSON,Auto Parts,Yahoo
 MOTILALOFS,Capital Markets,Yahoo
 MOTISONS,Luxury Goods,Yahoo
@@ -859,198 +857,198 @@ MPHASIS,Information Technology Services,Yahoo
 MPIMANIPAL,Software - Infrastructure,Yahoo
 MRF,Auto Parts,Yahoo
 MRPL,Oil & Gas Refining & Marketing,Yahoo
-MSPL,Other / Unclassified,Fallback
-MSTCLTD,Services,NSE
+MSPL,Steel,Yahoo
+MSTCLTD,Conglomerates,Yahoo
 MSUMI,Auto Parts,Yahoo
 MTARTECH,Specialty Industrial Machinery,Yahoo
-MTNL,Other / Unclassified,Fallback
+MTNL,Telecom Services,Yahoo
 MUFIN,Credit Services,Yahoo
 MUKANDLTD,Steel,Yahoo
-MUNJALAU,Other / Unclassified,Fallback
+MUNJALAU,Auto Parts,Yahoo
 MUTHOOTFIN,Credit Services,Yahoo
-MUTHOOTMF,Other / Unclassified,Fallback
+MUTHOOTMF,Credit Services,Yahoo
 MVELECTRO,Electrical Equipment & Parts,Yahoo
-MVGJL,Other / Unclassified,Fallback
-MWL,Other / Unclassified,Fallback
-NACLIND,Other / Unclassified,Fallback
+MVGJL,Luxury Goods,Yahoo
+MWL,Steel,Yahoo
+NACLIND,Agricultural Inputs,Yahoo
 NAM-INDIA,Asset Management,Yahoo
 NATCOPHARM,Drug Manufacturers - Specialty & Generic,Yahoo
 NATIONALUM,Aluminum,Yahoo
 NAUKRI,Internet Content & Information,Yahoo
-NAVA,Power,NSE
+NAVA,Conglomerates,Yahoo
 NAVINFLUOR,Chemicals,Yahoo
-NAVKARCORP,Other / Unclassified,Fallback
-NAVNETEDUL,Other / Unclassified,Fallback
+NAVKARCORP,Integrated Freight & Logistics,Yahoo
+NAVNETEDUL,Publishing,Yahoo
 NAZARA,Electronic Gaming & Multimedia,Yahoo
 NBCC,Engineering & Construction,Yahoo
 NCC,Engineering & Construction,Yahoo
-NDRAUTO,Other / Unclassified,Fallback
+NDRAUTO,Auto Parts,Yahoo
 NELCAST,Metal Fabrication,Yahoo
-NELCO,Other / Unclassified,Fallback
+NELCO,Communication Equipment,Yahoo
 NEOGEN,Specialty Chemicals,Yahoo
-NEPHROPLUS,Healthcare,NSE
-NESCO,Other / Unclassified,Fallback
+NEPHROPLUS,Medical Care Facilities,Yahoo
+NESCO,Conglomerates,Yahoo
 NESTLEIND,Packaged Foods,Yahoo
 NETWEB,Computer Hardware,Yahoo
-NETWORK18,Media Entertainment & Publication,NSE
+NETWORK18,Entertainment,Yahoo
 NEULANDLAB,Drug Manufacturers - Specialty & Generic,Yahoo
 NEWGEN,Software - Infrastructure,Yahoo
 NFL,Agricultural Inputs,Yahoo
 NH,Medical Care Facilities,Yahoo
 NHPC,Utilities - Renewable,Yahoo
-NIACL,Financial Services,NSE
-NIBE,Other / Unclassified,Fallback
-NIITLTD,Other / Unclassified,Fallback
-NIITMTS,Other / Unclassified,Fallback
-NILKAMAL,Other / Unclassified,Fallback
+NIACL,Insurance - Diversified,Yahoo
+NIBE,Aerospace & Defense,Yahoo
+NIITLTD,Education & Training Services,Yahoo
+NIITMTS,Education & Training Services,Yahoo
+NILKAMAL,"Furnishings, Fixtures & Appliances",Yahoo
 NITCO,Building Products & Equipment,Yahoo
-NITINSPIN,Other / Unclassified,Fallback
-NIVABUPA,Financial Services,NSE
+NITINSPIN,Textile Manufacturing,Yahoo
+NIVABUPA,Insurance - Life,Yahoo
 NLCINDIA,Utilities - Regulated Electric,Yahoo
 NMDC,Steel,Yahoo
-NOCIL,Other / Unclassified,Fallback
-NORTHARC,Financial Services,NSE
-NPST,Other / Unclassified,Fallback
-NRAIL,Other / Unclassified,Fallback
+NOCIL,Specialty Chemicals,Yahoo
+NORTHARC,Credit Services,Yahoo
+NPST,Software - Application,Yahoo
+NRAIL,Paper & Paper Products,Yahoo
 NRBBEARING,Auto Parts,Yahoo
-NRL,Other / Unclassified,Fallback
-NSLNISP,Metals & Mining,NSE
+NRL,Waste Management,Yahoo
+NSLNISP,Steel,Yahoo
 NTPC,Utilities - Regulated Electric,Yahoo
-NTPCGREEN,Power,NSE
+NTPCGREEN,Utilities - Renewable,Yahoo
 NUVAMA,Asset Management,Yahoo
-NUVOCO,Construction Materials,NSE
+NUVOCO,Building Materials,Yahoo
 NYKAA,Internet Retail,Yahoo
 OAL,Specialty Chemicals,Yahoo
 OBEROIRLTY,Real Estate - Development,Yahoo
-OCCLLTD,Other / Unclassified,Fallback
+OCCLLTD,Chemicals,Yahoo
 OFSS,Software - Infrastructure,Yahoo
 OIL,Oil & Gas Integrated,Yahoo
 OLAELEC,Auto Manufacturers,Yahoo
 OLECTRA,Farm & Heavy Construction Machinery,Yahoo
-OMAXAUTO,Other / Unclassified,Fallback
-OMAXE,Other / Unclassified,Fallback
-OMNI,Capital Goods,NSE
-OMPOWER,Other / Unclassified,Fallback
+OMAXAUTO,Auto Parts,Yahoo
+OMAXE,Real Estate - Development,Yahoo
+OMNI,Specialty Industrial Machinery,Yahoo
+OMPOWER,Engineering & Construction,Yahoo
 ONEPOINT,Specialty Business Services,Yahoo
 ONESOURCE,Biotechnology,Yahoo
 ONGC,Oil & Gas Integrated,Yahoo
-ONIDA,Other / Unclassified,Fallback
-ONIXSOLAR,Other / Unclassified,Fallback
-OPTIEMUS,Other / Unclassified,Fallback
+ONIDA,"Furnishings, Fixtures & Appliances",Yahoo
+ONIXSOLAR,Solar,Yahoo
+OPTIEMUS,Electronics & Computer Distribution,Yahoo
 ORCHPHARMA,Drug Manufacturers - Specialty & Generic,Yahoo
-ORICONENT,Other / Unclassified,Fallback
-ORIENTCEM,Other / Unclassified,Fallback
+ORICONENT,Packaging & Containers,Yahoo
+ORIENTCEM,Building Materials,Yahoo
 ORIENTELEC,"Furnishings, Fixtures & Appliances",Yahoo
-ORIENTHOT,Other / Unclassified,Fallback
-ORIENTTECH,Other / Unclassified,Fallback
-ORIRAIL,Other / Unclassified,Fallback
-ORKLAINDIA,Other / Unclassified,Fallback
-OSWALPUMPS,Capital Goods,NSE
-PACEDIGITK,Other / Unclassified,Fallback
+ORIENTHOT,Lodging,Yahoo
+ORIENTTECH,Information Technology Services,Yahoo
+ORIRAIL,Railroads,Yahoo
+ORKLAINDIA,Packaged Foods,Yahoo
+OSWALPUMPS,Electrical Equipment & Parts,Yahoo
+PACEDIGITK,Communication Equipment,Yahoo
 PAGEIND,Apparel Manufacturing,Yahoo
 PAISALO,Credit Services,Yahoo
 PANACEABIO,Biotechnology,Yahoo
-PANAMAPET,Other / Unclassified,Fallback
-PANORAMA,Other / Unclassified,Fallback
-PARACABLES,Other / Unclassified,Fallback
+PANAMAPET,Oil & Gas Refining & Marketing,Yahoo
+PANORAMA,Entertainment,Yahoo
+PARACABLES,Communication Equipment,Yahoo
 PARADEEP,Agricultural Inputs,Yahoo
 PARAGMILK,Packaged Foods,Yahoo
 PARAS,Aerospace & Defense,Yahoo
 PARASHLTH,Medical Care Facilities,Yahoo
-PARKHOSPS,Healthcare,NSE
-PASHUPATI,Other / Unclassified,Fallback
-PASUPTAC,Other / Unclassified,Fallback
+PARKHOSPS,Medical Care Facilities,Yahoo
+PASHUPATI,Textile Manufacturing,Yahoo
+PASUPTAC,Textile Manufacturing,Yahoo
 PATANJALI,Packaged Foods,Yahoo
-PATELENG,Other / Unclassified,Fallback
-PAUSHAKLTD,Other / Unclassified,Fallback
+PATELENG,Engineering & Construction,Yahoo
+PAUSHAKLTD,Specialty Chemicals,Yahoo
 PAYTM,Software - Infrastructure,Yahoo
 PCBL,Specialty Chemicals,Yahoo
 PCJEWELLER,Luxury Goods,Yahoo
-PDMJEPAPER,Other / Unclassified,Fallback
+PDMJEPAPER,Paper & Paper Products,Yahoo
 PDSL,Specialty Business Services,Yahoo
-PENIND,Other / Unclassified,Fallback
-PERNIASPOP,Other / Unclassified,Fallback
+PENIND,Specialty Industrial Machinery,Yahoo
+PERNIASPOP,Apparel Retail,Yahoo
 PERSISTENT,Information Technology Services,Yahoo
 PETRONET,Oil & Gas Refining & Marketing,Yahoo
 PFC,Credit Services,Yahoo
-PFIZER,Healthcare,NSE
+PFIZER,Drug Manufacturers - General,Yahoo
 PFOCUS,Entertainment,Yahoo
-PFS,Other / Unclassified,Fallback
+PFS,Credit Services,Yahoo
 PGEL,Electronic Components,Yahoo
-PGHL,Healthcare,NSE
+PGHL,Drug Manufacturers - Specialty & Generic,Yahoo
 PGIL,Apparel Manufacturing,Yahoo
 PHOENIXLTD,Real Estate - Diversified,Yahoo
-PICCADIL,Fast Moving Consumer Goods,NSE
+PICCADIL,Beverages - Wineries & Distilleries,Yahoo
 PIDILITIND,Specialty Chemicals,Yahoo
 PIIND,Agricultural Inputs,Yahoo
 PINELABS,Software - Infrastructure,Yahoo
 PIRAMALFIN,Credit Services,Yahoo
-PITTIENG,Other / Unclassified,Fallback
-PIXTRANS,Other / Unclassified,Fallback
-PLATIND,Other / Unclassified,Fallback
+PITTIENG,Metal Fabrication,Yahoo
+PIXTRANS,Specialty Industrial Machinery,Yahoo
+PLATIND,Specialty Chemicals,Yahoo
 PNB,Banks - Regional,Yahoo
-PNBGILTS,Other / Unclassified,Fallback
+PNBGILTS,Capital Markets,Yahoo
 PNBHOUSING,Mortgage Finance,Yahoo
-PNCINFRA,Construction,NSE
-PNGJL,Consumer Durables,NSE
+PNCINFRA,Engineering & Construction,Yahoo
+PNGJL,Luxury Goods,Yahoo
 PNGSREVA,Luxury Goods,Yahoo
-POCL,Other / Unclassified,Fallback
-POKARNA,Other / Unclassified,Fallback
+POCL,Specialty Chemicals,Yahoo
+POKARNA,Building Products & Equipment,Yahoo
 POLICYBZR,Insurance Brokers,Yahoo
 POLYCAB,Electrical Equipment & Parts,Yahoo
 POLYMED,Medical Instruments & Supplies,Yahoo
-POLYPLEX,Other / Unclassified,Fallback
-PONNIERODE,Other / Unclassified,Fallback
+POLYPLEX,Specialty Chemicals,Yahoo
+PONNIERODE,Confectioners,Yahoo
 POONAWALLA,Credit Services,Yahoo
 POWERGRID,Utilities - Regulated Electric,Yahoo
-POWERICA,Capital Goods,NSE
+POWERICA,Specialty Industrial Machinery,Yahoo
 POWERINDIA,Electrical Equipment & Parts,Yahoo
-POWERMECH,Construction,NSE
+POWERMECH,Engineering & Construction,Yahoo
 PPLPHARMA,Drug Manufacturers - Specialty & Generic,Yahoo
-PRADPME,Other / Unclassified,Fallback
-PRAJIND,Capital Goods,NSE
-PRAKASH,Other / Unclassified,Fallback
-PRANAV,Other / Unclassified,Fallback
-PRASOLCHEM,Other / Unclassified,Fallback
-PRECWIRE,Capital Goods,NSE
+PRADPME,Metal Fabrication,Yahoo
+PRAJIND,Engineering & Construction,Yahoo
+PRAKASH,Steel,Yahoo
+PRANAV,Real Estate - Development,Yahoo
+PRASOLCHEM,Specialty Chemicals,Yahoo
+PRECWIRE,Electrical Equipment & Parts,Yahoo
 PREMEXPLN,Specialty Chemicals,Yahoo
 PREMIERENE,Solar,Yahoo
-PREMIERPOL,Other / Unclassified,Fallback
+PREMIERPOL,Specialty Chemicals,Yahoo
 PRESTIGE,Real Estate - Diversified,Yahoo
 PRICOLLTD,Auto Parts,Yahoo
-PRINCEPIPE,Other / Unclassified,Fallback
+PRINCEPIPE,Building Products & Equipment,Yahoo
 PRIVISCL,Specialty Chemicals,Yahoo
-PROSTARM,Other / Unclassified,Fallback
+PROSTARM,Electrical Equipment & Parts,Yahoo
 PROTEAN,Information Technology Services,Yahoo
-PRSMJOHNSN,Other / Unclassified,Fallback
-PRUDENT,Other / Unclassified,Fallback
-PSB,Other / Unclassified,Fallback
-PSPPROJECT,Other / Unclassified,Fallback
-PTC,Power,NSE
+PRSMJOHNSN,Building Materials,Yahoo
+PRUDENT,Asset Management,Yahoo
+PSB,Banks - Regional,Yahoo
+PSPPROJECT,Engineering & Construction,Yahoo
+PTC,Utilities - Independent Power Producers,Yahoo
 PTCIL,Metal Fabrication,Yahoo
-PURVA,Realty,NSE
-PVP,Other / Unclassified,Fallback
+PURVA,Real Estate - Development,Yahoo
+PVP,Conglomerates,Yahoo
 PVRINOX,Entertainment,Yahoo
 PWL,Education & Training Services,Yahoo
 QPOWER,Electrical Equipment & Parts,Yahoo
 QUADFUTURE,Railroads,Yahoo
-QUESS,Services,NSE
+QUESS,Staffing & Employment Services,Yahoo
 QUICKHEAL,Software - Application,Yahoo
-RACLGEAR,Other / Unclassified,Fallback
+RACLGEAR,Auto Parts,Yahoo
 RADICO,Beverages - Wineries & Distilleries,Yahoo
 RAILTEL,Telecom Services,Yahoo
 RAIN,Specialty Chemicals,Yahoo
 RAINBOW,Medical Care Facilities,Yahoo
-RAJOOENG,Other / Unclassified,Fallback
-RAJRATAN,Other / Unclassified,Fallback
-RALLIS,Chemicals,NSE
+RAJOOENG,Specialty Industrial Machinery,Yahoo
+RAJRATAN,Steel,Yahoo
+RALLIS,Agricultural Inputs,Yahoo
 RAMCOCEM,Building Materials,Yahoo
-RAMCOSYS,Other / Unclassified,Fallback
+RAMCOSYS,Software - Application,Yahoo
 RAMKY,Engineering & Construction,Yahoo
-RAMRAT,Other / Unclassified,Fallback
-RANEHOLDIN,Other / Unclassified,Fallback
+RAMRAT,Electrical Equipment & Parts,Yahoo
+RANEHOLDIN,Auto Parts,Yahoo
 RATEGAIN,Software - Application,Yahoo
-RATNAMANI,Capital Goods,NSE
+RATNAMANI,Steel,Yahoo
 RATNAVEER,Steel,Yahoo
 RAYMONDLSL,Apparel Manufacturing,Yahoo
 RAYMONDREL,Real Estate - Development,Yahoo
@@ -1059,75 +1057,75 @@ RBLBANK,Banks - Regional,Yahoo
 RCF,Agricultural Inputs,Yahoo
 RECLTD,Credit Services,Yahoo
 REDINGTON,Information Technology Services,Yahoo
-REDTAPE,Other / Unclassified,Fallback
-REFEX,Utilities,NSE
+REDTAPE,Footwear & Accessories,Yahoo
+REFEX,Thermal Coal,Yahoo
 REGAAL,Packaged Foods,Yahoo
-RELAXO,Consumer Durables,NSE
+RELAXO,Footwear & Accessories,Yahoo
 RELIANCE,Oil & Gas Refining & Marketing,Yahoo
 RELIGARE,Insurance - Life,Yahoo
-RELTD,Other / Unclassified,Fallback
-REMSONSIND,Other / Unclassified,Fallback
+RELTD,Solar,Yahoo
+REMSONSIND,Auto Parts,Yahoo
 RENTOMOJO,Rental & Leasing Services,Yahoo
 RENUKA,Confectioners,Yahoo
-REPCOHOME,Other / Unclassified,Fallback
-RESPONIND,Consumer Durables,NSE
-RGL,Other / Unclassified,Fallback
-RHETAN,Other / Unclassified,Fallback
-RHIM,Capital Goods,NSE
-RICOAUTO,Other / Unclassified,Fallback
-RIIL,Other / Unclassified,Fallback
+REPCOHOME,Mortgage Finance,Yahoo
+RESPONIND,Specialty Chemicals,Yahoo
+RGL,Luxury Goods,Yahoo
+RHETAN,Steel,Yahoo
+RHIM,Metal Fabrication,Yahoo
+RICOAUTO,Auto Parts,Yahoo
+RIIL,Engineering & Construction,Yahoo
 RIR,Semiconductors,Yahoo
-RISHABH,Other / Unclassified,Fallback
-RITES,Construction,NSE
+RISHABH,Scientific & Technical Instruments,Yahoo
+RITES,Engineering & Construction,Yahoo
 RKFORGE,Metal Fabrication,Yahoo
 RML,Auto Parts,Yahoo
 ROLEXRINGS,Metal Fabrication,Yahoo
-ROSSARI,Other / Unclassified,Fallback
+ROSSARI,Specialty Chemicals,Yahoo
 ROSSTECH,Aerospace & Defense,Yahoo
-ROTO,Other / Unclassified,Fallback
-ROUTE,Telecommunication,NSE
+ROTO,Specialty Industrial Machinery,Yahoo
+ROUTE,Telecom Services,Yahoo
 RPEL,Chemicals,Yahoo
-RPGLIFE,Other / Unclassified,Fallback
+RPGLIFE,Drug Manufacturers - Specialty & Generic,Yahoo
 RPOWER,Utilities - Independent Power Producers,Yahoo
-RPSGVENT,Other / Unclassified,Fallback
-RPTECH,Other / Unclassified,Fallback
+RPSGVENT,Information Technology Services,Yahoo
+RPTECH,Electronics & Computer Distribution,Yahoo
 RRKABEL,Electrical Equipment & Parts,Yahoo
-RSL,Other / Unclassified,Fallback
-RSYSTEMS,Other / Unclassified,Fallback
-RTNPOWER,Power,NSE
+RSL,Steel,Yahoo
+RSYSTEMS,Information Technology Services,Yahoo
+RTNPOWER,Utilities - Independent Power Producers,Yahoo
 RUBICON,Drug Manufacturers - General,Yahoo
-RUNWALENTR,Other / Unclassified,Fallback
-RUSTOMJEE,Other / Unclassified,Fallback
+RUNWALENTR,Real Estate - Development,Yahoo
+RUSTOMJEE,Real Estate - Development,Yahoo
 RVNL,Engineering & Construction,Yahoo
-SAATVIKGL,Other / Unclassified,Fallback
-SAFARI,Consumer Durables,NSE
+SAATVIKGL,Solar,Yahoo
+SAFARI,Footwear & Accessories,Yahoo
 SAGILITY,Health Information Services,Yahoo
 SAIL,Steel,Yahoo
 SAILIFE,Diagnostics & Research,Yahoo
-SAIPARENT,Other / Unclassified,Fallback
-SAKAR,Other / Unclassified,Fallback
+SAIPARENT,Drug Manufacturers - General,Yahoo
+SAKAR,Drug Manufacturers - Specialty & Generic,Yahoo
 SAKSOFT,Information Technology Services,Yahoo
-SALSTEEL,Other / Unclassified,Fallback
-SALZERELEC,Other / Unclassified,Fallback
+SALSTEEL,Steel,Yahoo
+SALZERELEC,Electrical Equipment & Parts,Yahoo
 SAMBHV,Steel,Yahoo
-SAMHI,Consumer Services,NSE
+SAMHI,Lodging,Yahoo
 SAMMAANCAP,Mortgage Finance,Yahoo
-SANATHAN,Other / Unclassified,Fallback
-SANDHAR,Other / Unclassified,Fallback
-SANDUMA,Metals & Mining,NSE
-SANGAMIND,Other / Unclassified,Fallback
-SANGHVIMOV,Other / Unclassified,Fallback
-SANOFI,Other / Unclassified,Fallback
-SANOFICONR,Other / Unclassified,Fallback
+SANATHAN,Textile Manufacturing,Yahoo
+SANDHAR,Auto Parts,Yahoo
+SANDUMA,Steel,Yahoo
+SANGAMIND,Textile Manufacturing,Yahoo
+SANGHVIMOV,Rental & Leasing Services,Yahoo
+SANOFI,Drug Manufacturers - General,Yahoo
+SANOFICONR,Drug Manufacturers - General,Yahoo
 SANSERA,Auto Parts,Yahoo
-SAPPHIRE,Consumer Services,NSE
-SARDAEN,Metals & Mining,NSE
+SAPPHIRE,Restaurants,Yahoo
+SARDAEN,Steel,Yahoo
 SAREGAMA,Entertainment,Yahoo
-SASKEN,Other / Unclassified,Fallback
-SATIN,Other / Unclassified,Fallback
+SASKEN,Information Technology Services,Yahoo
+SATIN,Credit Services,Yahoo
 SBC,Apparel Manufacturing,Yahoo
 SBCL,Metal Fabrication,Yahoo
-SBFC,Financial Services,NSE
+SBFC,Credit Services,Yahoo
 SBICARD,Credit Services,Yahoo
 SBIFUNDS,Asset Management,Yahoo
 SBILIFE,Insurance - Life,Yahoo
@@ -1135,40 +1133,40 @@ SBIN,Banks - Regional,Yahoo
 SCHAEFFLER,Auto Parts,Yahoo
 SCHNEIDER,Electrical Equipment & Parts,Yahoo
 SCI,Marine Shipping,Yahoo
-SCODATUBES,Other / Unclassified,Fallback
+SCODATUBES,Steel,Yahoo
 SCPL,Packaged Foods,Yahoo
-SDBL,Other / Unclassified,Fallback
-SEAMECLTD,Other / Unclassified,Fallback
+SDBL,Beverages - Brewers,Yahoo
+SEAMECLTD,Marine Shipping,Yahoo
 SEDEMAC,Auto Parts,Yahoo
-SEIL,Other / Unclassified,Fallback
-SEJALLTD,Other / Unclassified,Fallback
-SENCO,Consumer Durables,NSE
+SEIL,Education & Training Services,Yahoo
+SEJALLTD,Building Products & Equipment,Yahoo
+SENCO,Luxury Goods,Yahoo
 SENORES,Drug Manufacturers - General,Yahoo
-SEPC,Other / Unclassified,Fallback
-SESHAPAPER,Other / Unclassified,Fallback
+SEPC,Engineering & Construction,Yahoo
+SESHAPAPER,Paper & Paper Products,Yahoo
 SETL,Specialty Industrial Machinery,Yahoo
 SFL,"Furnishings, Fixtures & Appliances",Yahoo
 SGFIN,Capital Markets,Yahoo
 SGMART,Industrial Distribution,Yahoo
 SHADOWFAX,Integrated Freight & Logistics,Yahoo
-SHAHINVEST,Other / Unclassified,Fallback
+SHAHINVEST,Capital Markets,Yahoo
 SHAILY,Specialty Chemicals,Yahoo
 SHAKTIPUMP,Specialty Industrial Machinery,Yahoo
 SHALPAINTS,Specialty Chemicals,Yahoo
-SHANKESH,Other / Unclassified,Fallback
-SHANTIGEAR,Other / Unclassified,Fallback
-SHANTIGOLD,Other / Unclassified,Fallback
-SHARDACROP,Chemicals,NSE
+SHANKESH,Luxury Goods,Yahoo
+SHANTIGEAR,Specialty Industrial Machinery,Yahoo
+SHANTIGOLD,Luxury Goods,Yahoo
+SHARDACROP,Agricultural Inputs,Yahoo
 SHARDAMOTR,Auto Parts,Yahoo
-SHAREINDIA,Financial Services,NSE
-SHILCTECH,Capital Goods,NSE
+SHAREINDIA,Capital Markets,Yahoo
+SHILCTECH,Electrical Equipment & Parts,Yahoo
 SHILPAMED,Drug Manufacturers - Specialty & Generic,Yahoo
 SHIPROCKET,Software - Application,Yahoo
-SHIVAUM,Other / Unclassified,Fallback
-SHOPERSTOP,Other / Unclassified,Fallback
+SHIVAUM,Steel,Yahoo
+SHOPERSTOP,Department Stores,Yahoo
 SHREECEM,Building Materials,Yahoo
 SHREEJISPG,Marine Shipping,Yahoo
-SHREEPUSHK,Other / Unclassified,Fallback
+SHREEPUSHK,Specialty Chemicals,Yahoo
 SHRINGARMS,Luxury Goods,Yahoo
 SHRIPISTON,Auto Parts,Yahoo
 SHRIRAMFIN,Credit Services,Yahoo
@@ -1176,269 +1174,267 @@ SHUKRAMED,Drug Manufacturers - Specialty & Generic,Yahoo
 SHYAMMETL,Steel,Yahoo
 SIEMENS,Specialty Industrial Machinery,Yahoo
 SIGACHI,Drug Manufacturers - Specialty & Generic,Yahoo
-SIGMAADV,Capital Goods,NSE
+SIGMAADV,Aerospace & Defense,Yahoo
 SIGNATURE,Real Estate - Development,Yahoo
-SILVERTUC,Other / Unclassified,Fallback
-SIMPLEXINF,Other / Unclassified,Fallback
+SILVERTUC,Information Technology Services,Yahoo
+SIMPLEXINF,Engineering & Construction,Yahoo
 SINGERIND,Other / Unclassified,Fallback
-SIRCA,Other / Unclassified,Fallback
-SIS,Other / Unclassified,Fallback
+SIRCA,Specialty Chemicals,Yahoo
+SIS,Security & Protection Services,Yahoo
 SJS,Auto Parts,Yahoo
 SJVN,Utilities - Renewable,Yahoo
-SKFINDIA,Other / Unclassified,Fallback
-SKFINDUS,Other / Unclassified,Fallback
+SKFINDIA,Tools & Accessories,Yahoo
+SKFINDUS,Tools & Accessories,Yahoo
 SKIPPER,Engineering & Construction,Yahoo
-SKMEGGPROD,Other / Unclassified,Fallback
+SKMEGGPROD,Packaged Foods,Yahoo
 SKYGOLD,Luxury Goods,Yahoo
 SKYWAYS,Integrated Freight & Logistics,Yahoo
-SMARTWORKS,Other / Unclassified,Fallback
+SMARTWORKS,Real Estate Services,Yahoo
 SMCGLOBAL,Capital Markets,Yahoo
 SMLMAH,Auto Manufacturers,Yahoo
 SMSPHARMA,Drug Manufacturers - General,Yahoo
-SOBHA,Realty,NSE
+SOBHA,Real Estate - Development,Yahoo
 SOLARA,Drug Manufacturers - Specialty & Generic,Yahoo
 SOLARINDS,Specialty Chemicals,Yahoo
-SOLARWORLD,Other / Unclassified,Fallback
-SOLEX,Other / Unclassified,Fallback
-SOMANYCERA,Other / Unclassified,Fallback
+SOLARWORLD,Solar,Yahoo
+SOLEX,Solar,Yahoo
+SOMANYCERA,Building Products & Equipment,Yahoo
 SONACOMS,Auto Parts,Yahoo
 SONATSOFTW,Information Technology Services,Yahoo
-SOTL,Other / Unclassified,Fallback
+SOTL,Specialty Chemicals,Yahoo
 SOUTHBANK,Banks - Regional,Yahoo
-SOUTHWEST,Other / Unclassified,Fallback
+SOUTHWEST,Oil & Gas Equipment & Services,Yahoo
 SPAL,Apparel Manufacturing,Yahoo
-SPANDANA,Other / Unclassified,Fallback
-SPARC,Healthcare,NSE
-SPLPETRO,Chemicals,NSE
+SPANDANA,Credit Services,Yahoo
+SPARC,Drug Manufacturers - Specialty & Generic,Yahoo
+SPLPETRO,Specialty Chemicals,Yahoo
 SPMLINFRA,Engineering & Construction,Yahoo
-SPORTKING,Other / Unclassified,Fallback
+SPORTKING,Textile Manufacturing,Yahoo
 SRF,Conglomerates,Yahoo
-SRHHYPOLTD,Other / Unclassified,Fallback
-SRIT,Other / Unclassified,Fallback
+SRIT,Information Technology Services,Yahoo
 SSWL,Auto Parts,Yahoo
-STALLION,Other / Unclassified,Fallback
+STALLION,Specialty Chemicals,Yahoo
 STAR,Drug Manufacturers - Specialty & Generic,Yahoo
-STARCEMENT,Other / Unclassified,Fallback
+STARCEMENT,Building Materials,Yahoo
 STARHEALTH,Insurance - Life,Yahoo
-STEAMHOUSE,Other / Unclassified,Fallback
-STEELCAS,Other / Unclassified,Fallback
-STEELXIND,Other / Unclassified,Fallback
+STEAMHOUSE,Utilities - Regulated Gas,Yahoo
+STEELCAS,Steel,Yahoo
+STEELXIND,Steel,Yahoo
 STLNETWORK,Telecom Services,Yahoo
 STLTECH,Communication Equipment,Yahoo
-STOVEKRAFT,Other / Unclassified,Fallback
-STUDDS,Other / Unclassified,Fallback
-STYL,Other / Unclassified,Fallback
-STYLAMIND,Consumer Durables,NSE
+STOVEKRAFT,"Furnishings, Fixtures & Appliances",Yahoo
+STUDDS,Auto Parts,Yahoo
+STYL,Software - Infrastructure,Yahoo
+STYLAMIND,"Furnishings, Fixtures & Appliances",Yahoo
 STYLEBAAZA,Apparel Retail,Yahoo
-STYRENIX,Other / Unclassified,Fallback
+STYRENIX,Chemicals,Yahoo
 SUBEXLTD,Software - Application,Yahoo
-SUBROS,Capital Goods,NSE
+SUBROS,Auto Parts,Yahoo
 SUDARSCHEM,Specialty Chemicals,Yahoo
 SUDEEPPHRM,Drug Manufacturers - Specialty & Generic,Yahoo
-SULA,Other / Unclassified,Fallback
+SULA,Beverages - Wineries & Distilleries,Yahoo
 SUMICHEM,Agricultural Inputs,Yahoo
 SUNDARMFIN,Credit Services,Yahoo
-SUNDRMFAST,Automobile and Auto Components,NSE
-SUNFLAG,Capital Goods,NSE
+SUNDRMFAST,Auto Parts,Yahoo
+SUNFLAG,Steel,Yahoo
 SUNPHARMA,Drug Manufacturers - Specialty & Generic,Yahoo
-SUNSHINE,Other / Unclassified,Fallback
-SUNTECK,Realty,NSE
+SUNSHINE,Entertainment,Yahoo
+SUNTECK,Real Estate - Development,Yahoo
 SUNTV,Broadcasting,Yahoo
-SUPRAJIT,Other / Unclassified,Fallback
+SUPRAJIT,Auto Parts,Yahoo
 SUPREMEIND,Building Products & Equipment,Yahoo
-SUPRIYA,Healthcare,NSE
-SURAJEST,Other / Unclassified,Fallback
-SURAKSHA,Other / Unclassified,Fallback
-SURYAROSNI,Capital Goods,NSE
-SURYODAY,Other / Unclassified,Fallback
+SUPRIYA,Biotechnology,Yahoo
+SURAKSHA,Diagnostics & Research,Yahoo
+SURYAROSNI,Steel,Yahoo
+SURYODAY,Banks - Regional,Yahoo
 SUVEN,Drug Manufacturers - Specialty & Generic,Yahoo
-SUYOG,Other / Unclassified,Fallback
+SUYOG,Telecom Services,Yahoo
 SUZLON,Specialty Industrial Machinery,Yahoo
 SWANCORP,Conglomerates,Yahoo
-SWARAJ,Other / Unclassified,Fallback
-SWARAJENG,Other / Unclassified,Fallback
+SWARAJ,Textile Manufacturing,Yahoo
+SWARAJENG,Farm & Heavy Construction Machinery,Yahoo
 SWIGGY,Internet Retail,Yahoo
 SWSOLAR,Solar,Yahoo
 SYMBIOTEC,Drug Manufacturers - General,Yahoo
-SYMPHONY,Other / Unclassified,Fallback
+SYMPHONY,"Furnishings, Fixtures & Appliances",Yahoo
 SYNCOMF,Drug Manufacturers - Specialty & Generic,Yahoo
 SYNGENE,Diagnostics & Research,Yahoo
 SYRMA,Electronic Components,Yahoo
-TAALTECH,Other / Unclassified,Fallback
+TAALTECH,Airports & Air Services,Yahoo
 TALBROAUTO,Auto Parts,Yahoo
-TANAA,Other / Unclassified,Fallback
+TANAA,Aerospace & Defense,Yahoo
 TANLA,Software - Application,Yahoo
-TARC,Realty,NSE
+TARC,Real Estate - Development,Yahoo
 TARIL,Electrical Equipment & Parts,Yahoo
-TARSONS,Other / Unclassified,Fallback
 TATACAP,Credit Services,Yahoo
 TATACHEM,Chemicals,Yahoo
 TATACOMM,Telecom Services,Yahoo
 TATACONSUM,Packaged Foods,Yahoo
 TATAELXSI,Software - Application,Yahoo
-TATAINVEST,Financial Services,NSE
+TATAINVEST,Asset Management,Yahoo
 TATAPOWER,Utilities - Independent Power Producers,Yahoo
 TATASTEEL,Steel,Yahoo
 TATATECH,Information Technology Services,Yahoo
-TATVA,Other / Unclassified,Fallback
+TATVA,Specialty Chemicals,Yahoo
 TBOTEK,Travel Services,Yahoo
 TCC,Other / Unclassified,Fallback
-TCI,Other / Unclassified,Fallback
+TCI,Integrated Freight & Logistics,Yahoo
+TCIEXG,Integrated Freight & Logistics,Yahoo
 TCS,Information Technology Services,Yahoo
 TDPOWERSYS,Specialty Industrial Machinery,Yahoo
-TEAMLEASE,Other / Unclassified,Fallback
+TEAMLEASE,Staffing & Employment Services,Yahoo
 TECHM,Information Technology Services,Yahoo
 TECHNOCRAF,Infrastructure Operations,Yahoo
 TECHNOE,Engineering & Construction,Yahoo
 TEGA,Specialty Industrial Machinery,Yahoo
 TEJASNET,Communication Equipment,Yahoo
-TEMBO,Other / Unclassified,Fallback
+TEMBO,Metal Fabrication,Yahoo
 TEMPSENS,Scientific & Technical Instruments,Yahoo
 TENNIND,Auto Parts,Yahoo
-TEXINFRA,Other / Unclassified,Fallback
+TEXINFRA,Real Estate Services,Yahoo
 TEXRAIL,Railroads,Yahoo
 TFCILTD,Credit Services,Yahoo
-TGVSL,Other / Unclassified,Fallback
+TGVSL,Chemicals,Yahoo
 THANGAMAYL,Luxury Goods,Yahoo
 THELEELA,Lodging,Yahoo
 THERMAX,Conglomerates,Yahoo
 THOMASCOOK,Travel Services,Yahoo
 THYROCARE,Diagnostics & Research,Yahoo
-TI,Fast Moving Consumer Goods,NSE
-TIERAMET,Other / Unclassified,Fallback
-TIIL,Other / Unclassified,Fallback
+TI,Beverages - Wineries & Distilleries,Yahoo
+TIERAMET,Copper,Yahoo
+TIIL,Tools & Accessories,Yahoo
 TIINDIA,Conglomerates,Yahoo
 TIMETECHNO,Packaging & Containers,Yahoo
 TIMEX,Luxury Goods,Yahoo
 TIMKEN,Tools & Accessories,Yahoo
-TINNARUBR,Other / Unclassified,Fallback
+TINNARUBR,Specialty Chemicals,Yahoo
 TIPSMUSIC,Entertainment,Yahoo
 TIRUMALCHM,Specialty Chemicals,Yahoo
 TITAGARH,Railroads,Yahoo
 TITAN,Luxury Goods,Yahoo
-TMB,Financial Services,NSE
+TMB,Banks - Regional,Yahoo
 TMCINDIA,Electrical Equipment & Parts,Yahoo
 TMCV,Auto Manufacturers,Yahoo
 TMPV,Auto Manufacturers,Yahoo
-TNPETRO,Other / Unclassified,Fallback
+TNPETRO,Specialty Chemicals,Yahoo
 TORNTPHARM,Drug Manufacturers - Specialty & Generic,Yahoo
 TORNTPOWER,Utilities - Independent Power Producers,Yahoo
-TPLPLASTEH,Other / Unclassified,Fallback
-TRANSRAILL,Capital Goods,NSE
-TRAVELFOOD,Other / Unclassified,Fallback
+TPLPLASTEH,Packaging & Containers,Yahoo
+TRANSRAILL,Engineering & Construction,Yahoo
+TRAVELFOOD,Restaurants,Yahoo
 TRENT,Apparel Retail,Yahoo
 TRIDENT,Textile Manufacturing,Yahoo
 TRITURBINE,Specialty Industrial Machinery,Yahoo
-TRIVENI,Other / Unclassified,Fallback
+TRIVENI,Confectioners,Yahoo
 TRUALT,Oil & Gas Refining & Marketing,Yahoo
-TSFINV,Other / Unclassified,Fallback
-TTKHLTCARE,Other / Unclassified,Fallback
-TTKPRESTIG,Consumer Durables,NSE
-TTML,Telecommunication,NSE
-TURTLEMINT,Other / Unclassified,Fallback
+TSFINV,Asset Management,Yahoo
+TTKHLTCARE,Drug Manufacturers - General,Yahoo
+TTKPRESTIG,"Furnishings, Fixtures & Appliances",Yahoo
+TTML,Telecom Services,Yahoo
+TURTLEMINT,Insurance Brokers,Yahoo
 TVSELECT,Computer Hardware,Yahoo
 TVSMOTOR,Auto Manufacturers,Yahoo
 TVSSCS,Integrated Freight & Logistics,Yahoo
-TVSSRICHAK,Other / Unclassified,Fallback
+TVSSRICHAK,Auto Parts,Yahoo
 UBL,Beverages - Brewers,Yahoo
-UCOBANK,Financial Services,NSE
-UDS,Other / Unclassified,Fallback
-UFLEX,Other / Unclassified,Fallback
-UGROCAP,Other / Unclassified,Fallback
+UCOBANK,Banks - Regional,Yahoo
+UDS,Specialty Business Services,Yahoo
+UFLEX,Packaging & Containers,Yahoo
+UGROCAP,Credit Services,Yahoo
 UJJIVANSFB,Banks - Regional,Yahoo
 ULTRACEMCO,Building Materials,Yahoo
-ULTRAMAR,Other / Unclassified,Fallback
+ULTRAMAR,Specialty Chemicals,Yahoo
 UNICHEMLAB,Drug Manufacturers - Specialty & Generic,Yahoo
-UNIECOM,Other / Unclassified,Fallback
+UNIECOM,Software - Application,Yahoo
 UNIMECH,Aerospace & Defense,Yahoo
 UNIONBANK,Banks - Regional,Yahoo
-UNIPARTS,Other / Unclassified,Fallback
+UNIPARTS,Farm & Heavy Construction Machinery,Yahoo
 UNITDSPR,Beverages - Wineries & Distilleries,Yahoo
-UNITECH,Other / Unclassified,Fallback
-UNITEDPOLY,Other / Unclassified,Fallback
+UNITECH,Real Estate - Diversified,Yahoo
+UNITEDPOLY,Textile Manufacturing,Yahoo
 UNIVCABLES,Electrical Equipment & Parts,Yahoo
 UNOMINDA,Auto Parts,Yahoo
 UPL,Agricultural Inputs,Yahoo
 URBANCO,Software - Application,Yahoo
 USHAMART,Steel,Yahoo
-UTIAMC,Financial Services,NSE
-UTKARSHBNK,Other / Unclassified,Fallback
-UTLSOLAR,Capital Goods,NSE
-UTTAMSUGAR,Other / Unclassified,Fallback
+UTIAMC,Asset Management,Yahoo
+UTKARSHBNK,Banks - Regional,Yahoo
+UTLSOLAR,Solar,Yahoo
+UTTAMSUGAR,Confectioners,Yahoo
 V2RETAIL,Apparel Retail,Yahoo
-VAIBHAVGBL,Consumer Durables,NSE
-VALIANTORG,Other / Unclassified,Fallback
+VAIBHAVGBL,Luxury Goods,Yahoo
+VALIANTORG,Chemicals,Yahoo
 VAML,Aluminum,Yahoo
-VARMORA,Other / Unclassified,Fallback
-VARROC,Other / Unclassified,Fallback
-VASCONEQ,Other / Unclassified,Fallback
+VARMORA,Building Materials,Yahoo
+VARROC,Auto Parts,Yahoo
+VASCONEQ,Engineering & Construction,Yahoo
 VBL,Beverages - Non-Alcoholic,Yahoo
 VEDL,Other Industrial Metals & Mining,Yahoo
 VEDPOWER,Utilities - Independent Power Producers,Yahoo
-VEEFIN,Other / Unclassified,Fallback
-VEEGALAND,Other / Unclassified,Fallback
-VENKEYS,Other / Unclassified,Fallback
+VEEFIN,Software - Infrastructure,Yahoo
+VEEGALAND,Real Estate - Diversified,Yahoo
+VENKEYS,Packaged Foods,Yahoo
 VENUSPIPES,Steel,Yahoo
-VENUSREM,Other / Unclassified,Fallback
-VESUVIUS,Capital Goods,NSE
-VGUARD,Consumer Durables,NSE
-VIDYAWIRES,Other / Unclassified,Fallback
+VENUSREM,Drug Manufacturers - Specialty & Generic,Yahoo
+VESUVIUS,Specialty Industrial Machinery,Yahoo
+VGUARD,Electrical Equipment & Parts,Yahoo
+VIDYAWIRES,Electrical Equipment & Parts,Yahoo
 VIJAYA,Diagnostics & Research,Yahoo
 VIKRAMSOLR,Solar,Yahoo
 VIKRAN,Engineering & Construction,Yahoo
-VIMTALABS,Other / Unclassified,Fallback
+VIMTALABS,Diagnostics & Research,Yahoo
 VINATIORGA,Specialty Chemicals,Yahoo
 VINCOFE,Beverages - Non-Alcoholic,Yahoo
-VINDHYATEL,Other / Unclassified,Fallback
-VIPIND,Consumer Durables,NSE
-VISHNU,Other / Unclassified,Fallback
+VINDHYATEL,Engineering & Construction,Yahoo
+VIPIND,Footwear & Accessories,Yahoo
+VISHNU,Specialty Chemicals,Yahoo
 VISL,Steel,Yahoo
-VIVIANA,Other / Unclassified,Fallback
+VIVIANA,Engineering & Construction,Yahoo
 VIYASH,Drug Manufacturers - Specialty & Generic,Yahoo
-VMART,Consumer Services,NSE
+VMART,Department Stores,Yahoo
 VMM,Department Stores,Yahoo
-VOEPL,Other / Unclassified,Fallback
+VOEPL,Consumer Electronics,Yahoo
 VOGL,Other Industrial Metals & Mining,Yahoo
-VOLTAMP,Capital Goods,NSE
+VOLTAMP,Electrical Equipment & Parts,Yahoo
 VOLTAS,"Furnishings, Fixtures & Appliances",Yahoo
-VRLLOG,Other / Unclassified,Fallback
-VSSL,Other / Unclassified,Fallback
-VTL,Textiles,NSE
+VRLLOG,Trucking,Yahoo
+VSSL,Steel,Yahoo
+VTL,Textile Manufacturing,Yahoo
 WAAREEENER,Solar,Yahoo
 WAAREERTL,Engineering & Construction,Yahoo
 WABAG,Engineering & Construction,Yahoo
 WAKEFIT,"Furnishings, Fixtures & Appliances",Yahoo
 WALCHANNAG,Engineering & Construction,Yahoo
-WANBURY,Other / Unclassified,Fallback
-WCIL,Other / Unclassified,Fallback
-WEBELSOLAR,Capital Goods,NSE
+WANBURY,Drug Manufacturers - Specialty & Generic,Yahoo
+WCIL,Integrated Freight & Logistics,Yahoo
+WEBELSOLAR,Solar,Yahoo
 WELCORP,Steel,Yahoo
-WELENT,Construction,NSE
-WELSPLSOL,Other / Unclassified,Fallback
+WELENT,Engineering & Construction,Yahoo
+WELSPLSOL,Steel,Yahoo
 WELSPUNLIV,Textile Manufacturing,Yahoo
 WESTLIFE,Restaurants,Yahoo
 WEWORK,Real Estate Services,Yahoo
-WHEELS,Other / Unclassified,Fallback
+WHEELS,Auto Parts,Yahoo
 WHIRLPOOL,"Furnishings, Fixtures & Appliances",Yahoo
-WINDLAS,Other / Unclassified,Fallback
-WINDMACHIN,Other / Unclassified,Fallback
+WINDLAS,Drug Manufacturers - Specialty & Generic,Yahoo
+WINDMACHIN,Specialty Industrial Machinery,Yahoo
 WIPRO,Information Technology Services,Yahoo
 WOCKPHARMA,Drug Manufacturers - Specialty & Generic,Yahoo
-WONDERLA,Other / Unclassified,Fallback
+WONDERLA,Leisure,Yahoo
 WSTCSTPAPR,Paper & Paper Products,Yahoo
 XPROINDIA,Specialty Chemicals,Yahoo
-XTRANET,Other / Unclassified,Fallback
-YASHO,Other / Unclassified,Fallback
+XTRANET,Information Technology Services,Yahoo
+YASHO,Specialty Chemicals,Yahoo
 YATHARTH,Medical Care Facilities,Yahoo
-YATRA,Other / Unclassified,Fallback
+YATRA,Travel Services,Yahoo
 YESBANK,Banks - Regional,Yahoo
-YUKEN,Other / Unclassified,Fallback
+YUKEN,Specialty Industrial Machinery,Yahoo
 ZAGGLE,Software - Infrastructure,Yahoo
 ZEEL,Broadcasting,Yahoo
 ZENSARTECH,Information Technology Services,Yahoo
 ZENTEC,Aerospace & Defense,Yahoo
 ZFCVINDIA,Auto Parts,Yahoo
 ZIMLAB,Drug Manufacturers - Specialty & Generic,Yahoo
-ZOTA,Other / Unclassified,Fallback
+ZOTA,Biotechnology,Yahoo
 ZYDUSLIFE,Drug Manufacturers - Specialty & Generic,Yahoo
-ZYDUSWELL,Fast Moving Consumer Goods,NSE
+ZYDUSWELL,Packaged Foods,Yahoo
