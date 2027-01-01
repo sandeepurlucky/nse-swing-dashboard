@@ -17,7 +17,7 @@ DATA_FILE = os.path.join("data", "nse_market_data.pkl.gz")
 INDUSTRY_FILE = os.path.join("data", "industry_master.csv")
 
 DEFAULT_MIN_AVG_VOL_10D = 150_000   # 10D average volume threshold
-DEFAULT_MIN_TURNOVER_CR = 18.0      # 20D median turnover threshold (₹ Crore)
+DEFAULT_MIN_TURNOVER_CR = 16.0      # 20D median turnover threshold (₹ Crore)
 DEFAULT_MIN_PRICE = 30.0            # Minimum stock close price (₹)
 DEFAULT_MIN_ADR_PCT = 2.5           # 20D ADR% threshold (auto-applied to Tabs 2–5)
 DEFAULT_MIN_STOCKS_PER_IND = 3      # Min liquid stocks per industry
