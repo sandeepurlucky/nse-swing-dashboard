@@ -89,6 +89,10 @@ def render_stock_table_with_charts(
     cols = ["Symbol", "TradingCharts", "TV Chart"]
     if show_industry and "Industry" in view.columns:
         cols.append("Industry")
+    if "Stage" in view.columns:
+        cols.append("Stage")
+    if show_industry and "Theme Status" in view.columns:
+        cols.append("Theme Status")
     for c in [
         "Close", "1D %", "20D %", "20D Med TO (Cr)", "Turnover (Cr)", "10D Avg Vol",
         "ADR % (20D)", "Above 50 EMA", "% From 52W High", "% From 52W Low", "% From 26W High", "RS Rating",
@@ -136,8 +140,27 @@ def render_stock_table_with_charts(
 
 
 # ==============================================================================
-# 3. MARKET HEALTH HELPER (REGIME + 60-DAY STRIP HTML)
+# 3. MARKET HEALTH & STAGE HELPERS
 # ==============================================================================
+def _classify_stage(c: float, e50: float, s150: float, s200: float, s200_prev20: float) -> str:
+    if pd.isna(c) or pd.isna(e50):
+        return "N/A"
+    if pd.isna(s200) or pd.isna(s150):
+        return "Stage 2A (New)" if c > e50 else "Stage 1/4 (New)"
+    rising_200 = pd.notna(s200_prev20) and (s200 > s200_prev20)
+    falling_200 = pd.notna(s200_prev20) and (s200 < s200_prev20)
+
+    if c > e50 and c > s150 and c > s200 and s150 > s200 and rising_200:
+        return "Stage 2 (Strong)"
+    if c > s200 and c > e50:
+        return "Stage 2A (Early)"
+    if c < e50 and c < s150 and c < s200 and falling_200:
+        return "Stage 4 (Avoid)"
+    if c < e50 and c >= s200 * 0.97:
+        return "Stage 3 (Caution)"
+    return "Stage 1 (Basing)"
+
+
 def get_health_regime(score: float) -> tuple[str, str, str]:
     if score >= 70:
         return (
@@ -266,7 +289,9 @@ def compute_analytics(
     daily_ret = close.pct_change(fill_method=None)
     ema_20 = close.ewm(span=20, adjust=False).mean()
     ema_50 = close.ewm(span=50, adjust=False).mean()
+    sma_150 = close.rolling(150, min_periods=100).mean()
     sma_200 = close.rolling(200, min_periods=150).mean()
+    sma_200_prev20 = sma_200.shift(20)
 
     high_1m = high.rolling(21, min_periods=15).max()
     low_1m = low.rolling(21, min_periods=15).min()
@@ -363,20 +388,29 @@ def compute_analytics(
     def _build_stock_df(syms: pd.Index) -> pd.DataFrame:
         if len(syms) == 0:
             return pd.DataFrame(columns=[
-                "Symbol", "Industry", "Close", "1D %", "20D %", "20D Med TO (Cr)",
-                "Turnover (Cr)", "10D Avg Vol", "ADR % (20D)", "Above 20 EMA",
-                "Above 50 EMA", "Above 200 DMA", "% From 52W High", "% From 52W Low",
-                "% From 26W High", "New 1M High", "New 1M Low", "New 3M High", "New 3M Low",
-                "New 26W High", "New 26W Low", "New 52W High", "New 52W Low",
-                "Near 52W High", "Near 52W Low", "RS Rating",
+                "Symbol", "Industry", "Stage", "Theme Status", "Close", "1D %", "20D %",
+                "20D Med TO (Cr)", "Turnover (Cr)", "10D Avg Vol", "ADR % (20D)",
+                "Above 20 EMA", "Above 50 EMA", "Above 200 DMA", "% From 52W High",
+                "% From 52W Low", "% From 26W High", "New 1M High", "New 1M Low",
+                "New 3M High", "New 3M Low", "New 26W High", "New 26W Low",
+                "New 52W High", "New 52W Low", "Near 52W High", "Near 52W Low", "RS Rating",
             ])
         c_s = close.iloc[-1][syms]
         h_s = high.iloc[-1][syms]
         l_s = low.iloc[-1][syms]
         l52_s = low_52w.iloc[-1][syms].replace(0, np.nan)
+        e50_s = ema_50.iloc[-1][syms]
+        s150_s = sma_150.iloc[-1][syms]
+        s200_s = sma_200.iloc[-1][syms]
+        s200_p20_s = sma_200_prev20.iloc[-1][syms]
+        stages = [
+            _classify_stage(c_s.iloc[i], e50_s.iloc[i], s150_s.iloc[i], s200_s.iloc[i], s200_p20_s.iloc[i])
+            for i in range(len(syms))
+        ]
         return pd.DataFrame({
             "Symbol": syms,
             "Industry": sym_to_ind.loc[syms].values,
+            "Stage": stages,
             "Close": c_s.values,
             "1D %": (daily_ret.iloc[-1][syms] * 100).values,
             "20D %": (ret_20d.iloc[-1][syms] * 100).values,
@@ -385,8 +419,8 @@ def compute_analytics(
             "10D Avg Vol": avg_vol_10.iloc[-1][syms].values,
             "ADR % (20D)": adr_20.iloc[-1][syms].values,
             "Above 20 EMA": (c_s > ema_20.iloc[-1][syms]).values,
-            "Above 50 EMA": (c_s > ema_50.iloc[-1][syms]).values,
-            "Above 200 DMA": (c_s > sma_200.iloc[-1][syms]).values,
+            "Above 50 EMA": (c_s > e50_s).values,
+            "Above 200 DMA": (c_s > s200_s).values,
             "% From 52W High": ((c_s / high_52w.iloc[-1][syms] - 1) * 100).values,
             "% From 52W Low": ((c_s / l52_s - 1) * 100).values,
             "% From 26W High": ((c_s / high_26w.iloc[-1][syms] - 1) * 100).values,
@@ -560,6 +594,15 @@ def compute_analytics(
         themes["Verdict"] = themes.apply(get_verdict, axis=1)
         themes["Steam Check"] = themes.apply(get_steam, axis=1)
         themes = themes.sort_values("Rank").reset_index()
+
+    # Map each stock's granular Industry Verdict onto the stock tables
+    if themes.empty:
+        health_stock_df["Theme Status"] = "—"
+        swing_stock_df["Theme Status"] = "—"
+    else:
+        verdict_map = themes.set_index("Industry")["Verdict"]
+        health_stock_df["Theme Status"] = health_stock_df["Industry"].map(verdict_map).fillna("—")
+        swing_stock_df["Theme Status"] = swing_stock_df["Industry"].map(verdict_map).fillna("—")
 
     return (
         pulse, health_history, hl_table, themes, ind_indices,
@@ -1180,6 +1223,23 @@ with tab5:
     min_rs_filter = s1.slider("Minimum RS Rating", 0, 95, 40)
     min_up_52w_low = s2.slider("Min % Up From 52W Low", 0, 150, 20, step=5, format="%d%%")
 
+    m1, m2 = st.columns(2)
+    stage_options = [
+        "Stage 2 (Strong)",
+        "Stage 2A (Early)",
+        "Stage 1 (Basing)",
+        "Stage 3 (Caution)",
+        "Stage 4 (Avoid)",
+        "Stage 2A (New)",
+        "Stage 1/4 (New)",
+    ]
+    selected_stages = m1.multiselect("Filter by Stock Stage (empty = All)", stage_options, default=[])
+    selected_theme_statuses = m2.multiselect(
+        "Filter by Theme Status (empty = All)",
+        ["Leading", "Improving", "Mixed", "Weakening"],
+        default=[],
+    )
+
     filtered = stock_df.copy()
     if only_above_50:
         filtered = filtered[filtered["Above 50 EMA"]]
@@ -1190,6 +1250,10 @@ with tab5:
     filtered = filtered[filtered["RS Rating"] >= min_rs_filter]
     if min_up_52w_low > 0:
         filtered = filtered[filtered["% From 52W Low"] >= min_up_52w_low]
+    if selected_stages:
+        filtered = filtered[filtered["Stage"].isin(selected_stages)]
+    if selected_theme_statuses:
+        filtered = filtered[filtered["Theme Status"].isin(selected_theme_statuses)]
 
     render_stock_table_with_charts(
         filtered,
